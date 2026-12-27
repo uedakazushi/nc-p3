@@ -1,0 +1,65 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{判別形式に現れる三点集合}
+\label{sec:divisor-three}
+
+$\operatorname{Pic}Y\simeq M$ とする。偏極を忘れた $Y$ から定まる
+二元体上の平面を
+\[
+              V_Y=A_{T(Y)}[2]/2A_{T(Y)}
+\]
+と置く。分母が分子に入ることは
+命題\ref{prop:divisor-half-discriminant}による。
+$A_M$ 側で同じ商を取っても、K3格子の貼合せで標準的に同定される。
+
+\begin{lemma}[判別形式の直交群の位数]\label{lem:divisor-three}
+$O(A_M,q_M)$ の位数は $3072$ であり、$V_Y$ の三つの非零元には
+対称群全体が作用する。各一点の安定群は位数 $1024$ のSylow二部分群である。
+\end{lemma}
+\begin{proof}
+系\ref{cor:divisor-neighbors-kummer}で判別形式は全体の符号を除いて
+次の通りである。
+\[
+  V\oplus W=\mathbb F_2^2\oplus(\mathbb Z/4)^3,\qquad
+  q(v,w)=q_0(v)+\tfrac14 w^{\mathsf t}R w,\quad
+  q_0(v)=v_1v_2,\quad R=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-1\end{pmatrix}.
+\]
+$V$ は $V_Y$ と同定される。自己同型は
+\[
+   (v,w)\longmapsto (g v+h\bar w,\ 2i v+k w)
+\]
+と書ける。上線は法二、$k$ は法四、他の行列は法二で取る。
+$g$ は $q_0$ の極形式 $[-,-]$ を保ち、$\bar k$ は $R$ を保つ。
+後者は $w^{\mathsf t}R w\bmod4$ も保つ。
+実際この値は法二の持上げによらず、$q$ の四倍を法四で見ればよい。
+$e=(0,0,1)^{\mathsf t}$ は法二の $R$ の特性元で固定され、
+その直交平面で $w_1w_2$ が保たれるから
+$\bar k$ は恒等と最初の二つの交換に限る。
+どちらも単独に持ち上がるので、以下 $k=1+2j$ として数える。
+
+$g$ は六通りである。$v$ だけでの条件は
+\[
+             e^{\mathsf t}R i v=q_0(v)+q_0(gv).
+\]
+右辺は線型なので $i$ の第三行だけが定まり、十六通りある。
+混合項の条件
+\[
+             [gv,hw]=(iv)^{\mathsf t}R w
+                            \quad(w\in\mathbb F_2^3)
+\]
+で $h$ が一意に決まる。特に $q_0(he)=0$ である。
+実際 $q_0(gv+he)=q_0(v)+q_0(he)$ であり、
+$q_0$ の値が零と一になる個数は異なる。
+
+最後に $w$ だけでの条件は $C=R j\bmod2$ と置いて
+\[
+                 w^{\mathsf t} C w+e^{\mathsf t} C w=q_0(hw)
+                        \quad(w\in\mathbb F_2^3).
+\]
+左辺の一次係数は $C_{11}+C_{31},C_{22}+C_{32},0$、
+混合係数は $C_{ab}+C_{ba}$ の三つなので階数五である。
+従って原点と $e$ で消える次数二以下の任意の関数を与え、
+$j$ は $2^{9-5}$ 通りある。以上の写像は法二で可逆な
+対角ブロックを持つから全て自己同型である。
+位数は $2\cdot6\cdot16\cdot16$、$g$ は全て現れ、結論を得る。
+\end{proof}
+\input{../sections/divisor_three_cone}

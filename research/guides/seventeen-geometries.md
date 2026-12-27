@@ -114,6 +114,8 @@
 
 [六切断の移送](../../sections/divisor_return.tex) と [相対線型系](../../sections/divisor_return_system.tex) により、[全ての辺が一つの射影中心上で実現する](../../sections/divisor_return_graphs.tex)。 [中心の自己同型](../../sections/divisor_extend.tex) への [偏極同型の延長](../../sections/divisor_extend_hyperplane.tex) から [圏の切断と六切断の配置が対応](../../sections/divisor_extend_class.tex) する。
 
+[判別形式の三点集合](../../sections/divisor_three.tex) への [豊富錐の安定群の作用](../../sections/divisor_three_cone.tex) がある。 [二成分の半和](../../sections/divisor_threecuts.tex) と [配置の安定群](../../sections/divisor_threecuts_stabilizer.tex) によって、[各辺はちょうど三つの切断軌道を持つ](../../sections/divisor_threecuts_degree.tex)。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

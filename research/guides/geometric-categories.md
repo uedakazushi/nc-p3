@@ -2553,6 +2553,13 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [偏極同型は中心に一意に延びる](../../sections/divisor_extend_hyperplane.tex) ため、
 [切断の軌道、偏極、六切断の配置](../../sections/divisor_extend_class.tex) が互いに戻る。
 
+[判別形式の直交群と三点集合](../../sections/divisor_three.tex) への作用と
+[豊富錐と自己同型の像](../../sections/divisor_three_cone.tex) を決める。
+
+[二角形の二成分の半和](../../sections/divisor_threecuts.tex) は三点のうち一つを選び、
+[配置の安定群](../../sections/divisor_threecuts_stabilizer.tex) がその一点の安定群になる。
+従って [各Richelot辺が与える切断は三軌道](../../sections/divisor_threecuts_degree.tex) である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
