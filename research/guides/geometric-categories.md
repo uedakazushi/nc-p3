@@ -6493,6 +6493,14 @@ PY
 [位数四の Cremona 変換](../../sections/walsh_twinscremona_degree.tex) の
 [二つの五次式の引戻し](../../sections/walsh_twinscremona_boundary.tex) を決める。
 
+[合流点の四固有値](../../sections/walsh_twinspencil.tex) から
+[五次の鉛筆の各元を保つこと](../../sections/walsh_twinspencil_action.tex) と
+[三形式の符号](../../sections/walsh_twinspencil_form.tex) が分かる。
+
+平方格子での [三つの固定条件](../../sections/walsh_twinsexception.tex) と
+[次元の制約](../../sections/walsh_twinsexception_dimension.tex) を使うと
+[二本を交換して圏が同定される曲面](../../sections/walsh_twinsexception_surface.tex) が得られる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。

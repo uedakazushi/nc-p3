@@ -1,35 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-27",
-  "mathematical_version": 3731,
+  "mathematical_version": 3732,
   "organization_revision": 7,
-  "scope": "第二の楕円五次を埋め込む四次行列を作り、二本の取替えを位数四の Cremona 変換として表す。",
+  "scope": "五次の鉛筆と三形式への作用を決め、二本の楕円五次を交換して二圏が一つになる固定曲面を構成する。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "第二の楕円五次を埋め込む四次行列を作り、二本の取替えを位数四の Cremona 変換として表す。",
+    "note": "五次の鉛筆と三形式への作用を決め、二本の楕円五次を交換して二圏が一つになる固定曲面を構成する。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_twinsmatrix.tex:lem:walsh-twinsmatrix",
-      "sections/walsh_twinsmatrix_det.tex:prop:walsh-twinsmatrix-det",
-      "sections/walsh_twinsmatrix_adjugate.tex:cor:walsh-twinsmatrix-adjugate",
-      "sections/walsh_twinscremona.tex:lem:walsh-twinscremona",
-      "sections/walsh_twinscremona_degree.tex:thm:walsh-twinscremona-degree",
-      "sections/walsh_twinscremona_boundary.tex:thm:walsh-twinscremona-boundary"
+      "sections/walsh_twinspencil.tex:lem:walsh-twinspencil",
+      "sections/walsh_twinspencil_action.tex:thm:walsh-twinspencil-action",
+      "sections/walsh_twinspencil_form.tex:cor:walsh-twinspencil-form",
+      "sections/walsh_twinsexception.tex:lem:walsh-twinsexception",
+      "sections/walsh_twinsexception_dimension.tex:prop:walsh-twinsexception-dimension",
+      "sections/walsh_twinsexception_surface.tex:thm:walsh-twinsexception-surface"
     ],
-    "checked": "行列を定める外積の値の束、普遍入射の吹上げ、二つの列と小行列式の消滅を点検した。二度の取替えでの平行移動の消滅、次数の上限と交換子の合同、二境界の指数と連鎖律を点検した。",
-    "limits": "偏極の原点をそろえ、射影行列の共通の定数倍を除く。次数五の偏極の原点と非零二捩れを固定する。多項式の等式は断らない限り非零定数倍を除く。独立監査なし。"
+    "checked": "固定点の平行移動群と四指標、非零二捩れを付けた連結族、Jacobianの倍率と留数を点検した。平行移動による共役と五乗、四形式、合流点での座標変更と軌道の法空間への単射を点検した。",
+    "limits": "三形式は境界を除いた一般ファイバーで扱う。射影閉包の特異点や解消は仮定しない。五捩れの有限な商の前後での固定条件と次元である。個々の曲面の双有理型は含まない。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The conormal derivatives of the inverse cubics and the quadric, and the blowup of the universal zero of the section. The polarizations identified by the Abel coordinate, the adjugate matrix bound, the translation commutator and the units on the complement. No independent audit."
+      "The cyclic permutation on tangent characters of a subgroup of order five and variation in the family with marked two torsion. The unit action on the marked character basis, the normalized swap, and the normal action of changing the marked curve along the coalescence orbit. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +631,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of walsh_twinsmatrix, walsh_twinsmatrix_det, walsh_twinsmatrix_adjugate, walsh_twinscremona, walsh_twinscremona_degree, walsh_twinscremona_boundary.",
+    "scope": "Plan and integrated sectional checks of walsh_twinspencil, walsh_twinspencil_action, walsh_twinspencil_form, walsh_twinsexception, walsh_twinsexception_dimension, walsh_twinsexception_surface.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3702 (af5dd2799), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8840 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 10971,
-    "current_description": "既存10965件と証明資産を保持。主稿に二本の楕円五次を取り替える位数四の Cremona 変換を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 10977,
+    "current_description": "既存10971件と証明資産を保持。主稿に五次超曲面の鉛筆と圏が同一視される二次元の部分を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2888,8 @@
       ]
     },
     "after": {
-      "nodes": 14126,
-      "edges": 43555,
+      "nodes": 14132,
+      "edges": 43574,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2923,20 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:walsh-twinsmatrix",
-        "prop:walsh-twinsmatrix-det",
-        "cor:walsh-twinsmatrix-adjugate",
-        "lem:walsh-twinscremona",
-        "thm:walsh-twinscremona-degree",
-        "thm:walsh-twinscremona-boundary"
+        "lem:walsh-twinspencil",
+        "thm:walsh-twinspencil-action",
+        "cor:walsh-twinspencil-form",
+        "lem:walsh-twinsexception",
+        "prop:walsh-twinsexception-dimension",
+        "thm:walsh-twinsexception-surface"
       ],
       "sizes": [
-        2966,
-        2967,
         2968,
-        2967,
-        2970,
-        2971
+        2973,
+        2974,
+        2969,
+        2976,
+        2977
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2997,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3731,
+    "version": 3732,
     "results": [
       {
-        "command": "sections/walsh_twinsmatrix*.tex",
+        "command": "sections/walsh_twinspencil*.tex",
         "result": "PASS",
-        "scope": "Checked the determinant twisting, the two vanishing orders along the first discriminant, the kernel over the second and evaluation of every quadratic equation on the adjugate. No independent audit."
+        "scope": "Checked the contact fixed point, four distinct tangent eigenvalues, connectedness for constant scalars, homogeneous contraction and the residue on smooth open fibers. No independent audit."
       },
       {
-        "command": "sections/walsh_twinscremona*.tex",
+        "command": "sections/walsh_twinsexception*.tex",
         "result": "PASS",
-        "scope": "Checked the disappearance of the translation constant after two swaps, generic evaluation in a ruling, the degree congruence, all boundary exponents and the homogeneous Jacobian. No independent audit."
+        "scope": "Checked the removal of translations in both cases, determinant on the nonvanishing form, differential modulo projective coordinates and the upper and lower bounds for the identification locus. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 2966, 2967, 2968, 2967, 2970, 2971 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 6 additional closures of sizes 2968, 2973, 2974, 2969, 2976, 2977 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 14 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 9 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
