@@ -34,7 +34,7 @@
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
 | [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。[PI の量子多項式型は中心と分岐のトーリック性](../../sections/divisor_toric_class.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
-| [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | [三切断の種数 3 の K3](../../sections/ore_quartic_class.tex)、[六つのWeierstrass点の順序](../../sections/ore_markedsix_bijection.tex) と[合流での逆構成](../../sections/ore_sixcollision.tex)。[三次曲面の八圏](../../sections/ore_eightclasses_count.tex) と[二偶シータ標数](../../sections/ore_eventheta_cubic.tex)。固定母線上への延長 | 高。負・反転・七次の幾何との関係 |
+| [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | [三切断の種数 3 の K3](../../sections/ore_quartic_class.tex)、[六つのWeierstrass点の順序](../../sections/ore_markedsix_bijection.tex) と[合流での逆構成](../../sections/ore_sixcollision.tex)。[三次曲面の八圏](../../sections/ore_eightclasses_count.tex) と[二偶シータ標数](../../sections/ore_eventheta_cubic.tex)。[固定母線の三型](../../sections/ore_fixedmark.tex) と [二つの楕円商を持つ種数二曲線](../../sections/ore_biquotient_curve.tex)。K3の退化と成分の選択 | 高。負・反転・七次の幾何との関係 |
 | R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。[正規化の吹上げと交叉の族](seventeen-geometries.md#純平方の極限と反転成分)。三枝の貼合せを越える圏の族の降下が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
@@ -428,6 +428,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [対合の持上げが固定する二点](../../sections/ore_markedsix.tex) により [稠密開部分を全ての順序付き六点で分類](../../sections/ore_markedsix_bijection.tex) し、[三つの複比からの往復](../../sections/ore_markedsix_ratios.tex) を得た。 [二生成元の置換](../../sections/ore_eventheta.tex) が [二偶シータ標数の安定群](../../sections/ore_eventheta_pairs.tex) となり、[指定のない三次曲面の像は二標数付き種数二のモジュライと双有理](../../sections/ore_eventheta_cubic.tex) である。
 
 [二固定点を避ける二次因子の全域](../../sections/ore_sixcollision.tex) に [八つの衝突](../../sections/ore_sixcollision_table.tex) が現れ、[他成分との五交叉と交換](../../sections/ore_sixcollision_components.tex) を表す。 [安定六点からの写像](../../sections/ore_sixstable.tex) は [一点と四直線の吹上げ](../../sections/ore_sixstable_blowup.tex) であり、[負成分の安定対との収縮の違い](../../sections/ore_sixstable_segre.tex) が分かる。
+
+固定母線では [三型](../../sections/ore_fixedmark.tex) と [二重被覆](../../sections/ore_fixedmark_six.tex) が現れ、[六点の極限と分離性の障害](../../sections/ore_fixedmark_limit.tex) が分かる。 [対合の符号](../../sections/ore_biquotient.tex) によって [種数二曲線と一つの印](../../sections/ore_biquotient_curve.tex) から圏が戻る。滑らかな場合は [楕円曲線の接合](../../sections/ore_biquotient_elliptic.tex) に等しい。
 
 [二次錐の八圏と反転・Walshの切断の一軌道](../../sections/ore_thetaorbit.tex) に [負の直線と七次の四圏](../../sections/ore_thetaorbit_counts.tex) が付き、[二つの貼合せ](../../sections/ore_thetaorbit_septic.tex) は付番後も独立である。 [負の最小周期一の二点](../../sections/ore_multiplierbridge.tex) は二次錐の倍率から決まり、[七次側の二次条件](../../sections/ore_multiplierbridge_special.tex) と [直線の降下と三つの二択](../../sections/ore_multiplierbridge_descent.tex) を得た。
 

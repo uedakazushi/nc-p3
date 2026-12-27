@@ -1694,6 +1694,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [分岐一点の交代群被覆](../../sections/ore_ighurwitz_cover.tex) と
 [K3曲面の鉛筆を結ぶ塔](../../sections/ore_ighurwitz_bridge.tex) が現れる。
 
+固定母線に交点が来れば [三型と五点](../../sections/ore_fixedmark.tex) と
+[六点の衝突に加える符号](../../sections/ore_fixedmark_six.tex) が必要で、
+[重根では六点の極限が一意でない](../../sections/ore_fixedmark_limit.tex)。
+
+[二重被覆での符号](../../sections/ore_biquotient.tex) を用いると
+[一節点まで許した種数二曲線](../../sections/ore_biquotient_curve.tex) と
+[二つの楕円商の接合](../../sections/ore_biquotient_elliptic.tex) になる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
