@@ -623,6 +623,16 @@ PY
 
 最後の二数は240と36。積分解は21528組で、大きさ144、1944、19440の三軌道。第一軌道は直線に推移的でない。四面体の存在は法17でJacobianが14の解と最高次三次の滑らかさを使う。
 
+### 特異な接触曲線の圏と偏極の交換
+
+[可約・非被約を含む楕円商の一意性](../../sections/cubic_four_singular.tex) と
+[許容平方根の同一視](../../sections/cubic_four_singular_cover.tex) により
+[非零微分では Veronese 曲面上で二つの偏極が一圏を与える](../../sections/cubic_four_singular_class.tex)。
+
+[平方根を交換する群](../../sections/cubic_four_exchange.tex) の作用で
+[九本の母線と三十六点](../../sections/cubic_four_exchange_involution.tex) および
+[四回転で加わる十八点](../../sections/cubic_four_exchange_complete.tex) を得る。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
