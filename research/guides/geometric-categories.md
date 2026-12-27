@@ -8655,6 +8655,14 @@ PY
 [シータ因子のGauss写像](../../sections/plane_node_cuspgroup_gauss.tex) で
 [一般Jacobi多様体と一平面から復元](../../sections/plane_node_cuspgroup_inverse.tex) する。
 
+平面を忘れると [対合の共役類](../../sections/plane_node_cuspfibre.tex) を使って
+[六圏または三圏](../../sections/plane_node_cuspfibre_degree.tex) を数え、
+[対称性の層](../../sections/plane_node_cuspfibre_strata.tex) を区別できる。
+
+[二つの楕円Prymと双対の核](../../sections/plane_node_cuspfricke.tex) は
+[モジュラー曲線のFricke対合](../../sections/plane_node_cuspfricke_modular.tex) を与え、
+[負成分の周期一の部分族](../../sections/plane_node_cuspfricke_negative.tex) と対応する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
