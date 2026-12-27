@@ -33,7 +33,7 @@
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
-| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。[PI の量子多項式型は中心と分岐のトーリック性](../../sections/divisor_toric_class.tex)。[対数型の七点と自己双対偏極](../../sections/plane_node_cuspspin_class.tex)、[種数二または三との同時復元](../../sections/plane_node_cuspspinpair_class.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
+| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。[PI の量子多項式型は中心と分岐のトーリック性](../../sections/divisor_toric_class.tex)。[対数型の七点と自己双対偏極](../../sections/plane_node_cuspspin_class.tex)、[実乗法と種数二曲線](../../sections/septic_two_realcurve_theta.tex)、[三成分の交叉と二捩れの貼り合わせ](../../sections/septic_two_join_exchange.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | [三切断の種数 3 の K3](../../sections/ore_quartic_class.tex)、[六つのWeierstrass点の順序](../../sections/ore_markedsix_bijection.tex) と[合流での逆構成](../../sections/ore_sixcollision.tex)。[三次曲面の八圏](../../sections/ore_eightclasses_count.tex) と[二偶シータ標数](../../sections/ore_eventheta_cubic.tex)。[固定母線の三型](../../sections/ore_fixedmark.tex) と [二つの楕円商を持つ種数二曲線](../../sections/ore_biquotient_curve.tex)。[II型は一面](../../sections/ore_endselect_intrinsic.tex)、[III型は印なし](../../sections/ore_outer_recovery.tex) で固定母線第一型を復元。固定点の合流でも [II型の対](../../sections/ore_parapair_class.tex) と [III型の一枚の有理曲面](../../sections/ore_paracap_surface.tex) が内在的。複数の境界を通る族 | 高。負・反転・七次の幾何との関係 |
 | R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。[正規化の吹上げと交叉の族](seventeen-geometries.md#純平方の極限と反転成分)。三枝の貼合せを越える圏の族の降下が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
@@ -790,6 +790,10 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 [七点からの三つの比](../../sections/septic_two_labels.tex) と [二捩れによる番号の対応](../../sections/septic_two_labels_map.tex) を使い、[種数二曲線を直接復元できる](../../sections/septic_two_labels_rigid.tex)。
 
 [分岐に直線を含む場合](../../sections/septic_two_four.tex) のうち三点が商で相異なるものは [位数四の自己同型を持つ種数二曲線](../../sections/septic_two_four_group.tex) と対応し、[四直線ではBolza曲線](../../sections/septic_two_four_bolza.tex) を得る。
+
+[第三成分との交叉](../../sections/septic_two_bielliptic.tex) では [六分岐点の模型](../../sections/septic_two_bielliptic_model.tex) から [二次同種写像で結ばれる二つの楕円商](../../sections/septic_two_bielliptic_map.tex) が得られる。
+
+[二捩れ点の貼り合わせ](../../sections/septic_two_join.tex) と [交叉の母数](../../sections/septic_two_join_smooth.tex) から、[貼り合わせの変更が二圏を交換する](../../sections/septic_two_join_exchange.tex) ことが積主偏極の例外を含めて従う。
 
 [八点と十二点の鉛筆](../../sections/interpolation_even.tex) の基底から特異点をたどり、[七次と中央の楕円曲線を復元](../../sections/interpolation_branch.tex) する。十二点では三次偏極の二乗を四つの錐で指定する。[配置空間上の大域Poisson構造](../../sections/pointed_elliptic.tex) は滑らかな範囲で有標楕円曲線と非零正則微分を記録する。[零スキーム、Casimir関数と一次項](../../sections/pointed_casimir.tex) から [両成分での圏の復元](../../sections/pointed_categories.tex) ができる。中央では [五次の楕円曲線のChow形式と六次元のPoisson多様体](../../sections/pencil_central.tex) でも分類できる。
 

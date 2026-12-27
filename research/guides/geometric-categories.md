@@ -420,6 +420,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [位数四の自己同型を持つ種数二曲線](../../sections/septic_two_four_group.tex) により
 [実乗法の印を忘れた分類とBolza曲線](../../sections/septic_two_four_bolza.tex) が得られる。
 
+[三成分の交叉と二つの比の一致](../../sections/septic_two_bielliptic.tex) から
+[六分岐点の模型](../../sections/septic_two_bielliptic_model.tex) を得て、
+[二つの楕円商と二次同種写像](../../sections/septic_two_bielliptic_map.tex) を復元する。
+
+[核を合わせる二捩れの貼り合わせ](../../sections/septic_two_join.tex) と
+[六根から求める母数](../../sections/septic_two_join_smooth.tex) により、
+[同じ偏極を持つ二圏を貼り合わせの変更で交換する](../../sections/septic_two_join_exchange.tex)。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
