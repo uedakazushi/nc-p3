@@ -5275,6 +5275,10 @@ PY
 
 [十五の相異なる符号](../../sections/walsh_igjet.tex) により [二次の変化](../../sections/walsh_igjet_line.tex) が各直線上に一つの四次式を与える。単純対象が四つの [三重点だけで二重に消える](../../sections/walsh_igjet_order.tex)。
 
+[五角形](../../sections/walsh_igpentagon.tex) の [頂点をならす](../../sections/walsh_igpentagon_smooth.tex) と、十二の十次元成分で [楕円正規五次曲線](../../sections/walsh_igpentagon_curve.tex) が得られる。一般横断型は A1 である。
+
+[三重点での対称行列](../../sections/walsh_igmatrix.tex) と [階数一条件](../../sections/walsh_igmatrix_rank.tex) を用いると、[残る五頂点に五節点](../../sections/walsh_igmatrix_nodes.tex) が生じる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
