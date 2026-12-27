@@ -2606,6 +2606,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [六曲線の完全二部グラフ](../../sections/divisor_sixcurves_graph.tex) を与える。
 [片側の二曲線から被覆と九軌道を復元](../../sections/divisor_sixcurves_recover.tex) できる。
 
+[長さ二の道と二つの商群](../../sections/divisor_common.tex) から
+[共通隣接頂点は一つか三つ](../../sections/divisor_common_count.tex) と分かる。
+[四辺の閉路の拡張が一意](../../sections/divisor_common_unique.tex) なので完全二部グラフから必ず被覆が戻る。
+
+[各頂点で三辺が共有する点対](../../sections/divisor_pointpair.tex) は
+[切断の印そのもの](../../sections/divisor_pointpair_mark.tex) である。
+[完全二部グラフとその中の一辺で切断を分類](../../sections/divisor_pointpair_incidence.tex) する。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
