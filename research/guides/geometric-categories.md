@@ -1702,6 +1702,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [一節点まで許した種数二曲線](../../sections/ore_biquotient_curve.tex) と
 [二つの楕円商の接合](../../sections/ore_biquotient_elliptic.tex) になる。
 
+第一型では [有理楕円曲面](../../sections/ore_half.tex) と
+[二捩れ切断と一ファイバー](../../sections/ore_half_class.tex) から圏が戻り、
+[両楕円商も取り出せる](../../sections/ore_half_quotients.tex)。
+
+[底の吹き上げ](../../sections/ore_kulikov.tex) による
+[II型Kulikov模型](../../sections/ore_kulikov_model.tex) では
+[面の選択が二重被覆の符号](../../sections/ore_kulikov_choice.tex) を与える。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
