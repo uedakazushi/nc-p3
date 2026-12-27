@@ -118,6 +118,8 @@
 
 [十二点の安定群](../../sections/divisor_symaction.tex) は [滑らかな四次 K3 曲面のシンプレクティック作用](../../sections/divisor_symaction_cover.tex) から得られる。 [例外鎖での制限](../../sections/divisor_link.tex) と [持上げの符号](../../sections/divisor_link_table.tex) が Brauer 類の計算を与える。 [超越類の例外曲線表示](../../sections/divisor_twist.tex) による [位数二の公式](../../sections/divisor_twist_formula.tex) は偏極に依存しない。[捻りを残しても三軌道が合流する](../../sections/divisor_twist_forget.tex)。 [捻った核からの復元](../../sections/divisor_ker.tex) により [量子側との指数二の埋込み](../../sections/divisor_ker_incidence.tex) と [積分変換による同値の分類](../../sections/divisor_ker_transform.tex) を得る。
 
+[有限列の畳込み](../../sections/divisor_kernelproof.tex) と [振幅の一様な評価](../../sections/divisor_kernelproof_bound.tex) から [零次元の層の像を保つ核](../../sections/divisor_kernelproof_point.tex) が得られる。 [非分裂拡大での検査](../../sections/divisor_pointtest.tex) で [この核は同値を与える](../../sections/divisor_pointtest_equivalence.tex)。従って [捻ったアーベル圏と三角圏の分類はともに印を忘れた辺](../../sections/divisor_pointtest_richelot.tex) になる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
