@@ -5219,6 +5219,10 @@ PY
 
 [再構成の全次数の確認](../../sections/walsh_adeinverse.tex) と [有理二重点切断の分類定理](../../sections/walsh_adeinverse_class.tex) により、切断を指定すると平方四の偏極 K3 と印の例外 Weyl 軌道を得る。添字の移動と切断の取替えで無標識の圏に戻る。[接切断の判定](../../sections/walsh_adeinverse_point.tex) は収縮される曲線との交点だけを使う。
 
+横断切断で [行列単位を持ち上げ](../../sections/walsh_skewlift.tex)、[交換子の定数項](../../sections/walsh_skewlift_normal.tex) を [順序付き根](../../sections/walsh_skewlift_root.tex) に変換する。中心の持上げで恒等成分が消える。
+
+[局所自明な偏極変形の上界](../../sections/walsh_sliceglobal.tex) と [四隅の導分の貼合せ](../../sections/walsh_sliceglobal_kernel.tex) によって、[全ての Walsh の AS 点での滑らかさ](../../sections/walsh_sliceglobal_smooth.tex) が分かる。全中心を持ち上げる部分を取る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
