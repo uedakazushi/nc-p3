@@ -633,6 +633,14 @@ PY
 [九本の母線と三十六点](../../sections/cubic_four_exchange_involution.tex) および
 [四回転で加わる十八点](../../sections/cubic_four_exchange_complete.tex) を得る。
 
+[九つの符号の行列](../../sections/cubic_four_split.tex) と
+[共線三点への帰着](../../sections/cubic_four_split_triples.tex) から、
+[可約接触曲線の十二本の鉛筆](../../sections/cubic_four_split_pencils.tex) を得る。
+
+[三平方の平面を交換する条件](../../sections/cubic_four_splitmark.tex) は
+[二乗がマイナス二倍の自己準同型](../../sections/cubic_four_splitmark_fricke.tex) で決まる。
+[二圏を与える可約曲線は一つ](../../sections/cubic_four_splitmark_class.tex) である。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
