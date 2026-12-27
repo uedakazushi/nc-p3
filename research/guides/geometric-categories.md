@@ -729,6 +729,14 @@ PY
 [連結な正規化の写像の全ファイバー](../../sections/cubic_incidence_orbit_inverse.tex) を求める。
 [種数一の等差条件と一対の印](../../sections/cubic_incidence_orbit_pair.tex) で核も分かる。
 
+[回転の三次曲面への降下](../../sections/cubic_incidence_cyclic.tex) と
+[二変数三次の二重根](../../sections/cubic_incidence_cyclic_polynomial.tex) から
+[種数四と七を結ぶ巡回六重被覆](../../sections/cubic_incidence_cyclic_cover.tex) を得る。
+
+[種数一で三つの核を巡回する変換](../../sections/cubic_incidence_nine.tex) と
+[九枚のアフィン群](../../sections/cubic_incidence_nine_group.tex) を求め、
+[三つの種数の中間曲線](../../sections/cubic_incidence_nine_flex.tex) を変曲点で記述する。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
