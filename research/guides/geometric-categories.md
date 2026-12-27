@@ -1409,6 +1409,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [六方向が合流してもKummer曲面を与える](../../sections/ore_kleinpair_plane.tex)。
 [三つの対合で重根、負との交叉、第三の二根の合流](../../sections/ore_kleinpair_boundary.tex) を読む。
 
+[偶符号の普遍被覆](../../sections/ore_signquot.tex) の
+[十五座標の線型関数](../../sections/ore_signquot_code.tex) と
+[整数サイクルの像](../../sections/ore_signquot_cycles.tex) をリンクから求める。
+
+[四分の一の引戻しで整超越格子を比較](../../sections/ore_quarterpull.tex) する。
+[Gale双対で抽象曲面は変わらず](../../sections/ore_quarterpull_gale.tex)、
+[Picard数十六なら二曲面を相互に復元](../../sections/ore_quarterpull_recover.tex) できる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
