@@ -1425,6 +1425,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [完全交叉上の奇数次数](../../sections/ore_oddcurve_up.tex) と
 [十五点を奇数重複度で通る奇数次の分裂曲線](../../sections/ore_oddcurve_plane.tex) の両方で判定できる。
 
+[特性元の最小の長さ](../../sections/ore_oddmin.tex) は
+[六接線と同値](../../sections/ore_oddmin_conic.tex) であり、
+[一分岐点だけ動かす周期](../../sections/ore_oddmin_span.tex) も五次元を張る。
+
+[六次元を張る三母数の周期](../../sections/ore_oddperiod.tex) の
+[二階微分で超平面切断の張る空間を決定](../../sections/ore_oddperiod_span.tex) する。
+[Picard数十七で消滅と非消滅がともに解析的に稠密](../../sections/ore_oddperiod_dense.tex) となる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
