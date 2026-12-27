@@ -6509,6 +6509,14 @@ PY
 [二組の弦に会う直線](../../sections/walsh_twinssecant_chord.tex) を用いて
 [第二の境界を割線多様体と同定](../../sections/walsh_twinssecant_variety.tex) する。
 
+鉛筆の [基底での滑らかさ](../../sections/walsh_twinscy.tex) と
+[法錐の平面三次曲線](../../sections/walsh_twinscy_cone.tex) を調べると、
+[横断型が変わる二十五点](../../sections/walsh_twinscy_twentyfive.tex) が一軌道となる。
+
+[二回の楕円曲線の吹上げ](../../sections/walsh_twinsresolution.tex) と
+[反標準因子の Euler 数](../../sections/walsh_twinsresolution_euler.tex) により、
+[Calabi–Yau 三次元多様体と三形式への作用](../../sections/walsh_twinsresolution_cy.tex) を得る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
