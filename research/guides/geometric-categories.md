@@ -1730,6 +1730,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [複比写像の分岐対](../../sections/ore_translation_class.tex) で復元し、
 [指定ファイバーを忘れた効果](../../sections/ore_translation_unmarked.tex) も分かる。
 
+[重根も保つ弧](../../sections/ore_parahalf.tex) で固定点を合流させると
+[二星型の等自明な面](../../sections/ore_parahalf_limits.tex) を含む
+[放物型でのII型退化](../../sections/ore_parahalf_model.tex) を得る。
+
+[必要な二捩れは内在的](../../sections/ore_parapair.tex) なので
+[有理曲面と反標準曲線](../../sections/ore_parapair_class.tex) または
+[印のないII型](../../sections/ore_parapair_glue.tex) で分類できる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
