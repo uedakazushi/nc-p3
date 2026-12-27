@@ -689,6 +689,14 @@ PY
 [平行移動の剛性](../../sections/cubic_incidence_affine_constants.tex) から、
 [正規化が分岐または分裂するとき圏は一つ](../../sections/cubic_incidence_affine_category.tex) と分かる。
 
+[三角形の和による核の抽出](../../sections/cubic_incidence_lift.tex) と
+[四十五の三角形](../../sections/cubic_incidence_lift_period.tex) を使い
+[六点の商への持上げ](../../sections/cubic_incidence_lift_marks.tex) を構成する。
+
+[二次同種写像による重みの二倍化](../../sections/cubic_incidence_theta.tex) は
+[一次項から二次項への線型同型](../../sections/cubic_incidence_theta_linear.tex) を誘導し、
+[反標準次数二の曲線を次数四の曲線に移す](../../sections/cubic_incidence_theta_curve.tex)。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
