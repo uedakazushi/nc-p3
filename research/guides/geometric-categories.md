@@ -2441,6 +2441,14 @@ PY
 [四つの分岐指数](../../sections/divisor_fiber_inertia.tex) は一つの関係ベクトルで決まる。
 [素数ごとの例](../../sections/divisor_fiber_example.tex) では素因子の分岐なしに同じ中心の上で導来同値類が任意に多くなる。
 
+[被覆上の標準対象の拡大](../../sections/divisor_blocks.tex) は各項で指標を全て集める。
+体積を64/dと書くと [各項は d の平方因子に応じて分かれる](../../sections/divisor_blocks_volume.tex)。
+[四組の充満強例外列から被覆での指数が戻り](../../sections/divisor_blocks_exceptional.tex)、d が平方因子を持たなければ一般点が分裂する。
+
+[根基の被覆上での冪](../../sections/divisor_residue.tex) と
+[被約跡と体の跡の比較](../../sections/divisor_residue_trace.tex) により、残る分岐が被覆上の整環の跡双対を決める。
+[各標準対象の自己射](../../sections/divisor_residue_end.tex) にも同じ長さの式がある。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

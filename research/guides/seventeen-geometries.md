@@ -92,6 +92,8 @@
 
 [四境界と極](../../sections/divisor_toric.tex) から [対角被覆](../../sections/divisor_toric_quotient.tex) を取り出すと、[量子型の判定は射影中心と分岐のトーリック性](../../sections/divisor_toric_class.tex) となる。 [対の実現条件](../../sections/divisor_lattice.tex) と [全自己同型の作用](../../sections/divisor_lattice_group.tex) は指標格子で読める。 [固定した対の上の全類](../../sections/divisor_fiber.tex) と [各分岐指数](../../sections/divisor_fiber_inertia.tex) が決まり、[同一中心で分岐なしの圏が任意に多数](../../sections/divisor_fiber_example.tex) となる。
 
+[最大被覆上の拡大](../../sections/divisor_blocks.tex) と [各項の重複度](../../sections/divisor_blocks_volume.tex) は [四組の充満強例外列と一般点の指数](../../sections/divisor_blocks_exceptional.tex) を与える。 [被覆に移した根基](../../sections/divisor_residue.tex) と [相対跡](../../sections/divisor_residue_trace.tex) で [全頂点での跡双対の長さ](../../sections/divisor_residue_end.tex) が分かる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
