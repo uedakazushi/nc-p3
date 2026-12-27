@@ -4039,6 +4039,10 @@ PY
 
 [点の逆像の有限長性](../../sections/octad_phase.tex)、[二移動と負の射による点の対応](../../sections/octad_phase_simple.tex)、[曲線上の束による検査](../../sections/octad_phase_bundle.tex) から、[全体の一シフトで共通商の心が戻る](../../sections/octad_phase_uniform.tex)。節点と尖点を含み、相手には整性を仮定しない。
 
+[標準対象と八項の制限](../../sections/octad_torelli.tex) を比較すると、[制限の行列式がアフィン周期そのもの](../../sections/octad_torelli_period.tex) となる。[整な四次曲線の許容八点で導来同値とアーベル圏同値の存在は同値](../../sections/octad_torelli_class.tex) である。
+
+[曲線外の単純](../../sections/octad_exact.tex) と [余分なコホモロジーの剛性](../../sections/octad_exact_rigid.tex) を調べ、[周期零の根から共面四点を作る](../../sections/octad_exact_wall.tex)。[全ての導来同値が全体シフトを除いて心を保つ条件](../../sections/octad_exact_criterion.tex) は周期零の根がないことである。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
