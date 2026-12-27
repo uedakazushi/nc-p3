@@ -1646,6 +1646,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [Euler数164](../../sections/ore_ighodge_euler.tex) から
 [境界の全関係とHodge数](../../sections/ore_ighodge_boundary.tex) を得る。
 
+[十曲面を分岐とする被覆](../../sections/ore_igcy.tex) に
+[Calabi–Yau模型](../../sections/ore_igcy_resolution.tex) があり
+[切断を持つKummer曲面の族](../../sections/ore_igcy_kummer.tex) となる。
+
+[分岐のEuler数と二次コホモロジー](../../sections/ore_igrigid.tex) で
+[剛性](../../sections/ore_igrigid_hodge.tex) を示し
+[六次の第三コホモロジーを五因子に分ける](../../sections/ore_igrigid_five.tex)。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
