@@ -5279,6 +5279,12 @@ PY
 
 [三重点での対称行列](../../sections/walsh_igmatrix.tex) と [階数一条件](../../sections/walsh_igmatrix_rank.tex) を用いると、[残る五頂点に五節点](../../sections/walsh_igmatrix_nodes.tex) が生じる。
 
+印付き三重点で [二軸の二次項](../../sections/walsh_igpinch.tex) を追うと、各点から [二つの退化点](../../sections/walsh_igpinch_type.tex) を得る。
+[曲線の吹上げ](../../sections/walsh_igpinch_total.tex) は十個の可約ファイバーを持つ円錐曲線束を例外因子とし、五節点を残す。
+
+[五つの二次式](../../sections/walsh_chord.tex) は楕円正規五次曲線の割線を [二次対称積のスクロール](../../sections/walsh_chord_scroll.tex) に縮める。
+[四次式を二次式に移す同型](../../sections/walsh_chord_quadric.tex) は井草型から来るという仮定を要しない。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
