@@ -2307,6 +2307,12 @@ PY
 [左右の反変同値](../../sections/divisor_perverse.tex) は余次元一の三角商に降りる。
 各コホモロジーの [捩れなし部分と有限長部分](../../sections/divisor_perverse_edge.tex) が双対の二つの次数に分かれる。
 
+[サイクルの特殊化で失う次元](../../sections/divisor_edge.tex) を線型で抑える。
+商で逆にした射を含む族も [捩れなし部分への作用](../../sections/divisor_edge_regular.tex) は正則に変わる。動く複体の一様消滅を仮定しない。
+
+[直線の三角の移送](../../sections/divisor_triangle.tex) では有限個の矢に共通の分母を取り、連結射の像が有限長であることを証明する。
+[各コホモロジーの一般階数](../../sections/divisor_triangle_linear.tex) は一定であり、[格子には二つの符号](../../sections/divisor_triangle_lattice.tex) だけが添字移動のほかに残る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
