@@ -430,7 +430,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [有理同値で二等分した曲線](../../sections/walsh_residue_eval.tex) により、二次のコホモロジー類の評価を楕円曲線上の二捩れに移せる。 [超平面の二乗](../../sections/walsh_parity.tex) に適用すれば、[Walsh に必要なノルムの解](../../sections/walsh_parity_choice.tex) が決まる。 [井草型からの稠密性](../../sections/walsh_bispread.tex) と [全点への延長](../../sections/walsh_bispread_all.tex) で十分性も従う。 [K3 切断の印を与える式](../../sections/walsh_bimark_formula.tex) によって、[五節点型の無標識の圏と幾何の一対一対応](../../sections/walsh_bimark_class.tex) が得られる。
 
-[割線の錐の排除](../../sections/walsh_bireg.tex) と [原始な因子類](../../sections/walsh_bireg_primitive.tex) を用いると、[四次の逆構成](../../sections/walsh_bireg_inverse.tex) は合流を許す。 [全 Brauer 群は二端点のトレースの核と二重直線の重複度で決まる](../../sections/walsh_bitrace_kernel.tex)。[分岐のない部分](../../sections/walsh_bitrace_unramified.tex) は高々位数二である。
+[割線の錐の排除](../../sections/walsh_bireg.tex) と [原始な因子類](../../sections/walsh_bireg_primitive.tex) を用いると、[四次の逆構成](../../sections/walsh_bireg_inverse.tex) は合流を許す。 [全 Brauer 群は二端点のトレースの核と二重直線の重複度で決まる](../../sections/walsh_bitrace_kernel.tex)。[分岐のない部分](../../sections/walsh_bitrace_unramified.tex) は高々位数二である。 [二重直線の寄与](../../sections/walsh_bitangent.tex) を選別すると、エタールの場合に [全 Brauer 群の階数](../../sections/walsh_bitangent_rank.tex) が得られる。 [分岐のない留数に対する分類](../../sections/walsh_binorm_class.tex) は退化点と孤立点の合流を許す。
 
 [有理二重点だけを許す全ての正規反標準切断の分類](../../sections/walsh_adeinverse_class.tex) は、最小解消の偏極と法 4 の印の例外 Weyl 軌道を使う。[三条件](../../sections/walsh_adecut.tex) から [窓と切断を復元](../../sections/walsh_adeinverse.tex) でき、[中心の滑らかな点で接した場合](../../sections/walsh_adeinverse_point.tex) も判別する。 横断切断での [積と順序付き根](../../sections/walsh_skewlift_root.tex) が切断の変形を与える。移動は偏極の加算であり、同じ中心と Brauer 類で切断を取り替えて圏同値類を得る。
 

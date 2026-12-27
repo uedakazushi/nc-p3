@@ -5315,6 +5315,12 @@ PY
 [退化ファイバーでの境界](../../sections/walsh_bitrace.tex) と [二端点のトレース](../../sections/walsh_bitrace_kernel.tex) により Brauer 群を計算する。
 [分岐のない指標](../../sections/walsh_bitrace_unramified.tex) の外に出るには二重直線が少なくとも二か所必要である。
 
+[二つの二重直線](../../sections/walsh_bitangent.tex) に由来する端点は同時に現れない。
+[被覆変換による次数三のずれ](../../sections/walsh_bitangent_type.tex) と [二捩れの全ての実現](../../sections/walsh_bitangent_rank.tex) から、正規化がエタールなら Brauer 群の階数を読める。
+
+[単純退化への変形](../../sections/walsh_binorm.tex) で [留数の持上げを移送](../../sections/walsh_binorm_transport.tex) できる。
+従って [分岐のない留数に対する一対一対応](../../sections/walsh_binorm_class.tex) は孤立点と円錐曲線の退化点の合流を全て許す。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
