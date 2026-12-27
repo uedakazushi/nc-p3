@@ -2474,6 +2474,15 @@ PY
 [余次元一でAzumaya](../../sections/divisor_saturate_azumaya.tex) となる。
 [射影三空間なら分裂束と群作用の倍率を得る](../../sections/divisor_saturate_split.tex)。
 
+射影三空間の有限群商として分岐まで実現すれば
+[全ての移動で倍率が非退化](../../sections/divisor_finitegroup.tex) であり、
+[逆構成](../../sections/divisor_finitegroup_realize.tex) も成立する。
+[慣性群と分岐の対応](../../sections/divisor_finitegroup_inertia.tex) は全頂点の整環の延長を決める。
+
+[全ての有限Galois被覆の中での最大性](../../sections/divisor_uniform.tex) から射影三空間の被覆が戻る。
+[非可換群も含む自然な一対一対応](../../sections/divisor_uniform_class.tex) のデータは射影作用と倍率の剰余類であり、
+[個々のアーベル圏同値の差](../../sections/divisor_uniform_functor.tex) は一次元指標である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

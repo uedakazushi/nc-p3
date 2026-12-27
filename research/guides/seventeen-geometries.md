@@ -96,6 +96,8 @@
 
 [格子の安定群](../../sections/divisor_orbit.tex) から [最小軌道](../../sections/divisor_orbit_minimum.tex) を求め、[標準列を与える軌道](../../sections/divisor_orbit_optimal.tex) を識別する。 [四組の差による生成](../../sections/divisor_invariant.tex) と [不変な捩れの作用](../../sections/divisor_invariant_translate.tex) により [体積32の二つの場合](../../sections/divisor_invariant_two.tex) を得る。 不変な捩れが推移的なら [中心拡大の被覆](../../sections/divisor_tower.tex) と [線型系](../../sections/divisor_tower_paths.tex) から [射影三空間](../../sections/divisor_tower_space.tex) が戻る。 一般の有限被覆でも [根基で拡げた整環](../../sections/divisor_saturate.tex) は [余次元一でAzumaya](../../sections/divisor_saturate_azumaya.tex) となり、[射影三空間では倍率が決まる](../../sections/divisor_saturate_split.tex)。
 
+射影三空間の有限群商では [非退化な倍率](../../sections/divisor_finitegroup.tex) から [逆構成](../../sections/divisor_finitegroup_realize.tex) を行い、[全分岐と行列環](../../sections/divisor_finitegroup_inertia.tex) を回復する。 [全有限被覆での最大性](../../sections/divisor_uniform.tex) により [作用と倍率の剰余類による全単射](../../sections/divisor_uniform_class.tex) と [各同値](../../sections/divisor_uniform_functor.tex) が決まる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
