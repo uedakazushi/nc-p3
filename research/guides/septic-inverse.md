@@ -1,4 +1,4 @@
-# 七次成分の全係数への逆変換
+# 双楕円七次曲線型の全係数への逆変換
 
 [復元と降下、特殊化の証明](../../sections/septic_inverse.tex)。
 [八係数の変換群](../../sections/septic_complete_chart.tex)の全域を扱う。
@@ -20,7 +20,7 @@ python3 computations/septic_inverse.py "$d/a.json" "$d/b.json"
 
 一辺のJSONは16行6列を行順に並べた長さ96の配列とする。各成分は整数または有理数の文字列にする。
 各列が関係であり、左右の文字の番号を0から始めて $4i+j$ 行に語 $ij$ の係数を置く。
-初めから標準形やAS性を仮定する必要はない。`septic_AS` が偽なら七次成分のAS部分には入らない。
+初めから標準形やAS性を仮定する必要はない。`septic_AS` が偽なら双楕円七次曲線型のAS部分には入らない。
 他の成分でのAS性はこの否定からは分からない。
 
 - `ordered` は復元された $(f,p,g,q,d,e,t,\lambda)$、`eigenvalue` は $\mu$。
@@ -57,7 +57,7 @@ python3 computations/septic_inverse.py "$d/end.json" "$d/start.json"
 ~~~
 
 出発点の最小周期は2で、中間類と終点の最小周期は1。
-終点だけがBell片側反転成分との交叉である。二方向の比較で特殊化の向きを確かめられる。
+終点だけが調和六直線型との交叉である。二方向の比較で特殊化の向きを確かめられる。
 
 ## 計算の範囲
 

@@ -1,4 +1,4 @@
-# 七次成分の五座標と係数体
+# 双楕円七次曲線型の五座標と係数体
 
 [証明](../../sections/septic_rational_chart.tex)と[八係数表示](../../sections/septic_complete_chart.tex)を参照。
 有理数は整数または分数で指定する。実行環境は [requirements-symbolic.txt](../../requirements-symbolic.txt) に従う。

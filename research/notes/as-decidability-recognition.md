@@ -600,22 +600,22 @@ $
 
 二次双対が有限Frobenius型14641となる候補空間の射影化を $Q$、そのAS部分を $K$、全量子窓の飽和を $S$ とする。$F$ を軌道閉包が $S$ に会う候補全体、$D$ を $F$ の $Q$ 内の閉包とする。$D$ は量子点だけの閉包と区別する。四つの一文字の積は通常の多項式環であり、自由な交換倍率で量子窓を尽くす。閉軌道と極大トーラスは外部の `filt-separated` の s=0 で確認できる。外部定理により $D\cap U_{4,N}=D\cap K=F$ となる N を有限探索できる。三表を使えば内部の [構成可能な被覆の判定](../../sections/global_component_coverage.tex) `thm:constructible-cover-finite-certificate` を $D$ に制限してもよい。$U_{4,N}$ は二次双対の内部次数 N までの bar 検査。N の数値は未算出。標数零の代数閉体には、有限な一径数表示と閉包、各有限検査を移行する。実際、$F\subset K$ は群不変開条件を各次数で用い、$D\cap U_{4,N}\subset F$ は一つの有限条件なので十分である。
 
-$Y\subset Q$ を基底変更不変な既約閉集合で、一般点が周期二の表示を持たないものとする。下記の周期表と [Walsh成分の量子点](../../sections/global_component_coverage.tex) `thm:walsh-component-period-one-anchor` の一軌道 $q_*$ を用いると、次の等式と同値が成り立つ。$C$ は同定理の射影75次元成分を $Q$ に制限したもの、$F(q_*)$ はこの一軌道へ退化する全点である。
+$Y\subset Q$ を基底変更不変な既約閉集合で、一般点が周期二の表示を持たないものとする。下記の周期表と [30節点四次三様体型の量子点](../../sections/global_component_coverage.tex) `thm:walsh-component-period-one-anchor` の一軌道 $q_*$ を用いると、次の等式と同値が成り立つ。$C$ は同定理の射影75次元成分を $Q$ に制限したもの、$F(q_*)$ はこの一軌道へ退化する全点である。
 
 $$
  Y\cap D\cap U_{4,N}=Y\cap F(q_*)=Y\cap D\cap K\cap C,
  \qquad Y\cap D\cap U_{4,N}\ne\varnothing\ \Longleftrightarrow\ q_*\subset Y .
 $$
 
-実際、周期二の表示を持つ開近傍と $Y$ は交わらない。よって $Y$ の量子点は原始四乗根の一軌道だけである。Walsh成分の表示 $(1,1,-i,-i,1,-1)$ で $X_jX_k=q_{jk}X_kX_j$ としたとき $T_{012},T_{013},T_{023},T_{123}$ は $-i,i,-i,i$ となり、有向面値は全部 $i$ である。逆規約では全てその逆数となる。$Y\cap F$ の点の量子極限も $Y$ に入る。`filt-weight` で一径数を選べ、[量子点への流入の所属](../../sections/quantum_ore_component_incidence.tex) の `thm:quantum-ore-incidence` によりその全点が $C$ に入る。逆に $q_*$ 自身は正例である。
+実際、周期二の表示を持つ開近傍と $Y$ は交わらない。よって $Y$ の量子点は原始四乗根の一軌道だけである。30節点四次三様体型の表示 $(1,1,-i,-i,1,-1)$ で $X_jX_k=q_{jk}X_kX_j$ としたとき $T_{012},T_{013},T_{023},T_{123}$ は $-i,i,-i,i$ となり、有向面値は全部 $i$ である。逆規約では全てその逆数となる。$Y\cap F$ の点の量子極限も $Y$ に入る。`filt-weight` で一径数を選べ、[量子点への流入の所属](../../sections/quantum_ore_component_incidence.tex) の `thm:quantum-ore-incidence` によりその全点が $C$ に入る。逆に $q_*$ 自身は正例である。
 
-従って、この種の任意個の候補成分と $D$ の多重交叉について、各候補が $q_*$ を含むかだけを調べればよい。全てが含めば同じ周期一点が証人となり、一つでも含まなければ同じ N 以内に空になる。これは $D$ 外でのWalsh成分との交叉を排除しない。個々の周期四点が必ず $D$ に入るという主張でもない。前提は一般点での周期の制限で、単発の周期四点の存在だけでは足りない。
+従って、この種の任意個の候補成分と $D$ の多重交叉について、各候補が $q_*$ を含むかだけを調べればよい。全てが含めば同じ周期一点が証人となり、一つでも含まなければ同じ N 以内に空になる。これは $D$ 外での30節点四次三様体型との交叉を排除しない。個々の周期四点が必ず $D$ に入るという主張でもない。前提は一般点での周期の制限で、単発の周期四点の存在だけでは足りない。
 
 外部・内部の該当する仮定と証明、倍率の規約を照合した。内部の全上流の独立監査、隣接階数だけの周囲スキーム全体への拡張、形式証明、分類本体の新たな被覆完了は主張しない。
 
 ## 量子点を通る全候補の周期とKoszul開近傍
 
-**帰結。一般最小周期四の既約成分が量子点を含むなら、その量子点は四つの面値が全て同じ原始四乗根となる一軌道に限られる。** 四辺有限性は仮定しない。一般点が周期二の表示を持たない既約族の閉包にも同じ制限がある。孤立split成分は前節の通り量子点に会わない。
+**帰結。一般最小周期四の既約成分が量子点を含むなら、その量子点は四つの面値が全て同じ原始四乗根となる一軌道に限られる。** 四辺有限性は仮定しない。一般点が周期二の表示を持たない既約族の閉包にも同じ制限がある。等調和五直線型は前節の通り量子点に会わない。
 
 固定出典は [as-decidability v0.42](https://github.com/uedakazushi/as-decidability/blob/2b60a90d55804ba8b8e4934739d09c07e3ed5611/papers/sections/resonance-reduction.tex) の `rr-quantum` と `rr-period`。四窓は位置別基底変更を許し、二次双対が有限Frobenius型 14641 である候補空間内で考える。周期は添字保持同型での表示の周期である。表は特定の量子背景への退化ファイバーを超えて、**その点のあるZariski開近傍の全候補**に成り立つ。アフィンでの定理をスカラーで飽和し射影化する。固定出典の基礎体は複素数体。表の主張は代数閉体、標数零でも成り立つ。実際、切片・移動・整数関係の証明はこの仮定だけで成立し、三文字の有効開部分の条件も有限な階数・幾何学性条件である。必要ならば有効開部分の包含は代数閉体の移行原理で、そこからのbar完全性は各内部次数ごとに同じ原理で移せる。
 
@@ -649,7 +649,7 @@ $$
 
 **全 K には少なくとも六つの連結成分がある。** 既知十七成分のうち次の五つは、未知の周囲成分も含めて他成分と K 内で交わらない。
 
-- 孤立split成分は [孤立点定理](../../sections/isolated_split_component.tex) `thm:isolated-split-component` で半安定部分が一つの周囲滑らかな軌道。[全AS半安定性](../../sections/all_as_semistability.tex) `thm:all-as-semistable` によりAS部分もこの一軌道。
+- 等調和五直線型は [孤立点定理](../../sections/isolated_split_component.tex) `thm:isolated-split-component` で半安定部分が一つの周囲滑らかな軌道。[全AS半安定性](../../sections/all_as_semistability.tex) `thm:all-as-semistable` によりAS部分もこの一軌道。
 - 共役な二軌道成分 C_op⁺, C_op⁻ は大域被覆節 `thm:fourteenth-open-orbit-component` と `cor:fifteenth-conjugate-open-orbit-component` によりそれぞれ全AS点が周囲の滑らかな点で、各々にちょうど二軌道ある。
 - 三対一の二成分 I_(3,1)⁺, I_(3,1)⁻ は同節 `thm:seventeen-distinct-as-components` により各々一つのAS軌道で、他成分とのAS交叉がない。
 
@@ -659,15 +659,15 @@ $$
 
 | 頂点数 | 既約成分 | 接続を与えるAS点 |
 | --- | --- | --- |
-| 9 | 多項式窓を含む六成分、Walsh、反転 B、負成分 C₋ | 多項式窓、Bᵢ（i²=−1）、四文字の全反可換量子窓 |
-| 2 | Bell片側反転と C₆₅ | K₀ |
-| 1 | Bell追加単純 | 一頂点 |
+| 9 | 多項式窓を含む六成分、Walsh、反転 B、二捩れ点付き楕円四次型 C₋ | 多項式窓、Bᵢ（i²=−1）、四文字の全反可換量子窓 |
+| 2 | 調和六直線型と C₆₅ | K₀ |
+| 1 | 複比六直線型 | 一頂点 |
 
-実際、最初の六成分は大域被覆節 `thm:twelve-distinct-as-components-period-one` による。同節 `thm:matrix-ore-triple-incidence` の Bᵢ は量子・Ore・負・Walsh に同時に属する。四文字の量子交換係数を全て −1 とする窓は二次双対が可換な平方零完全交叉であり、[中心PBW節](../../sections/central_pbw_components.tex) `lem:reversible-contains-all-ci-sharp` により反転 B にも属する。ここで Bᵢ は点の名前で、反転成分 B と区別する。二頂点の接続は [Bell境界](../../sections/c_ore_bell_boundary.tex) `prop:c-ore-bell-positive-incidence` による。
+実際、最初の六成分は大域被覆節 `thm:twelve-distinct-as-components-period-one` による。同節 `thm:matrix-ore-triple-incidence` の Bᵢ は量子・Ore・負・Walsh に同時に属する。四文字の量子交換係数を全て −1 とする窓は二次双対が可換な平方零完全交叉であり、[中心PBW節](../../sections/central_pbw_components.tex) `lem:reversible-contains-all-ci-sharp` により反転 B にも属する。ここで Bᵢ は点の名前で、楕円八次被覆型 B と区別する。二頂点の接続は [Bell境界](../../sections/c_ore_bell_boundary.tex) `prop:c-ore-bell-positive-incidence` による。
 
 したがって既知部分の連結性を決める残りの検査は、表の三行を単位とした三対の和集合間のAS交叉で足りる。二辺を肯定できれば残りは不要。分離を証明するには異なるブロックの交叉上で U_N が空となる一つの N を示せばよい。大域被覆節 `prop:bar-minor-cover-certificate` の根基所属で検証できる。上界八を全 K に移すには、例えば既知十七成分の全被覆が別途必要である。未知成分を介する接続や追加の連結成分、各既約成分が周期一に会うかは、この三対の検査のみからは決まらない。
 
-**局所計算の位置付け。** [一般の量子成分](https://github.com/uedakazushi/as-decidability/blob/78ef42d99259b7b9f355d651eb9bed470c28ffb2/papers/sections/quantum-components.tex) の `qc-chart` と `qc-global` は、d=4 の単一重複・重複値非単位の場合に [四窓局所環](../../sections/four_cycle_quantum_component_germs.tex) `thm:quantum-simple-wall-full-germ` の二枝と同じ積の方程式を与える。負位置一つの共鳴には単位面が二つ必要で、負位置二つの共鳴は対応する二面値の一致である。三補正が同じ負位置を持ち、アフィン次元61,63と交叉60（射影60,62と59）を得る。既存の二枝を追加の成分に数えない。
+**局所計算の位置付け。** [一般の四面体型](https://github.com/uedakazushi/as-decidability/blob/78ef42d99259b7b9f355d651eb9bed470c28ffb2/papers/sections/quantum-components.tex) の `qc-chart` と `qc-global` は、d=4 の単一重複・重複値非単位の場合に [四窓局所環](../../sections/four_cycle_quantum_component_germs.tex) `thm:quantum-simple-wall-full-germ` の二枝と同じ積の方程式を与える。負位置一つの共鳴には単位面が二つ必要で、負位置二つの共鳴は対応する二面値の一致である。三補正が同じ負位置を持ち、アフィン次元61,63と交叉60（射影60,62と59）を得る。既存の二枝を追加の成分に数えない。
 
 確認先は本repoの `7a6a99b5d529f2376693e043f58a1d3904f04ae3`（数学版1932）。上記の内部定理の記述と該当証明、外部定理の適用、五つの開閉性と四つの接続点を照合した。内部の全依存・外部as4係数表・全計算の再監査、三対の交叉判定、全Kの連結分割の決定は未実施。
 
@@ -683,7 +683,7 @@ $$
 
 全持上げは通常gradedの逐次Ore拡大にindexed同型となり、外部v0.31の `flclass-complete-indexed-classification` は、**商写像・その核・二変数部分を標識として保持しない全indexed同型類**を六行の非交和で記述する。量子模型、対称三係数族、可換二導分模型、一導分模型の値域階数2・1、および残る中心曲率二類である。一導分模型では曲率軌道を全て決定し、任意indexed同型が位置別スカラーを除いて通常graded同型となる。Jordan積と中心平方曲率は一導分模型に含め、重複を除く。対称族のindexed類A¹⊔4点と、選んだ一周期模型のgraded類A¹⊔6点の区別も保持する。
 
-nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称枝の全κ_bin分類・量子成分への所属を既に持つ。外部の曲率軌道・indexed剛性・全枝間分離を追加の入力とし、重なる結果は独立な証明として比較する。導分単独の標準形は既知の二次元evolution algebra分類（CLOR14）と同じであり、新規な分類とは扱わない。全分類表のnc-p3本文・成果台帳への組込証明、各成分への所属・交叉の照合は未完である。幅5の外部Frobenius認識を現在の最小既知判定幅とは扱わず、最小幅の最適性も主張しない。
+nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称枝の全κ_bin分類・四面体型への所属を既に持つ。外部の曲率軌道・indexed剛性・全枝間分離を追加の入力とし、重なる結果は独立な証明として比較する。導分単独の標準形は既知の二次元evolution algebra分類（CLOR14）と同じであり、新規な分類とは扱わない。全分類表のnc-p3本文・成果台帳への組込証明、各成分への所属・交叉の照合は未完である。幅5の外部Frobenius認識を現在の最小既知判定幅とは扱わず、最小幅の最適性も主張しない。
 
 純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートは一般の商認証と既存領域の証明義務を削減するものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。
 
@@ -798,7 +798,7 @@ S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Al
 
 ### nc-p3 側
 
-今回確認した受入れ前mainは `e54301bc2e9a5ed5049f5cb33cb2050f7b16cb9d`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。ribbonの内部 `thm:conic-ribbon-as` の本文・直接証明も読み、既知の分裂・Picard群・交互二束のKoszul認証・鉛筆構成との重複を区別した。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
+今回確認した受入れ前mainは `e54301bc2e9a5ed5049f5cb33cb2050f7b16cb9d`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・四面体型への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。ribbonの内部 `thm:conic-ribbon-as` の本文・直接証明も読み、既知の分裂・Picard群・交互二束のKoszul認証・鉛筆構成との重複を区別した。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -808,7 +808,7 @@ S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Al
 | [elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/elliptic_reversible_pencil.tex) | `thm:elliptic-pencil-all-as`、`thm:elliptic-pencil-integral-boundary`、`prop:elliptic-pencil-polygons`、`cor:elliptic-polygon-degree-balance` |
 | [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance`、`cor:reduced-quartic-conductor` |
 | [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
-| [global_component_coverage.tex（四重直線の内部正本）](https://github.com/uedakazushi/nc-p3/blob/1681f35995d5d6b9c506080816a6731b89d7a8d4/sections/global_component_coverage.tex) | `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum`。三次までの必要十分認識、全一周期性・固定graded分類による既知十七成分被覆、κ_bin=ab/g²による非可換非対称枝の分類・量子成分への所属。Jordanの可換二変数表示との重複例も含む。 |
+| [global_component_coverage.tex（四重直線の内部正本）](https://github.com/uedakazushi/nc-p3/blob/1681f35995d5d6b9c506080816a6731b89d7a8d4/sections/global_component_coverage.tex) | `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum`。三次までの必要十分認識、全一周期性・固定graded分類による既知十七成分被覆、κ_bin=ab/g²による非可換非対称枝の分類・四面体型への所属。Jordanの可換二変数表示との重複例も含む。 |
 | [ribbon_and_graph_recognition.tex](https://github.com/uedakazushi/nc-p3/blob/9d0c3a58092f11f13641efa5d7ac1c0718b1fc42/sections/ribbon_and_graph_recognition.tex) | `thm:conic-ribbon-as`。種数一ribbonの分裂とPicard群、交互二束の切断環のKoszul性、基点自由鉛筆による反転二窓のAS構成・同型を扱う内部結果。外部の双対表示や特定の持上げの認識と同一視しない。 |
 
 確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
@@ -1115,7 +1115,7 @@ $$
 
 `fcf-rank-two-isomorphism` により、全indexed同型で H(κ)≅H(λ) となる必要十分条件は λ=±κ である。ここでκは曲率母数であり、選んだ正規化表示の商ではκ=−δとなる。これはnc-p3の非可換非対称枝で使う **κ_bin=ab/g²=−(q−1)²/(q+1)²とは別の不変量**である。
 
-nc-p3の `thm:fourfold-nonsymmetric-quantum-stratum` は、量子/Jordan積への縮約と六母数表示を既に独立に持ち、さらに量子成分Lへの肯定的所属を証明している。外部の同じ枝の結果はその独立証明・全indexed自己同型の明示として比較し、新しい未認証成分の発見とはしない。特にJの変数を(x′,y′,w′,z′)=(x,w,y,z)と取り直すと、純二変数関係は可換となり、唯一の非零補正は[x′,w′]=−(x′)²となる。従って非対称非可換表示と可換階数1表示は、商を忘れると実際に重なる。
+nc-p3の `thm:fourfold-nonsymmetric-quantum-stratum` は、量子/Jordan積への縮約と六母数表示を既に独立に持ち、さらに四面体型Lへの肯定的所属を証明している。外部の同じ枝の結果はその独立証明・全indexed自己同型の明示として比較し、新しい未認証成分の発見とはしない。特にJの変数を(x′,y′,w′,z′)=(x,w,y,z)と取り直すと、純二変数関係は可換となり、唯一の非零補正は[x′,w′]=−(x′)²となる。従って非対称非可換表示と可換階数1表示は、商を忘れると実際に重なる。
 
 全ての選んだgraded模型は二次元AS平面の逐次Ore拡大であり、double extension定理からstrongly noetherian・Auslander regular・Cohen–Macaulayなdomainとなる。これは本商クラスで得た結論であり、一般AS4候補の定義へ追加する仮定ではない。
 
@@ -1182,7 +1182,7 @@ $$
 
 実装済みの部分は `code/classify_fourfold_one_derivation.py` の有理七係数入力である。[x,w]=a x²+b y²、[y,w]=c x²+d y²、[z,w]=r x²+sxy+t y² の順に整数・分数を与えると、複素数体上のindexed同型類の正規キーを厳密な有理演算で出力する。中心曲率の三場合と一導分の全七型を扱い、浮動小数点を入力しない。全六枝への任意の関係空間からの標準化と、一般の有限消去全体はこの実装の範囲に含まれない。
 
-表は同型類の集合を記述する。粗モジュライのスキーム構造、全自己同型を含むstack、指定商を保つ同型、各同型類に対する固定δの商写像の存在・分類、退化・閉包は別の問題である。全AS4の被覆、nc-p3の各成分への所属・全交叉、およびこの表をnc-p3の本文・成果台帳へ組み込む証明は未完である。内部で既に得た非可換非対称枝の量子成分Lへの所属や既知十七成分被覆を、この外部分類だけからの結論へ置き換えない。
+表は同型類の集合を記述する。粗モジュライのスキーム構造、全自己同型を含むstack、指定商を保つ同型、各同型類に対する固定δの商写像の存在・分類、退化・閉包は別の問題である。全AS4の被覆、nc-p3の各成分への所属・全交叉、およびこの表をnc-p3の本文・成果台帳へ組み込む証明は未完である。内部で既に得た非可換非対称枝の四面体型Lへの所属や既知十七成分被覆を、この外部分類だけからの結論へ置き換えない。
 
 ### nc-p3の幅3認識との接続
 

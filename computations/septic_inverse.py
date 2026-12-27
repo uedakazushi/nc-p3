@@ -1,4 +1,4 @@
-"""Recognize the septic AS component from six rational relations.
+"""Recognize the bielliptic septic component Bi_7 from six rational relations.
 
 Uses one linear syzygy and one quadratic extension. No input regularity,
 mark, or smoothness assumption. Rejection only excludes this component.
@@ -23,7 +23,7 @@ from verify_septic_twist_classes import DELTA, SWAP, WEIGHTS, clique_sizes, supp
 
 
 class Outside(ValueError):
-    """The input is not an AS edge of the septic component."""
+    """The input is not an AS edge of Bi_7."""
 
 
 def _normal(x):

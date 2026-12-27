@@ -1,4 +1,4 @@
-"""Exact computations for the two marked projections of the septic component."""
+"""Exact computations for the two marked projections of the bielliptic septic component Bi_7."""
 from collections import defaultdict
 from functools import cache
 from itertools import product

@@ -1,4 +1,4 @@
-"""Check the nonsplit mixed Bell forms, translation, and the two one-shift fields."""
+"""Check the nonsplit H_6 forms, translation, and the two one-shift fields."""
 import sympy as sp
 
 from finite_rank_recognition import recognize

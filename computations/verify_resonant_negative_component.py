@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact inclusion of every resonant W_theta in the known negative component.
+"""Exact inclusion of every resonant W_theta in the marked 2-torsion component Q_{4,2}.
 
 Use the already verified mixed tensor from verify_resonant_period_two, change to
 an explicit regular Klein character frame, untwist its bicharacter cocycle, and

@@ -1,4 +1,4 @@
-"""Simple branching on the Walsh component. Exact tests over Q and F_1009."""
+"""Simple branching on the 30-nodal quartic component Q_30. Exact tests over Q and F_1009."""
 from itertools import combinations, product
 from math import comb
 from random import Random

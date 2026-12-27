@@ -1,4 +1,4 @@
-"""The negative exchange chart: first edge, class coordinates and descent.
+"""The exchange chart of Q_{4,2}: first edge, class coordinates and descent.
 
 The five coefficients are a,b,c,d,z with [a:b:c:d] projective.
 The descent routine uses K = QQ and L = QQ(sqrt(delta)).  A successful

@@ -1,4 +1,4 @@
-"""All torus tangent jumps and the full scheme germ at the mixed component intersection."""
+"""Torus tangent jumps on H_6 and the full scheme germ where H_6 meets X_6."""
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 

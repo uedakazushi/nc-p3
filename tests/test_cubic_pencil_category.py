@@ -1,4 +1,4 @@
-"""Exact regression tests for the marked R(1,3) inverse."""
+"""Exact regression tests for the marked cubic pencil inverse (CP = R(1,3))."""
 from pathlib import Path
 import sys
 import unittest

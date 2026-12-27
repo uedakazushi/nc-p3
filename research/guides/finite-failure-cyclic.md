@@ -1,6 +1,6 @@
 # 一始点の巡回対合で切り出す非AS因子
 
-[三検査](finite-failure-purity.md)を通る有限Walsh部分に制限する。
+[三検査](finite-failure-purity.md)を通る30節点四次三様体型の有限辺部分に制限する。
 [原稿](../../sections/finite_failure_cyclic.tex)の係数イデアルは非AS集合の台を与える。
 一般四元を使うことが必要。固定した一方向での不合格には四元の選び方も影響する。
 

@@ -1,4 +1,4 @@
-"""Symbolic checks on all three split components and the two extra limits."""
+"""Symbolic checks on all three components H_6, X_6, Eq_5 and the two X_6 limits."""
 from functools import lru_cache
 
 import sympy as sp

@@ -9,7 +9,7 @@ from indexed_comparison import rotate
 
 
 def mixed(q):
-    """Ordinary edge of the mixed Bell class m = -q - 1/q, in order 0,Y,X,3."""
+    """Ordinary edge of the H_6 class m = -q - 1/q, in order 0,Y,X,3."""
     q, = _rational(q)
     if q == 0:
         raise ValueError('q must be nonzero')

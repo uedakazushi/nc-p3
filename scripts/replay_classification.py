@@ -16,7 +16,7 @@ import replay_inputs
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
-    # Independent checks retained outside the direct finite-edge and Walsh proofs.
+    # Independent checks retained outside the direct finite-edge and Q_30 proofs.
     'thm:tangent-edge-forty-three', 'thm:finite-generic-edge-stabilizer',
     'cor:scalar-aut-unique-graded-fiber',
     "cor:raw-tensor-recognition", "cor:finite-cubic-six",

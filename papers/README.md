@@ -1,6 +1,8 @@
 # 主原稿と証明の構成
 
-2026-12-09 / 数学版1763・構成第6版。本文のある正本は [nc-p3.tex](nc-p3.tex)。完全分類は未完成。
+[主稿](nc-p3.tex) 第1節の[十七成分の名称と記号](../sections/component_names.tex)に各名称、別称と由来をまとめた。[倍率と係数の照合](../sections/ternary_direct_cover.tex)も参照。ファイル名・定理ラベルは引用のため維持する。
+
+2026-12-28 / 数学版3740・命名第1版。本文のある正本は [nc-p3.tex](nc-p3.tex)。完全分類は未完成。
 
 [方針](../research/plan_ja.tex) → [graded比較](parts/graded-comparison.tex) → 対応する定理・直接依存を読む。[技術的概観](parts/technical-synthesis.tex) は局所的な適用範囲の要約であり、最新全残余の一覧ではない。
 

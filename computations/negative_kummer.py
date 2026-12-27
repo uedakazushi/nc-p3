@@ -1,4 +1,4 @@
-"""Marked elliptic curves in the analytic slice of the negative component.
+"""Marked elliptic curves in the analytic slice of Q_{4,2}.
 
 The conversions are algebraic identities in the linear slice. Numerically
 testing the size of a particular analytic neighborhood is not part of them.

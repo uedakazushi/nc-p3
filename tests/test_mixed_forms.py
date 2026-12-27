@@ -1,4 +1,4 @@
-"""Rational graded and indexed comparisons on the mixed Bell component."""
+"""Rational graded and indexed comparisons on the harmonic six-line component H_6."""
 from importlib.util import find_spec
 from pathlib import Path
 import sys

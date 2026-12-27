@@ -1,4 +1,4 @@
-"""All nonzero parameters over Q(i). Monomial shifts in the mixed Bell component."""
+"""All nonzero parameters over Q(i). Monomial shifts in the harmonic six-line component H_6."""
 from itertools import product
 import sympy as sp
 

@@ -1,7 +1,10 @@
-"""Recognize the reflection component from one six-plane over QQ.
+"""Recognize the elliptic octic cover component O_8 from one six-plane over QQ.
+
+The labels B-singular and B-smooth describe O_8. B-smooth-in-W also records
+membership in Q_30, the 30-nodal quartic component.
 
 The input is six independent rows in four-by-four row-major order. A negative
-answer does not test for existence of completions outside the reflection locus.
+answer does not test for existence of completions outside O_8.
 """
 import argparse
 from itertools import combinations, combinations_with_replacement, product

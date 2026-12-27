@@ -1,4 +1,4 @@
-"""Check the concrete inputs to the isolated split graded-fibre theorem.
+"""Check the concrete inputs to the graded-fibre theorem for Eq_5.
 
 The Bell group, defining polynomial, spectrum, and representative are reused
 from the existing verifiers.  SymPy and python-flint suffice; the Singular

@@ -1,4 +1,4 @@
-"""Test for the finite-stabilizer boundary of the pure-square component.
+"""Test for the finite-stabilizer boundary of the Sklyanin component Sk.
 
 The input is a rational six-plane in the same row convention as sklyanin_edge.
 The conic of directions at the singular point recovers the normalization.

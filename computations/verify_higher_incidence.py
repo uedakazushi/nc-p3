@@ -1,4 +1,9 @@
-"""Exact residue limits and exhaustive consequences of the geometric incidence table."""
+"""Exact residue limits and exhaustive consequences of the geometric incidence table.
+
+The incidence words use L, Q, N, P, S, E, B, C, W for Tet, QC, Sk, CP, P_7,
+Exc, O_8, Q_{4,2}, Q_30 and M, h, t, a for H_6, Bi_7, X_6, Eq_5.
+The pairs b,c and d,e encode the Gaussian and Eisenstein components respectively.
+"""
 
 from collections import Counter
 from itertools import combinations, permutations
@@ -42,8 +47,8 @@ def collisions():
 
 mergers = {"12": ("D12", "D*"), "23": ("D13", "D12"), "13": ("D13", "D*")}
 facets = "LQNPSE LQNPB LQPCW BCW Mh Mt a b c d e".split()
-# h = septic, M = Bell flip, t = Bell extra. a = isolated split,
-# b,c = order four, d,e = order three (intrinsic_elliptic_splits.tex).
+# Incidence words use one letter per component. See compare_manuscript for
+# their symbols. The Gaussian and Eisenstein pairs are unordered here.
 alphabet = "LQNPSEBCWMhtabcde"
 # Projective dimension, rational quotient dimension, generic minimal period.
 components = {
@@ -426,6 +431,50 @@ def period_examples():
     print("Exact primitive supports and periods: OK")
 
 
+COMPONENT_CODES = {
+    r"\mathrm{Tet}": "L", r"\mathrm{QC}": "Q", r"\mathrm{Sk}": "N",
+    r"\mathrm{CP}": "P", r"\mathrm{P}_{7}": "S", r"\mathrm{Exc}": "E",
+    r"\mathrm{Q}_{30}": "W", r"\mathrm{O}_{8}": "B", r"\mathrm{Q}_{4,2}": "C",
+    r"\mathrm{H}_{6}": "M", r"\mathrm{X}_{6}": "t", r"\mathrm{Eq}_{5}": "a",
+    r"\mathrm{Bi}_{7}": "h",
+    r"\mathrm{G}_{\pm i}": "bc", r"\mathrm{Ei}_{\omega^{\pm1}}": "de",
+}
+
+
+def compare_names(root, families):
+    """Match the 17 individual labels, their display order, names and periods."""
+    import re
+
+    def tex_rows(stem):
+        text = (root / "sections" / (stem + ".tex")).read_text()
+        body = text.split(r"\begin{tabular}", 1)[1].split(r"\end{tabular}", 1)[0]
+        return [[x.strip() for x in l.split(r"\\", 1)[0].split("&")]
+                for l in body.splitlines() if l.startswith(r"$\mathrm{")]
+
+    intro = tex_rows("component_names")
+    geometry = tex_rows("geometric_dictionary")
+    guide = (root / "research/guides/seventeen-geometries.md").read_text()
+    guide = guide.split("## 十七成分の評価", 1)[1].split("\n## ", 1)[0]
+    entries = [line.split("|")[1].strip() for line in guide.splitlines()
+               if line.startswith(r"| $\mathrm{")]
+    # b,c and d,e are the two unordered pairs in the dimension table.
+    symbols = [sym for sym, codes in families.items() if len(codes) == 1] + [
+        r"\mathrm{G}_{-i}", r"\mathrm{G}_{i}",
+        r"\mathrm{Ei}_{\omega^2}", r"\mathrm{Ei}_{\omega}",
+    ]
+    assert len(set(symbols)) == len(intro) == len(geometry) == len(entries) == 17
+    for sym, row, geo, entry in zip(symbols, intro, geometry, entries, strict=True):
+        code = families.get(sym, "b" if sym.startswith(r"\mathrm{G}") else "d")
+        _, m, period = components[code]
+        assert row[0] == geo[0] == "$" + sym + "$", sym
+        assert int(geo[1]) == m and int(row[4]) == period and row[4] in geo[3].split(","), sym
+        text = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", entry)
+        assert text == row[0] + " " + row[1], (sym, text)
+        assert row[2] and row[1].endswith("型")
+    assert [row[2] for row in intro[-4:]] == ["Gaussian"] * 2 + ["Eisenstein"] * 2
+    print("PASS: 17 names and symbols, generic periods, geometry table and guide")
+
+
 def compare_manuscript(table, tags, dim, closed, faces, root):
     """Additional source check. The geometric input to the tables is proved in TeX."""
     import re
@@ -442,17 +491,12 @@ def compare_manuscript(table, tags, dim, closed, faces, root):
             if line.strip():
                 yield [x.strip() for x in line.split("&")]
 
-    names = {
-        "L(1,1,1,1)": "L", "L(1,1,2)": "Q", "R(2,2)": "N", "R(1,3)": "P",
-        "S(2,3)": "S", "E(3)": "E", r"\mathcal W": "W", r"\mathcal B": "B",
-        r"\mathcal C_-": "C", r"\text{Bell片側反転}": "M",
-        r"\text{Bell追加単純}": "t", r"\text{孤立split}": "a", r"\mathcal C_{65}": "h",
-        r"\mathcal C_{\rm op}^{\pm}": "bc", r"\mathcal I_{3,1}^{\pm}": "de",
-    }
+    names = COMPONENT_CODES.copy()
     rows = grid(statement("global_as_orbits", "thm:global-component-parameters"), "lrrr")
     assert next(rows) == ["", "d", "m", "p"]
     seen = {}
     for name, d, m, p in rows:
+        assert name in names, f"unknown or duplicate component symbol: {name}"
         for key in names.pop(name):
             seen[key] = (int(d), int(m), int(p))
     assert not names and seen == components
@@ -525,4 +569,6 @@ if __name__ == "__main__":
     data = incidence()
     period_examples()
     if args.tables:
-        compare_manuscript(*data, Path(__file__).resolve().parents[1])
+        root = Path(__file__).resolve().parents[1]
+        compare_manuscript(*data, root)
+        compare_names(root, COMPONENT_CODES)

@@ -1,6 +1,6 @@
-# 片側反転の通常表示と基礎体
+# 調和六直線型の通常表示と基礎体
 
-[主稿](../../sections/mixed_forms.tex)で片側反転の通常表示の体を判定する。
+[主稿](../../sections/mixed_forms.tex)で調和六直線型の通常表示の体を判定する。
 ここでは [全忘却ファイバー](../../sections/mixed_bell_shifts.tex) の三行を扱う。
 
 ## 対角型

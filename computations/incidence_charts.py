@@ -1,5 +1,6 @@
 """Rational families of six relations from the incidence table.
 
+The chart names use the incidence codes of verify_higher_incidence.py.
 Each Chart contains a first edge with a rational specialization. The pairing
 is unused. Presentation is an ordinary graded one, with all four edges equal.
 For a positive-dimensional parameter space, the chosen point is used to

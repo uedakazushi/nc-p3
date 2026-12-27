@@ -2,6 +2,8 @@
 
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
+Finite-edge output uses B for O_8 (elliptic octic cover) and W for Q_30
+(30-nodal quartic), including special points on those components.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
 finite_axis_forms,finite_axis_boundary,trisecant_growth,finite_cubic_automatic,
@@ -727,7 +729,7 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
         memberships = ["W"] if axis_ranks(w, int(g is None)) == (10, 10) else []
     elif not compare_lifts and certify_by_reduction(w) is not None:
         # Both axes have been excluded over QQ. A certified AS point with
-        # four finite edges in this branch belongs only to the Walsh component.
+        # four finite edges in this branch belongs only to Q_30.
         memberships = ["W"]
     else:
         memberships = walsh(edges, compare_lifts=compare_lifts)

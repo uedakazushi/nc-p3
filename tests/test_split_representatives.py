@@ -1,4 +1,4 @@
-"""Split components over the parameter field, including the shared fibre."""
+"""H_6, X_6 and Eq_5 over the parameter field, including the shared fibre."""
 from importlib.util import find_spec
 from pathlib import Path
 import sys

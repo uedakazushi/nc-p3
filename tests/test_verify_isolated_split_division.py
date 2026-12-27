@@ -1,4 +1,4 @@
-"""Exact tests for the transport and algebra identities of isolated split."""
+"""Exact tests for the transport and algebra identities of Eq_5."""
 import sys
 import unittest
 from pathlib import Path

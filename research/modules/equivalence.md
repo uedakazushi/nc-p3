@@ -23,9 +23,9 @@
 | 支持数0の全接環・22付随素・全15形式枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-zero-full-initial`、`cor:central-pbw-support-zero-full-tangent-nil`、`thm:central-pbw-support-zero-all-reduced-branches` |
 | 支持数1の全5形式枝・4大域成分と四枝被約配置 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-all-reduced-branches`、`prop:central-pbw-support-one-vzero-reduced-arrangement` |
 | 支持数1のh=0成分・Stafford比較と残余三平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-hzero-smooth-component`、`cor:central-pbw-support-one-residual-three-support`、[四捩れ移動と一様開](../../sections/stafford_elliptic_marks.tex) |
-| 支持数1のOre成分・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
-| 支持数1境界の中央PBW成分の二局所枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-pbw-self-intersection`、`prop:central-pbw-support-one-small-residual` |
-| 孤立split点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
+| 支持数1の二次錐型・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
+| 支持数1境界の三次曲面鉛筆型の二局所枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-pbw-self-intersection`、`prop:central-pbw-support-one-small-residual` |
+| 等調和五直線型点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
 | 標準四窓の有限周期判定 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-period-test` |
 | 楕円鉛筆内の周期 | [elliptic_reversible_pencil.tex](../../sections/elliptic_reversible_pencil.tex)、`cor:elliptic-pencil-period` |
 
@@ -37,6 +37,6 @@
 
 具体的な族の同型定理は、その族の原稿に置かれているため[具体的な族](families.md)からも探す。モジュールをまたぐ成果があることは正常であり、閲覧区分を排他的な数学的分類とみなさない。
 
-支持数0の五大域成分と枝の所属：`CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS`。純平方三枝は既存の成分Nに属し、量子成分Tは60次元。
+支持数0の五大域成分と枝の所属：`CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS`。純平方三枝は既存の成分Nに属し、四面体型Tは60次元。
 
 曲線状有限ASの全gradedファイバーは `curvilinear_window_orbits.tex:thm:curvilinear-stabilizer-graded-fiber`。支持固定核Kは単冪正規形の整数重みのSmith因子、全安定群HはKと長さを保つ支持置換の拡大で、分裂は仮定しない。全一移動を復元してHの捩れ共役を取る。単純点なしも含む。一点支持では三次指標の七候補を[隣接指標と局所式](../../sections/local_curvilinear_symmetry.tex)で群位数eが1または2の場合に絞れる、周期1ならe=1で通常表示は一意、graded自己同型群は次数スカラー。ただし各位数のAS実現性と成分所属は未決。検算コード `computations/verify_curvilinear_stabilizer_lattice.py` はQQで支持核を計算し、任意の非被約窓の全群表やAS性までは認証しない。

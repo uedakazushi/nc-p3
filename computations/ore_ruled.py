@@ -1,4 +1,4 @@
-"""Rank-two additive quotients in the commutative fiber of L(1,1,2).
+"""Rank-two additive quotients in the commutative fiber of the quadric cone component QC = L(1,1,2).
 
 Use the standard coordinates of thm:ore-ruled, in the order t,u,x,y.
 The columns of q are the coefficients of t²,tu,u². Matrices describe

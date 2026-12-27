@@ -1,4 +1,4 @@
-"""Ten lines on polarized Enriques surfaces of the rank-six reflection locus.
+"""Ten lines on polarized Enriques surfaces of the rank-six locus of O_8.
 
 Exact rational examples. The test for a polar cubic assumes the open
 condition in thm:reflection-reye when used to count lines.

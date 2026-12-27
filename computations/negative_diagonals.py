@@ -1,4 +1,4 @@
-"""Quadratic divisors above the marked quadrangle in the negative component.
+"""Quadratic divisors above the marked quadrangle in Q_{4,2}.
 
 The eight types are geometric positions on an oriented projective line.
 The last one, INTERIOR, has a parameter w != 0, including w=4 for a double
@@ -79,7 +79,7 @@ def classes(p,N):
 
 
 def incidence(p,N,pair):
-    """Other components: W=Walsh, P=central, Q=L(1,1,2), L=four planes."""
+    """Other components: W=Q_30, P=CP, Q=QC, L=Tet."""
     p,N = _holonomy(p),_number(N)
     if len(pair)!=2 or any(t not in range(8) for t in pair):
         raise ValueError("invalid decoration")

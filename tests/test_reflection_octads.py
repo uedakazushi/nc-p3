@@ -1,4 +1,4 @@
-"""Root subsystems, fixed points and octad covers in the reflection component."""
+"""Root subsystems, fixed points and octad covers in the elliptic octic cover component O_8."""
 
 from collections import Counter
 from fractions import Fraction

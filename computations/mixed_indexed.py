@@ -1,4 +1,4 @@
-"""Rational indexed forms of the mixed Bell component and their one-shift fields.
+"""Rational indexed forms of the harmonic six-line component H_6 and their one-shift fields.
 
 The input is a 16 by 6 rational first edge, in arbitrary left and right
 frames. Return simultaneous certificates on the two degree-one spaces.

@@ -85,7 +85,7 @@ def exceptional():
 
 
 def triple(i):
-    """Negative, reflection and Walsh meeting at (2,1)."""
+    """Q_{4,2}, O_8 and Q_30 meeting at (2,1)."""
     m, n = sp.Rational(2*i, 3), sp.Rational(4*i, 3)
     thick = sp.Matrix([[2, 1, 1, i], [1, 2, -i, -1], [1, -i, m, n], [-i, 1, -n, -m]])
     thin = sp.Matrix([[1, -i, 1, i], [-i, -1, -i, 1], [1, -i, 1, i], [-i, -1, -i, 1]])

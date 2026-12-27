@@ -1,7 +1,7 @@
 """Schur rank over Q[b] at the central extension of an involutive cubic.
 
 The manuscript proves the reduction to this pencil and the inclusion in the
-septic component. Neither regularity nor component membership is sampled.
+bielliptic septic component Bi_7. Neither regularity nor component membership is sampled.
 """
 from itertools import product
 import sympy as sp

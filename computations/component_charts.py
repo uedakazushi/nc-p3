@@ -1,6 +1,7 @@
 """Explicit smooth points and independent parameters on components of the window scheme.
 
 The six signed cyclic charts use rational functions in the generic parameters.
+Sample keys L, Q, N, P, S, E correspond to Tet, QC, Sk, CP, P_7, Exc respectively.
 The conormal, orbit and edge ranks are computed over QQ, separately from the
 polynomial identities. See sections/local_component_test.tex.
 """

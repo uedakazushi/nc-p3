@@ -53,7 +53,7 @@
 
 [二切断の全方程式](../../sections/resonant_complete_scheme.tex)では、四つの[持ち上げ](resonant-artin.md)で高次補正を消す。二切断そのもの、商、商点への全引戻しの冪零指数を区別する。
 
-[被約化前の引戻し](../../sections/resonant_formal_intersections.tex)は四形式枝を同時に斉次化する。負成分では一般重複度2の枝と三つの埋込素が切片に現れる。
+[被約化前の引戻し](../../sections/resonant_formal_intersections.tex)は四形式枝を同時に斉次化する。二捩れ点付き楕円四次型では一般重複度2の枝と三つの埋込素が切片に現れる。
 
 [共鳴閉包の表](../../sections/resonant_orbit_specializations.tex)ではまず二表示を共通の同変座標に直す。混合層の根には補正後の p+aCY/2 を使う。群(III)では出発点と到着点の両方に同一視を適用し、片端の向きと根比を同時に反転する。群(I)の判別式比が零でも別の行への同一視は増えない。表は指定した商ファイバー内での全軌道閉包を与える。三成分の所属と、所属部分を被約化した後の交叉も同じ節を使う。
 
@@ -76,9 +76,9 @@
 
 [片側の四次行列](../../sections/finite_one_sided_completion.tex)では有限指定辺の後端の支持を調べ、任意の一印で補完核を作る。純関係のない標準窓の候補を全て求めるには本文の片側支持条件の下で核上の十五次式の非消滅を使う。AS候補では核次元1に限り、四次階数15の後に全次数認証を行う。
 
-### 隣接二辺と反転成分
+### 隣接二辺と楕円八次被覆型
 
-[隣接二辺の復元](../../sections/adjacent_pair_reconstruction.tex)は各辺の両側で一、二、三次元に載る関係が高々零、一、三本なら使える。64行48列の階数44で三次核の双対を第四枠にする。三辺なら160行36列の階数35で核直線を使う。AS窓では一辺の二次小行列式の偏極が階数20なら反転成分である。一般の入力では有限側の全次数判定が別に要る。[平方根](../../sections/finite_root_completion.tex)から次の辺を作る場合、指定開部分で三文字全射なら三次交叉は自動である。余長一と四では挿入の残りを検査する。
+[隣接二辺の復元](../../sections/adjacent_pair_reconstruction.tex)は各辺の両側で一、二、三次元に載る関係が高々零、一、三本なら使える。64行48列の階数44で三次核の双対を第四枠にする。三辺なら160行36列の階数35で核直線を使う。AS窓では一辺の二次小行列式の偏極が階数20なら楕円八次被覆型である。一般の入力では有限側の全次数判定が別に要る。[平方根](../../sections/finite_root_completion.tex)から次の辺を作る場合、指定開部分で三文字全射なら三次交叉は自動である。余長一と四では挿入の残りを検査する。
 
 ### 有限辺からの全補完
 
@@ -112,12 +112,12 @@
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
 [二窓の延長](two-windows.md)で辺の有限性の組合せと対辺の階数を照合する。
 [交叉検算](incidence.md)で全分解と最小所属条件を照合する。
-[反転と中心](reflection-center.md)でWalshとの交叉の全次数の対角形と中心からの逆判定を調べる。
+[反転と中心](reflection-center.md)で30節点四次三様体型との交叉の全次数の対角形と中心からの逆判定を調べる。
 [四次中心のEuler判定](klein-euler.md)で第二補完の三つの関数体を扱う。
 [片側直交](long-contact.md)では六次式の高次消滅で切断を縮約する。
 [有限辺の一般被約性](long-small.md)の別証明で比を一括して扱う。
 [長い印の六次式](long-sextic.md)で三段目の行列式と四錐を検算する。
-[Walsh成分の分岐因子](double-walsh.md)で所属・中心商・十八点を検算する。
+[30節点四次三様体型の分岐因子](double-walsh.md)で所属・中心商・十八点を検算する。
 [四辺の単純分岐](double-discriminant.md)で長さ二の印の定数項と判別式を検算する。
 [平面印の双線型方程式](plane-incidence.md)で非曲線状部分の次元を調べる。
 [通常像の閉包](ordinary-boundary.md)で四行の判定と七変形を確認する。
@@ -133,7 +133,7 @@
 [周期一と周期二の全接触](walsh-period-incidence.md)で平行移動核と二指標を検算する。
 [通常像と反転の交叉](walsh-period-one.md)で二指数の全28組と二反転の五軌道を検算する。
 [Walsh単独の最小周期二](walsh-period-two.md)で全交叉表と二法線の指標を検算する。
-[反転とWalshの共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。
+[楕円八次被覆型と30節点四次三様体型の共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。
 [通常表示での閉路の障害](graded-cycle.md)で二つの両負の直線への作用を検算する。
 [有限安定群の最大値](sharp-stabilizer.md)で二十点の全置換群と通常五類を検算する。
 [六次の三次生成と七次検出](sextic-cubics.md)で、行列式の展開、二次曲面、Hilbert分子とChern類を検算する。
@@ -168,9 +168,9 @@
 
 ### 軸の次元と反転辺
 
-[固定軸](../../sections/finite_axis_size.tex)では四辺有限性を仮定してAS判定の前に一般点の一軸を排除できる。[反標準切断](../../sections/reflection_anticanonical.tex)は反転成分上の全AS辺でWalsh成分との交叉を与える。
+[固定軸](../../sections/finite_axis_size.tex)では四辺有限性を仮定してAS判定の前に一般点の一軸を排除できる。[反標準切断](../../sections/reflection_anticanonical.tex)は楕円八次被覆型上の全AS辺で30節点四次三様体型との交叉を与える。
 
-### 微分成分と七次成分
+### 微分成分と双楕円七次曲線型
 
 [微分成分上の全交叉](../../sections/planar_incident_lines.tex)では、発散零表示から六次式を作る。対数型では不変直線の重複を許し、二直線一二次式では特殊留数で消える列の極限を残す。
 
@@ -186,11 +186,11 @@
 
 ### 一辺の係数計算と二成分の交叉
 
-[印の有限代数](../../sections/edge_mark_algebra.tex)では入力体と出力の係数を区別する。印なしの出力では四次エタール代数が使える。[反転とWalshの交叉](../../sections/reflection_clean_intersection.tex)の滑らかさは他成分が通る点を含むが、全階数スキームの滑らかさは含意しない。
+[印の有限代数](../../sections/edge_mark_algebra.tex)では入力体と出力の係数を区別する。印なしの出力では四次エタール代数が使える。[楕円八次被覆型と30節点四次三様体型の交叉](../../sections/reflection_clean_intersection.tex)の滑らかさは他成分が通る点を含むが、全階数スキームの滑らかさは含意しない。
 
-### 反転成分の判定
+### 楕円八次被覆型の判定
 
-[二重交代化](../../sections/reflection_edge_rank.tex)はAS辺で階数20または21である。前者の核が両対称窓を復元し、反対階数6なら反転成分の特異部分である。任意の六平面から始める場合は核形式の可逆性、評価下界と有限例外の検査を加える。
+[二重交代化](../../sections/reflection_edge_rank.tex)はAS辺で階数20または21である。前者の核が両対称窓を復元し、反対階数6なら楕円八次被覆型の特異部分である。任意の六平面から始める場合は核形式の可逆性、評価下界と有限例外の検査を加える。
 
 ### 点スキームの切断
 
@@ -198,11 +198,11 @@
 
 ### 恒等四移動と二十点への変形
 
-[全域判定](../../sections/global_identity_shift.tex)では、可換窓を除き、四移動のスキーム上の恒等性がWalshと反転の和に入る条件になる。一辺からは[固定行列](../../sections/universal_edge_extension.tex)を使う。両軸が存在する場合は[鉛筆の差](../../sections/reflection_period_separation.tex)によって重複を判定する。[量子閉代表](../../sections/quantum_identity_shift.tex)の上では全面値の一致が必要であり、面値1のときは閉軌道だけとなる。
+[全域判定](../../sections/global_identity_shift.tex)では、可換窓を除き、四移動のスキーム上の恒等性が30節点四次三様体型と楕円八次被覆型の和に入る条件になる。一辺からは[固定行列](../../sections/universal_edge_extension.tex)を使う。両軸が存在する場合は[鉛筆の差](../../sections/reflection_period_separation.tex)によって重複を判定する。[量子閉代表](../../sections/quantum_identity_shift.tex)の上では全面値の一致が必要であり、面値1のときは閉軌道だけとなる。
 
-### 負成分の固定曲線
+### 二捩れ点付き楕円四次型の固定曲線
 
-[負成分全域](../../sections/negative_fixed_curves.tex)では四移動の固定部分に次数3以上の曲線があればWalshにも入る。切断の余法空間の共通部分に全固定点列のSegre像が入ることを使う。閉代表からの逆向きは動く印と大安定群の全流入表を要する。[節点型](../../sections/nodal_walsh.tex)ではこの判定を純部分に適用し、反転との交叉は別に二軸で検算する。
+[二捩れ点付き楕円四次型全域](../../sections/negative_fixed_curves.tex)では四移動の固定部分に次数3以上の曲線があれば30節点四次三様体型にも入る。切断の余法空間の共通部分に全固定点列のSegre像が入ることを使う。閉代表からの逆向きは動く印と大安定群の全流入表を要する。[節点型](../../sections/nodal_walsh.tex)ではこの判定を純部分に適用し、反転との交叉は別に二軸で検算する。
 
 ### 純四次の被覆と固定部分
 
@@ -234,14 +234,14 @@
 
 | 対象領域・義務 | 現在使える結果 | 残る義務との境界 |
 |---|---|---|
-| 重み0123の周期1曲線とその流入 | `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。全b≠0,1,1/2で周囲正則・唯一B。b=1/2は全二枝が既知 | 同節の thm:simple-weight-surface-in-walsh で大きい枝がWalshと一致する。第一族の全許容値はWalshに属する |
-| 四辺有限の全AS点 | `finite_two_mark_overlap.tex:cor:all-components-period-one` によりWalshと反転Bだけ | `finite_rank_recognition.tex:thm:finite-rank-recognition` で全次数と両成分への所属を判定 |
+| 重み0123の周期1曲線とその流入 | `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。全b≠0,1,1/2で周囲正則・唯一B。b=1/2は全二枝が既知 | 同節の thm:simple-weight-surface-in-walsh で大きい枝が30節点四次三様体型と一致する。第一族の全許容値は30節点四次三様体型に属する |
+| 四辺有限の全AS点 | `finite_two_mark_overlap.tex:cor:all-components-period-one` により30節点四次三様体型と楕円八次被覆型Bだけ | `finite_rank_recognition.tex:thm:finite-rank-recognition` で全次数と両成分への所属を判定 |
 | 正次元辺のある標準有限Frobenius候補 | `positive_rank_recognition.tex:thm:positive-rank-recognition` により左右評価階数下界3が必要十分 | 成分所属と軌道比較は別に `global_as_orbits.tex` で扱う |
 | 四辺有限な標準AS対象間の同型・最小周期 | `planar_point_flags.tex:thm:finite-all-window-keys`。非被約点も含む | 未認証候補のAS性は判定しない |
 | 十五次元成分閉包内の四辺有限候補 | `main_regular_specialization.tex:thm:main-regular-specialization`。経路14・中心剰余13・複体16までの必要十分検査 | 任意の候補がこの閉包に入るとはいわない |
 | 反対階数9以下、最大接点、対称・Ore等の個別認識枝 | 各枝の全パラメータ認証を再利用 | これらの和が全体を覆うことは未証明 |
 | 四辺有限・単純印・全中央支持4で一つの単独切断が正次元または有限長4 | 反対対称性を得て反対階数9以下と10の全次数判定を適用する。[隣接二母線の排除](../../sections/adjacent_ruling_regularity.tex) | 反対階数11以上では四切断とも有限長3以下。短い切断だけの候補は別途判定する |
-| 両対称化できない四辺有限候補 | [有限辺判定](../../sections/finite_rank_recognition.tex)の四次中心と矢作用を検査する。ASならWalshのみ | 両対称化できる場合は二元商の判定を使い、ASなら反転への所属とWalshとの交叉を別々に調べる |
+| 両対称化できない四辺有限候補 | [有限辺判定](../../sections/finite_rank_recognition.tex)の四次中心と矢作用を検査する。ASならWalshのみ | 両対称化できる場合は二元商の判定を使い、ASなら反転への所属と30節点四次三様体型との交叉を別々に調べる |
 
 四辺有限窓の厳密半安定部分は正則と判定済みである
 （`finite_window_semistability.tex:thm:all-finite-windows-semistable`）。
@@ -280,11 +280,11 @@
 
 | 入力と段階 | 使う含意 | 適用範囲 |
 |---|---|---|
-| 四辺有限のAS点 | [有限二成分の直接証明](../../sections/finite_two_mark_overlap.tex)で、通過する周囲成分の幾何学的一般点はASかつ四辺有限。反対同定の有無で反転またはWalshに限る | 全体でのAS開性も正次元の成分被覆も仮定しない。特殊点の二成分同時所属は可能 |
+| 四辺有限のAS点 | [有限二成分の直接証明](../../sections/finite_two_mark_overlap.tex)で、通過する周囲成分の幾何学的一般点はASかつ四辺有限。反対同定の有無で反転または30節点四次三様体型に限る | 全体でのAS開性も正次元の成分被覆も仮定しない。特殊点の二成分同時所属は可能 |
 | 一辺でも正次元の有限Frobenius窓 | [正次元の認識](../../sections/positive_rank_recognition.tex)で片側評価の階数下界3を左右全位置で確認 | 以下のAS点への被覆を正則性の十分条件の代用にしない |
 | ASで次元2以上、純次数3以下、または四条件のいずれか | [低次数の直接被覆](../../sections/ternary_direct_cover.tex)の cor:direct-low-degree-three | 四条件は純次数を問わない。以下は全て四条件を除いた一次元の場合 |
 | 純四次 | lem:low-degree-seventeen-cover の種数別証明。種数1で純部分上の固定長が有限なら [局所損失公式](../../sections/four_shift_fixed_length.tex) と照合 | 埋込み長と純部分上の固定長の一致は仮定しない。固定長3で接次元2なら埋込み長4の場合を含める |
-| 純五次 | [五次の絞込み](../../sections/quintic_septic_connection.tex)の thm:quintic-period-connection が滑らかな二類に限り、[全通過成分](../../sections/quintic_excess_directions.tex)が両方をWalshに入れる | 周期1から所属を推定しない |
+| 純五次 | [五次の絞込み](../../sections/quintic_septic_connection.tex)の thm:quintic-period-connection が滑らかな二類に限り、[全通過成分](../../sections/quintic_excess_directions.tex)が両方を30節点四次三様体型に入れる | 周期1から所属を推定しない |
 | 純六次 | [三部分への還元と三割線の排除](../../sections/quintic_septic_connection.tex)で残余なし | 最後の平面二次曲線が二直線に分かれる場合や交点一致も含む |
 | 純七次 | [七次の全表示](../../sections/septic_linear_syzygy.tex)で中心一致なら S(2,3)、異なれば65次元成分 | 滑らかな七次に限らない |
 

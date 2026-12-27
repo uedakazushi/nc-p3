@@ -1,4 +1,4 @@
-"""Verify the generic unmarked stabilizer and the shift periods on the negative component."""
+"""Verify the generic unmarked stabilizer and the shift periods on Q_{4,2}."""
 from functools import reduce
 from itertools import permutations,product
 from operator import xor

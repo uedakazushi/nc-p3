@@ -2,8 +2,9 @@
 
 The coefficient order for the binary form is 1,z,z**2. For two distinct
 eigenlines the endpoints 0 and infinity are the fixed rulings. Numeric
-inputs are exact algebraic numbers in SymPy. The label of each incidence
-is its manuscript symbol. The outputs do not separate all degenerate forms.
+inputs are exact algebraic numbers in SymPy. On the quadric cone component QC,
+the other_components codes P, B, C-, W, N stand for CP, O_8, Q_{4,2}, Q_30, Sk.
+The outputs do not separate all degenerate forms.
 """
 from typing import NamedTuple
 

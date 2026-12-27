@@ -1,4 +1,4 @@
-"""The negative exchange chart and descent to rational first edges and top lines."""
+"""The exchange chart of Q_{4,2} and descent to rational first edges and top lines."""
 from importlib.util import find_spec
 from itertools import product
 from pathlib import Path

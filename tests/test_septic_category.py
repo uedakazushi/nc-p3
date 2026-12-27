@@ -1,4 +1,4 @@
-"""Geometric input and center on the entire septic component."""
+"""Geometric input and center on the entire bielliptic septic component Bi_7."""
 from pathlib import Path
 import sys
 import unittest

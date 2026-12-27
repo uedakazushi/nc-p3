@@ -1,6 +1,7 @@
 """Exact four-step identity on AS point schemes, see edge_saturation.tex.
 
 Use the same rational tensor JSON as finite_rank_recognition.py.
+In the result code W-or-B, W denotes Q_30 and B denotes O_8.
 """
 import argparse
 import json

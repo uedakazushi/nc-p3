@@ -1,4 +1,7 @@
-"""Test S(2,3) and C65 on an already certified AS edge over QQ."""
+"""Test P_7 (seven points in the plane) and Bi_7 (bielliptic septic) on an AS edge over QQ.
+
+The input must already be certified. JSON predicates use keys S(2,3) and C65 respectively.
+"""
 import argparse
 from itertools import product
 import json

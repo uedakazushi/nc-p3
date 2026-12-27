@@ -1,4 +1,8 @@
-"""Rational tensors in exact support and period strata, sections/incidence_fields.tex."""
+"""Rational tensors in exact support and period strata, sections/incidence_fields.tex.
+
+Here B, W, C, D, M, T encode O_8, Q_30, Q_{4,2}, Bi_7, H_6, X_6 respectively.
+Juxtaposed letters specify simultaneous membership.
+"""
 from __future__ import annotations
 
 from sympy import Matrix, Poly, QQ, Rational, cancel, expand, symbols, zeros

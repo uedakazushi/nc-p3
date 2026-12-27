@@ -1,4 +1,4 @@
-# 負成分の一差零の流入と通常因子
+# 二捩れ点付き楕円四次型の一差零の流入と通常因子
 
 [主原稿](../../sections/negative_ordinary_divisors.tex) の係数検算。
 以下を /tmp/qc24.py に保存し、ルートから PYTHONPATH=computations python3 -P /tmp/qc24.py で実行する。

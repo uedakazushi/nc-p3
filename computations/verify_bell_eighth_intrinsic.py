@@ -1,4 +1,4 @@
-"""Direct Schur construction of the two ordinary structures over the extra Bell point."""
+"""Direct Schur construction of the two ordinary structures over the point of X_6 in Bell coordinates."""
 from itertools import product
 import sympy as sp
 

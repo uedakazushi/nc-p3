@@ -1,4 +1,4 @@
-"""Exact cross-ratios and reconstruction for the four arms on the extra Bell component.
+"""Exact cross-ratios and reconstruction for the four arms on the cross-ratio six-line component X_6.
 
 Use rational homogeneous pairs for the endpoints. Arm numbers run from 0 to 3.
 A row in the output matrix evaluates a relation in the order (p0,p1,q0,q1)

@@ -1,4 +1,4 @@
-"""Fixed-locus certificates for negative, Bell and isolated split components."""
+"""Fixed-locus certificates for Q_{4,2}, H_6, X_6 and Eq_5."""
 from itertools import product
 
 import sympy as sp

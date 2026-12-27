@@ -1,4 +1,4 @@
-"""The curves of the odd iterates on the central and negative intersections."""
+"""The curves of the odd iterates on the intersections of QC with CP and Q_{4,2}."""
 import sympy as sp
 from ore_iterates import trace
 

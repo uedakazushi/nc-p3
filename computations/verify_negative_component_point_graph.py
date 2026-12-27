@@ -1,4 +1,4 @@
-"""Compute the two projected schemes of the generic negative Klein pairing."""
+"""Compute the two projected schemes of the generic Klein pairing on Q_{4,2}."""
 from itertools import combinations, product
 import os
 import subprocess

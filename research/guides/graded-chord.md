@@ -1,6 +1,6 @@
 # 割線を標識する周期一の像
 
-[曲線と像閉包](../../sections/graded_chord_model.tex)・[正規化と通常類](../../sections/graded_chord_branches.tex)・[反転成分の上界](../../sections/graded_reflection_modality.tex)。
+[曲線と像閉包](../../sections/graded_chord_model.tex)・[正規化と通常類](../../sections/graded_chord_branches.tex)・[楕円八次被覆型の上界](../../sections/graded_reflection_modality.tex)。
 
 二次式二本で復元した曲線の直線成分を全て挙げる。相異なる二つの節点を端点とし、鉛筆の制限が端点座標の平方で張られるものだけに標識を許す。標識を固定した同型と標識を忘れた同型を区別する。四枠付きの完備局所枝は標識の数だけある。一交換子成分からの通常類を数えるときは曲線自己同型で標識の軌道を取る。全通常類は二束を交換する元を、二束をそれぞれ保つ群の共役で割る。
 

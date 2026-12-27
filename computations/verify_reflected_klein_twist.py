@@ -1,4 +1,4 @@
-"""Reflected repeated surface in the negative Klein component over QQ(i)(s,c)."""
+"""Reflected repeated surface in Q_{4,2} via the Klein twist over QQ(i)(s,c)."""
 from itertools import product
 
 import sympy as sp

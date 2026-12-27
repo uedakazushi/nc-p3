@@ -28,7 +28,7 @@
 
 [三つの四次切断と八次の基点曲線](../guides/finite-mixed-octic.md)。
 
-有限Walsh部分で二次双対barの対角集中を内部次数9まで課せば、非AS集合は空または純余次元1である。中心商の逆対合から自由な直和因子を作り、四変数環上の深さで余分な関係を排除する。
+30節点四次三様体型の有限辺部分で二次双対barの対角集中を内部次数9まで課せば、非AS集合は空または純余次元1である。中心商の逆対合から自由な直和因子を作り、四変数環上の深さで余分な関係を排除する。
 
 [逆対合と内部次数九での純性](../guides/finite-octic-nine.md)。
 
@@ -128,11 +128,11 @@
 
 [有限辺の証明と二つの接平面](../guides/finite-tangent-reduction.md)。
 
-反転成分の反対階数六の二ブロック全域で混合障害を決定。全完備局所環は被約で、二成分の交叉はスキームとして滑らか。
+楕円八次被覆型の反対階数六の二ブロック全域で混合障害を決定。全完備局所環は被約で、二成分の交叉はスキームとして滑らか。
 
 [対称完全交叉の二ブロックでの全局所環](../guides/clifford-two-block-ring.md)。
 
-反転成分の反対階数六で全成分所属を最細直交分解から決定。一次コホモロジーの非消滅と別の被約成分が通ることは同値。
+楕円八次被覆型の反対階数六で全成分所属を最細直交分解から決定。一次コホモロジーの非消滅と別の被約成分が通ることは同値。
 
 [対称完全交叉の分割と全交叉](../guides/clifford-block-incidence.md)。
 
@@ -140,11 +140,11 @@
 
 [対称完全交叉の共通直交分解](../guides/clifford-common-blocks.md)。
 
-全ての反対階数六の両対称AS点で反転成分の横断方程式は階数六の二次錐。点スキームの一次コホモロジー消滅下で全局所環も同定し、純次数二以下の全所属を決定。
+全ての反対階数六の両対称AS点で楕円八次被覆型の横断方程式は階数六の二次錐。点スキームの一次コホモロジー消滅下で全局所環も同定し、純次数二以下の全所属を決定。
 
 [全対称完全交叉での二次障害](../guides/clifford-koszul-cone.md)。
 
-十七成分の一般の純次数と二枠軌道次数を全決定。純次数一、二では通過成分はWalshと反転に限られ、三ではさらにR(1,3)だけが候補となる。
+十七成分の一般の純次数と二枠軌道次数を全決定。純次数一、二では通過成分は30節点四次三様体型と楕円八次被覆型に限られ、三ではさらにR(1,3)だけが候補となる。
 
 [十七成分の一般辺の次数表](../guides/edge-generic-degrees.md)。
 
@@ -244,9 +244,9 @@
 
 [同時倍率の曲線の三つの四次鉛筆](../guides/finite-radial-pencils.md)。
 
-一重消滅の底の上界を核次元に応じて23、22、21、20とし、四段目までの全解を25次元以下とした。Walsh成分の一般点の全許容二印で八ブロックが可逆となる。
+一重消滅の底の上界を核次元に応じて23、22、21、20とし、四段目までの全解を25次元以下とした。30節点四次三様体型の一般点の全許容二印で八ブロックが可逆となる。
 
-[一重消滅の全解と一般の Walsh 成分](../guides/finite-mixed-weight.md)。
+[一重消滅の全解と一般の 30節点四次三様体型](../guides/finite-mixed-weight.md)。
 
 反対二辺が可逆で他対が特異なら定数項が消える底は17次元以下。二倍率による補完の上界と全辺可逆での核の下界を合わせ、全許容組の八次元の錐と九次元下界を用いず有限AS成分を二つに限定した。
 
@@ -412,7 +412,7 @@
 
 [二次曲面での商写像と通常像の局所構造](../guides/smooth-quadric-slice.md)。
 
-滑らかな二次曲面への全特殊化を二重二直線と鎖の同型類に対応付けた。局所平面で動く非被約型の三母数域は負成分だけに属し、二重二直線の境界の一方でOre成分が加わる。
+滑らかな二次曲面への全特殊化を二重二直線と鎖の同型類に対応付けた。局所平面で動く非被約型の三母数域は二捩れ点付き楕円四次型だけに属し、二重二直線の境界の一方で二次錐型が加わる。
 
 [二重直線と滑らかな二次曲面の全逆像](../guides/doubled-quadric-incidence.md)。
 
@@ -468,7 +468,7 @@
 
 [一固定点の二次判定と例外族](../guides/fixed-point-jets.md)。
 
-一次元点グラフで純部分上の接次元が二以下なら、制限階数条件を満たす純部分の一固定点で微分が恒等であることと、四移動の恒等性が同値。周期が1を超える場合の負成分も局所検出。
+一次元点グラフで純部分上の接次元が二以下なら、制限階数条件を満たす純部分の一固定点で微分が恒等であることと、四移動の恒等性が同値。周期が1を超える場合の二捩れ点付き楕円四次型も局所検出。
 
 [一固定点の微分による成分判定](../guides/fixed-point-detector.md)。
 
@@ -496,7 +496,7 @@
 
 [真の中山の全像と共通の有限表](../guides/graded-spectral-atlas.md)。
 
-通常成分の任意の交叉成分と任意の添字保持類に対し、固有値の合流だけで全通常表示を高々21個の固定特性多項式から復元。良い商の直積と正規化も全交叉成分に拡張。非閉軌道で量子成分の全表示が重根部分をちょうど実現する例を分類。
+通常成分の任意の交叉成分と任意の添字保持類に対し、固有値の合流だけで全通常表示を高々21個の固定特性多項式から復元。良い商の直積と正規化も全交叉成分に拡張。非閉軌道で四面体型の全表示が重根部分をちょうど実現する例を分類。
 
 [固有値の合流と全通常表示の復元](../guides/graded-spectral-collisions.md)。
 
@@ -508,7 +508,7 @@
 
 [通常六関係の射影境界](../guides/elliptic-diagonal-edges.md)。
 
-純平方成分の一辺のPlücker商は正規で、四位置商の正規化の階数四点を重み1,2でブローアップした面。例外曲線の全軌道と二偏極の差を決定。
+Sklyanin型の一辺のPlücker商は正規で、四位置商の正規化の階数四点を重み1,2でブローアップした面。例外曲線の全軌道と二偏極の差を決定。
 
 [純平方の一辺の射影商](../guides/elliptic-edge-compact.md)。
 
@@ -536,15 +536,15 @@
 
 [十六行列式の消滅位数](../guides/central-determinant-orders.md)。
 
-五つのホモトピーから四始点・四剰余の経路加群を一括表示。四辺有限で双対barが内部次数8まで通り各隅に単射な四次中心五空間を指定すると、一行列の可逆性でAS性と方向商有限性を同時判定できる。WalshのAS点では各行列の余核次元が中心像の特異点を検出する。
+五つのホモトピーから四始点・四剰余の経路加群を一括表示。四辺有限で双対barが内部次数8まで通り各隅に単射な四次中心五空間を指定すると、一行列の可逆性でAS性と方向商有限性を同時判定できる。30節点四次三様体型のAS点では各行列の余核次元が中心像の特異点を検出する。
 
 [十六表示と中心像](../guides/homotopy-sixteen-modules.md)。
 
-有限Walsh部分で二次双対barが内部次数14まで対角集中する開集合の非AS集合は空か純余次元1。八次中心の指標を十六次表現の格子で特殊化し、余次元2以上の局所環で共通の八次四元と長さ14の逆対合を構成。
+30節点四次三様体型の有限辺部分で二次双対barが内部次数14まで対角集中する開集合の非AS集合は空か純余次元1。八次中心の指標を十六次表現の格子で特殊化し、余次元2以上の局所環で共通の八次四元と長さ14の逆対合を構成。
 
 [八次中心と純性](../guides/octic-trace-purity.md)。
 
-四次中心の左右作用を結ぶホモトピーから長さ6までで144次行列を作り、次数64の行列式一つでWalsh成分のAS性を判定。内部次数8まで双対barを通る余次元2の非AS成分では極限四次式が曲線をなし、両側の乗法が単射の方向で逆対合候補は階数28以下。
+四次中心の左右作用を結ぶホモトピーから長さ6までで144次行列を作り、次数64の行列式一つで30節点四次三様体型のAS性を判定。内部次数8まで双対barを通る余次元2の非AS成分では極限四次式が曲線をなし、両側の乗法が単射の方向で逆対合候補は階数28以下。
 
 [中心のホモトピー](../guides/central-homotopy-determinant.md)。
 
@@ -556,7 +556,7 @@
 
 [分岐の有限性](../guides/rectangle-paths.md)。
 
-五つの四次中心元に多項式関係があり商の長さ12が消えれば、二次双対barの内部次数51以下の対角集中は全次数AS性と同値。有限Walsh部分で四次中心が五次元なら商の消滅だけを追加すればよい。
+五つの四次中心元に多項式関係があり商の長さ12が消えれば、二次双対barの内部次数51以下の対角集中は全次数AS性と同値。30節点四次三様体型の有限辺部分で四次中心が五次元なら商の消滅だけを追加すればよい。
 
 [五中心と内部次数](../guides/five-central-bar.md)。
 
@@ -576,11 +576,11 @@
 
 [全参照の検査](../guides/manuscript-links.md)。
 
-非自明な射影安定群を持つ全添字保持類は十三母数以下。Walsh成分の周期二の十四母数候補は一般に自明な安定群を持ち、四辺有限なら巡回四次商が二十五次元以上。
+非自明な射影安定群を持つ全添字保持類は十三母数以下。30節点四次三様体型の周期二の十四母数候補は一般に自明な安定群を持ち、四辺有限なら巡回四次商が二十五次元以上。
 
 [非自明な安定群](../guides/balanced-edge-surfaces.md)。
 
-正次元の添字安定群を持つ類は引戻し成分の外で五母数以下。通常逆像が一次元の底も五母数以下。周期別の最大母数9・14・15を通常成分表なしで証明。
+正次元の添字安定群を持つ類は平面七点型の外で五母数以下。通常逆像が一次元の底も五母数以下。周期別の最大母数9・14・15を通常成分表なしで証明。
 
 [安定群と周期別の上界](../guides/positive-inertia-five.md)。
 
@@ -612,27 +612,27 @@
 
 [巡回対合と因子の台](../guides/finite-failure-cyclic.md)。
 
-有限Walsh部分の全AS点を含む長さ12以下の三検査の開集合では、非AS集合は空または純余次元1。余次元2では経路の底上の捩れを割り、交代和の五つの持上げから一様な四元を選び、長さ8の関係を下方に伝播させる。
+30節点四次三様体型の有限辺部分の全AS点を含む長さ12以下の三検査の開集合では、非AS集合は空または純余次元1。余次元2では経路の底上の捩れを割り、交代和の五つの持上げから一様な四元を選び、長さ8の関係を下方に伝播させる。
 
 [三検査の開集合での純性](../guides/finite-failure-purity.md)。
 
-有限Walsh部分で長さ8まで各始点の経路次元が標準値なら、非AS集合の全既約成分は余次元2以下。余次元3では四の倍数の経路の表示を先に延ばし、二文字評価で四中心の関係を排除した。
+30節点四次三様体型の有限辺部分で長さ8まで各始点の経路次元が標準値なら、非AS集合の全既約成分は余次元2以下。余次元3では四の倍数の経路の表示を先に延ばし、二文字評価で四中心の関係を排除した。
 
 [長さ八の開集合](../guides/finite-failure-corner.md)。
 
-有限Walsh部分で非AS集合の既約成分の余次元が4、5、6なら、それぞれ長さ8、7、6までに経路次元が増加する。特殊点を含む長さ12までの表示を延ばし、五中心の交代和の比較に必要な五か所だけで完全性を示した。
+30節点四次三様体型の有限辺部分で非AS集合の既約成分の余次元が4、5、6なら、それぞれ長さ8、7、6までに経路次元が増加する。特殊点を含む長さ12までの表示を延ばし、五中心の交代和の比較に必要な五か所だけで完全性を示した。
 
 [短い経路の障害](../guides/finite-failure-short.md)。
 
-有限Walsh部分で非AS集合の全既約成分は余次元6以下。五中心複体の相補長の延長と両側分解を使い、独立な五中心の交代サイクルで余次元7以上を排除した。
+30節点四次三様体型の有限辺部分で非AS集合の全既約成分は余次元6以下。五中心複体の相補長の延長と両側分解を使い、独立な五中心の交代サイクルで余次元7以上を排除した。
 
 [交代サイクルによる上限](../guides/finite-failure-alternation.md)。
 
-有限Walsh部分の非AS集合の既約成分の一般点で、四中心で有限商を持てば余次元は5以下。余次元7以上なら五中心は代数的に独立で、長さ12で五中心商が消え、折り畳みはその五変数多項式環上有限でGK次元5となる。
+30節点四次三様体型の有限辺部分の非AS集合の既約成分の一般点で、四中心で有限商を持てば余次元は5以下。余次元7以上なら五中心は代数的に独立で、長さ12で五中心商が消え、折り畳みはその五変数多項式環上有限でGK次元5となる。
 
 [非AS集合の余次元](../guides/finite-failure-codimension.md)。
 
-交代階数4の二次因子型では常に負成分が通り、二平面の和でのみOre成分も通る。グラフ開集合から来る十二次像の非正規値で、両成分の交叉の被約像は次元13と11の二成分からなり次元10で横断的に交わる。
+交代階数4の二次因子型では常に二捩れ点付き楕円四次型が通り、二平面の和でのみ二次錐型も通る。グラフ開集合から来る十二次像の非正規値で、両成分の交叉の被約像は次元13と11の二成分からなり次元10で横断的に交わる。
 
 [交代階数4の通過成分](../guides/edge-quadric-four.md)。
 
@@ -652,15 +652,15 @@
 
 [一辺の商](../guides/graph-open-edge.md)。
 
-有限Walsh成分の非AS因子外で薄い単純に付随する全閉路の跡が正則に延びる。八次対合の階数は1,2,3,4,5,6,10の七通りで、指定点と対合から薄い因子、十二次までの跡から半単純表現が復元できる。
+四辺有限な30節点四次三様体型の非AS因子外で薄い単純に付随する全閉路の跡が正則に延びる。八次対合の階数は1,2,3,4,5,6,10の七通りで、指定点と対合から薄い因子、十二次までの跡から半単純表現が復元できる。
 
 [跡対合](../guides/finite-trace-pairing.md)。
 
-有限Walsh成分から非AS因子を全て除けば延長した五中心は全ての薄い指標で基点を持たない。単純表現の特殊化の強連結性と各頂点次元3以下での四文字跡の有界性を用いる。
+四辺有限な30節点四次三様体型から非AS因子を全て除けば延長した五中心は全ての薄い指標で基点を持たない。単純表現の特殊化の強連結性と各頂点次元3以下での四文字跡の有界性を用いる。
 
 [薄い基点](../guides/finite-thin.md)。
 
-有限Walsh成分の全AS点で隅の四次の被約跡は点環への評価を経由し、薄い中心指標のスキーム像は射影四空間を張る。非AS因子を除けば五中心とこの分解は延びる。既知四因子の一般点も評価階数5を満たす。
+四辺有限な30節点四次三様体型の全AS点で隅の四次の被約跡は点環への評価を経由し、薄い中心指標のスキーム像は射影四空間を張る。非AS因子を除けば五中心とこの分解は延びる。既知四因子の一般点も評価階数5を満たす。
 
 [跡分解](../guides/finite-trace.md)。
 
@@ -764,15 +764,15 @@
 
 [閉包制限](../../sections/period_closure_restriction.tex)。
 
-負成分内の通常像閉包は閉代表が周期1の全点であり、二因子の和。全通常像を閉じてから交わしても同じ。疎な印と動く印、高対称な流入を含む。
+二捩れ点付き楕円四次型内の通常像閉包は閉代表が周期1の全点であり、二因子の和。全通常像を閉じてから交わしても同じ。疎な印と動く印、高対称な流入を含む。
 
 [負閉包](../../sections/negative_ordinary_total.tex)。
 
-負成分で通常像閉包の因子は二つ、非閉軌道閉包の因子は一つ。一般の一差零の商点上で全軌道と通常逆像を決定。
+二捩れ点付き楕円四次型で通常像閉包の因子は二つ、非閉軌道閉包の因子は一つ。一般の一差零の商点上で全軌道と通常逆像を決定。
 
 [負因子](../../sections/negative_ordinary_divisors.tex)。
 
-負成分の交差ブロック階数1の表示上で二つの周期1因子の交叉を決定。安定群増大と一致し、通常表示ごとの到達性も分類。
+二捩れ点付き楕円四次型の交差ブロック階数1の表示上で二つの周期1因子の交叉を決定。安定群増大と一致し、通常表示ごとの到達性も分類。
 
 [接触](../../sections/exchange_corner_contact.tex)。
 
@@ -836,11 +836,11 @@
 
 [二ブロック](../../sections/two_block_germs.tex)。
 
-反対階数7はAS内で閉。階数6近傍で八次小行列式は七次小行列式イデアルの二乗。対称完全交叉型の全接次元と中央・純平方成分への所属を同時直交分解で決定。
+反対階数7はAS内で閉。階数6近傍で八次小行列式は七次小行列式イデアルの二乗。対称完全交叉型の全接次元と中央・Sklyanin型への所属を同時直交分解で決定。
 
 [階数七の分離](../../sections/minimal_rank_normal.tex)。
 
-転置比較は零、対向二つ、四つのいずれか。四比較の部分は次元74,65,58,45の四成分の非交和で正規。七次成分自体は全AS点で滑らか。一比較以上では六成分で三枝は共通因子に沿って交わる。
+転置比較は零、対向二つ、四つのいずれか。四比較の部分は次元74,65,58,45の四成分の非交和で正規。双楕円七次曲線型自体は全AS点で滑らか。一比較以上では六成分で三枝は共通因子に沿って交わる。
 
 [転置比較](../../sections/transpose_patterns.tex)・[接空間計算](../guides/transpose-patterns.md)。
 
@@ -888,7 +888,7 @@ Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列�
 
 [中心像](../../sections/walsh_center_six.tex)と[検算](../guides/walsh-center-six.md)。
 
-通常支配31成分の反対固定は9、一般通常類の固定は6。17成分の一般点で許す反転軸は両偶奇6、偶数のみ1、奇数のみ3、なし7。追加単純成分は全点で頂点を固定する反対合を持つ。
+通常支配31成分の反対固定は9、一般通常類の固定は6。17成分の一般点で許す反転軸は両偶奇6、偶数のみ1、奇数のみ3、なし7。複比六直線型は全点で頂点を固定する反対合を持つ。
 
 [反転軸](../../sections/opposite_axes.tex)と[通常支配成分](../../sections/opposite_dominant.tex)。
 
@@ -932,7 +932,7 @@ Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列�
 
 [正規元の次数](../../sections/negative_normal_degrees.tex)・[点対応の二乗](../../computations/verify_negative_normal_degrees.py)。
 
-全AS域で非零経路との乗法を保つ移動の固有性を証明。負成分全点に互いに逆な位数4の射影二移動を構成。純部分が二二次完全交叉なら正規方向は二単点、通常表示への降下は可換性で判定。
+全AS域で非零経路との乗法を保つ移動の固有性を証明。二捩れ点付き楕円四次型全点に互いに逆な位数4の射影二移動を構成。純部分が二二次完全交叉なら正規方向は二単点、通常表示への降下は可換性で判定。
 
 [移動の固有性](../../sections/normal_shift_proper.tex)・[二つの二移動](../../computations/verify_negative_normal_shifts.py)。
 
@@ -960,11 +960,11 @@ Walsh一般点の薄い二十指標から中心は高々30個、添字保持同�
 
 [二十指標](../../sections/thin_center_interpolation.tex)・[検算](../../computations/verify_thin_center_interpolation.py)。
 
-負成分上の全通過成分を、Walsh外では固定直線の本数、交叉上では接次元と被約次数または中心から決定。原始四乗根まで二対の通常表示を延長。負成分で固定部分が正次元の軌跡はWalsh交叉とOre交叉の和。
+二捩れ点付き楕円四次型上の全通過成分を、Walsh外では固定直線の本数、交叉上では接次元と被約次数または中心から決定。原始四乗根まで二対の通常表示を延長。二捩れ点付き楕円四次型で固定部分が正次元の軌跡はWalsh交叉とOre交叉の和。
 
-[負成分の所属](../../sections/negative_pair_graph.tex)・[検算](../../computations/verify_negative_pair_graph.py)。
+[二捩れ点付き楕円四次型の所属](../../sections/negative_pair_graph.tex)・[検算](../../computations/verify_negative_pair_graph.py)。
 
-全標準AS窓で四移動が非恒等かつ固定部分が正次元なら最小周期1。非恒等で周期2が残る三成分では固定長4,4,8。負成分での接次元3を量子型に帰着し、共鳴二表示の全固定スキームを決定。
+全標準AS窓で四移動が非恒等かつ固定部分が正次元なら最小周期1。非恒等で周期2が残る三成分では固定長4,4,8。二捩れ点付き楕円四次型での接次元3を量子型に帰着し、共鳴二表示の全固定スキームを決定。
 
 [固定曲線と周期](../../sections/fixed_period_dichotomy.tex)・[検算](../../computations/verify_resonant_fixed_axes.py)。
 
@@ -998,7 +998,7 @@ Walsh一般点の薄い二十指標から中心は高々30個、添字保持同�
 
 [全交叉と所属](../../sections/incidence_verification.tex)・[検算](../guides/incidence.md)。
 
-Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。
+30節点四次三様体型の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。
 
 [反転所属の逆判定](../../sections/walsh_conic_converse.tex)・[照合](../guides/reflection-center.md)。
 
@@ -1006,7 +1006,7 @@ Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の
 
 [二次双対の行列表示](../../sections/reflection_matrix_detection.tex)・[適用域](../guides/reflection-center.md)。
 
-Walshの全中心を持ち上げる小行列式と安定群による障害を決定。反転成分の一般四次中心は三次元、交叉の全AS中心は階数3の二次曲面の二重被覆。四辺有限で三元を保つ方向の二不変因子は等しく、楕円鉛筆の一般二捩れで一次。
+Walshの全中心を持ち上げる小行列式と安定群による障害を決定。楕円八次被覆型の一般四次中心は三次元、交叉の全AS中心は階数3の二次曲面の二重被覆。四辺有限で三元を保つ方向の二不変因子は等しく、楕円鉛筆の一般二捩れで一次。
 
 [反転と中心](../../sections/walsh_center_deformations.tex)・[検算](../guides/reflection-center.md)。
 
@@ -1026,7 +1026,7 @@ Walshの全中心を持ち上げる小行列式と安定群による障害を決
 
 [六次式](../../sections/long_site_sextic.tex)・[検算](../guides/long-sextic.md)。
 
-四辺の単純分岐因子はWalsh成分に属する。一般にAS正則、安定、最小周期4、同型を除き次元14。残る十八点の群は全対称群、二十点の分解群はS2×S18。
+四辺の単純分岐因子は30節点四次三様体型に属する。一般にAS正則、安定、最小周期4、同型を除き次元14。残る十八点の群は全対称群、二十点の分解群はS2×S18。
 
 [Walsh分岐](../../sections/double_site_walsh.tex)・[検算](../guides/double-walsh.md)。
 
@@ -1062,7 +1062,7 @@ Walshの全中心を持ち上げる小行列式と安定群による障害を決
 
 [周期の跳び](../../sections/ribbon_period_boundary.tex)・[検算](../guides/ribbon-boundary.md)。
 
-異なる二中心の七次成分に収まる通常39成分を内部で決定。添字像19種、閉包18種。周期1部分は閉じた五成分の和で、全交叉と交換型像の正規化を決定。
+異なる二中心の双楕円七次曲線型に収まる通常39成分を内部で決定。添字像19種、閉包18種。周期1部分は閉じた五成分の和で、全交叉と交換型像の正規化を決定。
 
 [七次の像](../../sections/septic_graded_images.tex)・[検算](../guides/septic-images.md)。
 
@@ -1070,11 +1070,11 @@ Walshの全中心を持ち上げる小行列式と安定群による障害を決
 
 [完備曲線](../../sections/complete_path_curve.tex)・[検算](../guides/complete-path-curve.md)。
 
-WalshのAS認証を固定二十方向、四辺有限では十八方向または適応的十五方向に短縮。一始点で選び一方向だけ全始点を検査。量子窓で補直線上の下界と全方向の次元を決定。
+30節点四次三様体型のAS認証を固定二十方向、四辺有限では十八方向または適応的十五方向に短縮。一始点で選び一方向だけ全始点を検査。量子窓で補直線上の下界と全方向の次元を決定。
 
 [固定リスト](../../sections/central_plane_line_test.tex)・[検算](../guides/central-plane-line.md)。
 
-五中心上有限のAS窓で全方向の商の次元式と捩れ対合を決定。WalshのAS点では中央方程式の解次元は1または16以上。長さ十二の小行列式の共通因子も決定。
+五中心上有限のAS窓で全方向の商の次元式と捩れ対合を決定。30節点四次三様体型のAS点では中央方程式の解次元は1または16以上。長さ十二の小行列式の共通因子も決定。
 
 [中心方向](../../sections/middle_socle_recognition.tex)・[検算](../guides/central-direction.md)。
 
@@ -1082,7 +1082,7 @@ WalshのAS認証を固定二十方向、四辺有限では十八方向または�
 
 [接触の重複](../../sections/walsh_period_incidence.tex)・[検算](../guides/walsh-period-incidence.md)。
 
-滑らかな反対曲線を持つ反転とWalshの交叉に接する通常成分は十個、添字像閉包は七個。交叉上での周期一は既約三成分、連結二成分。
+滑らかな反対曲線を持つ楕円八次被覆型と30節点四次三様体型の交叉に接する通常成分は十個、添字像閉包は七個。交叉上での周期一は既約三成分、連結二成分。
 
 [通常成分](../../sections/walsh_period_one_contact.tex)・[検算](../guides/walsh-period-one.md)。
 
@@ -1090,7 +1090,7 @@ Walsh単独の最小周期二の閉包のうち、滑らかな反対曲線を持
 
 [周期二の接触](../../sections/walsh_period_two_contact.tex)・[検算](../guides/walsh-period-two.md)。
 
-反転とWalshの通常側での接触を全判定。共通境界は滑らかな三成分、添字像は二つで全点が安定。
+楕円八次被覆型と30節点四次三様体型の通常側での接触を全判定。共通境界は滑らかな三成分、添字像は二つで全点が安定。
 
 [通常接触](../../sections/graded_contact_test.tex)・[検算](../guides/graded-contact.md)。
 
@@ -1118,15 +1118,15 @@ Walsh単独の最小周期二の閉包のうち、滑らかな反対曲線を持
 
 [接写像](../../sections/fixed_tangent_monodromy.tex)・[低次数](../../sections/seventeen_global_cover.tex)・[四次](../../sections/quartic_embedded_support.tex)。
 
-周期一の九母数二像の閉包を決定。一交換子の像は標識可能な直線で判定でき、正規化は一移動付き通常表示、枝は最大四本で同成分の通常類は最大三つ。二像外の反転成分の周期一は八母数で、交叉では七。通常分類の尽性は不要。
+周期一の九母数二像の閉包を決定。一交換子の像は標識可能な直線で判定でき、正規化は一移動付き通常表示、枝は最大四本で同成分の通常類は最大三つ。二像外の楕円八次被覆型の周期一は八母数で、交叉では七。通常分類の尽性は不要。
 
-[標識](../../sections/graded_chord_model.tex)・[正規化](../../sections/graded_chord_branches.tex)・[反転成分](../../sections/graded_reflection_modality.tex)。
+[標識](../../sections/graded_chord_model.tex)・[正規化](../../sections/graded_chord_branches.tex)・[楕円八次被覆型](../../sections/graded_reflection_modality.tex)。
 
 一添字類の通常関係逆像は滑らかで純15次元。固定as4を仮定し通常277成分中支配31、非支配246、周期1,2,4の最大母数は9,14,15。周期一の九母数の二像と表示上の全忘却逆像を決定。
 
 [次元](../../sections/graded_orbit_dimensions.tex)・[通常表](../../sections/graded_source_totals.tex)・[周期別](../../sections/graded_period_modality.tex)・[二像](../../sections/graded_maximal_images.tex)。
 
-SI4表示の全AS点で添字同型・群・通常逆像を決定。Oreと負成分の交叉を二次補正と共鳴表で覆い、SI4との変換、半正規性、滑らかな正規化、導手と商の二重被覆を証明。
+SI4表示の全AS点で添字同型・群・通常逆像を決定。Oreと二捩れ点付き楕円四次型の交叉を二次補正と共鳴表で覆い、SI4との変換、半正規性、滑らかな正規化、導手と商の二重被覆を証明。
 
 [Ore因子](../../sections/graded_sign_si_ore.tex)・[交叉](../../sections/graded_sign_binary_ore.tex)・[正規化](../../sections/graded_sign_ore_normalization.tex)。
 
@@ -1138,11 +1138,11 @@ SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合�
 
 [SI4](../../sections/graded_sign_si.tex)・[四操作](../../sections/graded_sign_si_equivalence.tex)。
 
-平方因子接線と一関係補正極限の全添字同型、群、通常逆像と量子閉代表を決定。全独立鉛筆はAS域で負成分に入りOre外。割線p²+q²=1と接線2p²=1だけWalshにも入り、他は滑らかで成分一意。
+平方因子接線と一関係補正極限の全添字同型、群、通常逆像と量子閉代表を決定。全独立鉛筆はAS域で二捩れ点付き楕円四次型に入りOre外。割線p²+q²=1と接線2p²=1だけ30節点四次三様体型にも入り、他は滑らかで成分一意。
 
 [接線](../../sections/graded_sign_square_tangent.tex)・[成分](../../sections/graded_sign_square_incidence.tex)。
 
-対称一般化Weylの全次数判定と負成分への包含。平方因子可逆割線の非AS二対、全添字同型・群・通常逆像・閉性を決定。和零では反転付きトーラスに増大する。
+対称一般化Weylの全次数判定と二捩れ点付き楕円四次型への包含。平方因子可逆割線の非AS二対、全添字同型・群・通常逆像・閉性を決定。和零では反転付きトーラスに増大する。
 
 [一般化Weyl](../../sections/graded_sign_weyl.tex)・[平方因子](../../sections/graded_sign_square_secant.tex)。
 
@@ -1218,7 +1218,7 @@ SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合�
 
 [共鳴面](../../sections/graded_spectrum_surfaces.tex)・[経路](../../sections/equivariant_path_characters.tex)・[方向](../../sections/graded_spectrum_directions.tex)。
 
-添字付き成分を支配する通常成分を全て決定。十二成分の上に三十一。さらに片側反転、追加単純と位数四の楕円成分に収まる十四成分を決定し、通常側の下界は四十五。中山のh乗を恒等に制限した通常成分総数は準多項式で最高項はh³/24。
+添字付き成分を支配する通常成分を全て決定。十二成分の上に三十一。さらに調和六直線型、複比六直線型と位数四の楕円成分に収まる十四成分を決定し、通常側の下界は四十五。中山のh乗を恒等に制限した通常成分総数は準多項式で最高項はh³/24。
 
 [支配](../../sections/graded_dominant_components.tex)・[例外](../../sections/graded_exceptional_sources.tex)・[準多項式](../../sections/graded_spectrum_count.tex)。
 
@@ -1230,7 +1230,7 @@ SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合�
 
 [長さ九の局所環](../../sections/finite_coprime_cubics.tex)・[二方向の作用](../../sections/finite_cubic_direction_action.tex)。
 
-四辺有限、接次元2、二次核零、三次核の共通方向が二つなら局所環の全実現は十五組で最長19。四二次式の同時零点が二つなら長さ13、Walshだけに属し最小周期2、添字保持同型は三乗根と交換で判定。残りは二平面三次曲線の無限遠の交点数と同時零方向の重複度を使用。
+四辺有限、接次元2、二次核零、三次核の共通方向が二つなら局所環の全実現は十五組で最長19。四二次式の同時零点が二つなら長さ13、30節点四次三様体型だけに属し最小周期2、添字保持同型は三乗根と交換で判定。残りは二平面三次曲線の無限遠の交点数と同時零方向の重複度を使用。
 
 [同時零二方向](../../sections/finite_two_base_directions.tex)・[十五組の実現](../../sections/finite_cubic_exponents.tex)。
 
@@ -1258,7 +1258,7 @@ SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合�
 
 [共鳴の全方程式](../../sections/resonant_complete_scheme.tex)と[試験環](../guides/resonant-artin.md)。
 
-共鳴の被約横断芽を四枝に同時斉次化。三成分の全交叉と商点への引戻しをスキームとして決定し、負成分の準素分解と冪零指数4を証明。全成分の特殊化を添字保持32座標、通常31座標で判定。各一座標は重み2。
+共鳴の被約横断芽を四枝に同時斉次化。三成分の全交叉と商点への引戻しをスキームとして決定し、二捩れ点付き楕円四次型の準素分解と冪零指数4を証明。全成分の特殊化を添字保持32座標、通常31座標で判定。各一座標は重み2。
 
 [共鳴の四枝](../../sections/resonant_formal_intersections.tex)と[特殊化の二次式](../../sections/orbit_weighted_projection.tex)。
 
@@ -1304,7 +1304,7 @@ Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限
 
 [有限辺](../../sections/finite_one_sided_completion.tex)。
 
-支持条件を満たす隣接二辺の三次交叉は高々四次元。等号がグラフ付き有限Frobenius窓への延長の必要十分条件で、第四枠の射影変更を除き一意。三辺の36次小行列式と反転成分の一辺の階数20判定も得た。有限なAS辺では被約な台がr点なら延長する規格化根は2のr−1乗個の被約点。
+支持条件を満たす隣接二辺の三次交叉は高々四次元。等号がグラフ付き有限Frobenius窓への延長の必要十分条件で、第四枠の射影変更を除き一意。三辺の36次小行列式と楕円八次被覆型の一辺の階数20判定も得た。有限なAS辺では被約な台がr点なら延長する規格化根は2のr−1乗個の被約点。
 
 [隣接二辺](../../sections/adjacent_pair_reconstruction.tex)、[平方根の延長](../../sections/finite_root_completion.tex)。
 
@@ -1368,17 +1368,17 @@ Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限
 
 [六方向の上界](../../sections/finite_six_directions.tex)で四位置への延長後の次元計算を回避する。
 
-固定軸の四辺有限Frobenius部分は純次元59の局所完全交叉で双対化層が自明。一般点の一軸を別証明で排除。反転成分の全AS辺でWalsh交叉を反標準因子として切り出した。
+固定軸の四辺有限Frobenius部分は純次元59の局所完全交叉で双対化層が自明。一般点の一軸を別証明で排除。楕円八次被覆型の全AS辺でWalsh交叉を反標準因子として切り出した。
 
 [固定軸の百式](../../sections/finite_axis_size.tex)と[反標準因子](../../sections/reflection_anticanonical.tex)で有限グラフの仮定とAS性の用途を分けた。
 
-微分成分の全点で通過成分を一変数六次以下で決定。量子成分との交叉のうち無補正型の閉包は零留数の既約因子で、差の具体例も与えた。
+微分成分の全点で通過成分を一変数六次以下で決定。四面体型との交叉のうち無補正型の閉包は零留数の既約因子で、差の具体例も与えた。
 
 [微分成分の全交叉](../../sections/planar_incident_lines.tex)では二つの有理型、二つの対数型と例外型を平面上で同時に判定する。
 
-一次係数関係を持つAS辺の四成分と全交叉を決定。S(2,3) の全AS点の微分表示・小解消・特異三類・全通常表示・特殊化を証明し、七次成分とともに一辺で線型判定。
+一次係数関係を持つAS辺の四成分と全交叉を決定。S(2,3) の全AS点の微分表示・小解消・特異三類・全通常表示・特殊化を証明し、双楕円七次曲線型とともに一辺で線型判定。
 
-[一辺の一次係数関係](../../sections/edge_linear_centers.tex)で微分成分と七次成分を線型判定する。一次係数関係を課した四成分と全AS空間の十七成分を区別する。
+[一辺の一次係数関係](../../sections/edge_linear_centers.tex)で微分成分と双楕円七次曲線型を線型判定する。一次係数関係を課した四成分と全AS空間の十七成分を区別する。
 
 二次因子のある全AS窓の標準形と全特殊化順序を決定。二次曲面だけの特異な二種について全通常表示・中山・有限位数の類数を計算し、十二次式の余分な符号を分離。
 
@@ -1392,13 +1392,13 @@ Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限
 
 [四点の行列式](../../sections/edge_klein_determinant.tex)では双対化を余核長と母線族で排除する。曲面を含む比較には二十四次を使う。
 
-反転とWalshの全AS交叉はスキームとして滑らか。任意の一辺からの補完判定は係数体の演算で行え、印を忘れた出力には四次エタール代数で足りる。
+楕円八次被覆型と30節点四次三様体型の全AS交叉はスキームとして滑らか。任意の一辺からの補完判定は係数体の演算で行え、印を忘れた出力には四次エタール代数で足りる。
 
 [交叉のスキーム構造](../../sections/reflection_clean_intersection.tex)と[一辺の係数計算](../../sections/edge_mark_algebra.tex)で必要な体演算と出力の係数を区別する。
 
-一辺の二重交代化で反転成分を判定し、任意の六平面から反転補完を復元。全特異点で横断二次式は階数六。
+一辺の二重交代化で楕円八次被覆型を判定し、任意の六平面から反転補完を復元。全特異点で横断二次式は階数六。
 
-[指定一辺の判定](../../sections/reflection_edge_rank.tex)で反転成分上の特異点とWalsh所属を区別する。
+[指定一辺の判定](../../sections/reflection_edge_rank.tex)で楕円八次被覆型上の特異点と30節点四次三様体型への所属を区別する。
 
 全AS辺の点イデアル層は四正則。総次数七から飽和前の行列で全切断を回収し、双次数(4,3)で四移動恒等を判定。
 
@@ -1408,7 +1408,7 @@ Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限
 
 [恒等四移動](../../sections/global_identity_shift.tex)と[量子閉代表](../../sections/quantum_identity_shift.tex)。二十点への変形に使う条件は一辺で計算できる。
 
-負成分の全AS点でWalsh所属は四移動の恒等性および次数3以上の固定曲線と同値。交叉外は二本の固有直線上に各長さ2または全直線。枝保存節点四次の通過成分も決定。
+二捩れ点付き楕円四次型の全AS点で30節点四次三様体型への所属は四移動の恒等性および次数3以上の固定曲線と同値。交叉外は二本の固有直線上に各長さ2または全直線。枝保存節点四次の通過成分も決定。
 
 [固定曲線判定](../../sections/negative_fixed_curves.tex)と[節点の全交叉](../../sections/nodal_walsh.tex)。小安定群では共通余法線を使い、量子と反転付き重複は別に調べる。
 
@@ -1508,7 +1508,7 @@ Walsh全AS点の横断単純は一軌道でA1の2+2かA3の四薄単純。偏極
 
 [一辺の重み](../../sections/edge_weight_limits.tex)で指定辺の極限と四枠を比較する。
 
-負・反転・Walshの三重交叉全域で一移動のPicard作用から通常表示の変形を分離。通常側から非零巻数を得るにはWalsh単独点と可約な環状曲線上の反転接触の双方が必要。
+二捩れ点付き楕円四次型・楕円八次被覆型・Walshの三重交叉全域で一移動のPicard作用から通常表示の変形を分離。通常側から非零巻数を得るにはWalsh単独点と可約な環状曲線上の反転接触の双方が必要。
 
 [通常表示の接触](../../sections/triple_shift_separation.tex)で三重交叉の一移動を区別する。
 
@@ -1558,7 +1558,7 @@ Walsh全AS点の横断単純は一軌道でA1の2+2かA3の四薄単純。偏極
 
 [任意入力の入口](../../sections/finite_cubic_automatic.tex)では四次交差を使わない。グラフ条件下で正次元なら三次交差は不要、有限なら一つの三次交差を確認し、有限での全次数判定を続ける。
 
-[非被約反対曲線と垂直な三次式](../../sections/reflection_vertical_cubics.tex)で残る全鉛筆を判定。非平面性からの一意性には反対階数8、反転成分かつWalsh外を要する。
+[非被約反対曲線と垂直な三次式](../../sections/reflection_vertical_cubics.tex)で残る全鉛筆を判定。非平面性からの一意性には反対階数8、楕円八次被覆型かつWalsh外を要する。
 
 [整曲線の全正次元辺と通常像](../../sections/reflection_integral_lines.tex)と[可約被約な反対曲線](../../sections/reflection_reduced_lines.tex)で動く分割を決定。固定切断で動く分割と鉛筆全体を覆う分割を区別する。
 
@@ -1772,7 +1772,7 @@ terminal_image_reductions.tex 末尾と global_as_orbits.tex 末尾。python3 co
 
 component_nerve.tex。再現 python3 computations/verify_negative_reflection_incidence.py 。交叉の非空条件と点の所属条件を区別する。
 
-septic_transport.tex。閉代表で交叉を調べ、七次成分の全点で最小周期が2を割ることも示す。
+septic_transport.tex。閉代表で交叉を調べ、双楕円七次曲線型の全点で最小周期が2を割ることも示す。
 
 global_as_orbits.tex。極小素判定と指定交叉のパラメーターを与える。非空性の表は component_nerve.tex。
 
@@ -2130,7 +2130,7 @@ sections/finite_veronese_line_condition.tex で三割線の順序平均による
 
 sections/finite_veronese_ambient_pencil.tex の直線条件、非被約印の三次部と小拡大での復元を参照。python3 computations/verify_common_cubic_walsh.py で四次錐を検査。
 
-sections/finite_veronese_common_cubics.tex で有限交叉の三次判定、周囲の二重化上の三次式の直和とWalsh成分を参照。python3 computations/verify_common_cubic_walsh.py で検算。
+sections/finite_veronese_common_cubics.tex で有限交叉の三次判定、周囲の二重化上の三次式の直和と30節点四次三様体型を参照。python3 computations/verify_common_cubic_walsh.py で検算。
 
 sections/finite_nineteen_hilbert_burch.tex で十九次の鉛筆を排除。一般点で全位置の二重六次階数74、三重八次階数164と形式復元を適用できる。
 
@@ -2266,7 +2266,7 @@ sections/finite_veronese_relative_points.tex で小拡大ごとの障害を計�
 
 有限AS成分の一般点では二印の反対縮約は全て非零。sections/finite_ternary_pair_dimension.tex で交互の三空間の二列を貼り、異なる二印は射影次元73以下、同じ印ならASで69以下。成分被覆には中支持4の開部分で十分。全点分類には特殊化の個別判定が要る。
 
-有限な片側対称AS窓の全被覆は sections/finite_symmetric_two_marks.tex。二つの三次式の特異・非退化の双方で貼合せを行い、異なる印では両対称を得る。平方核は接次元3、核なしは既存の楕円八次によるWalsh所属。四辺有限の成分はWalshと反転で尽きる。
+有限な片側対称AS窓の全被覆は sections/finite_symmetric_two_marks.tex。二つの三次式の特異・非退化の双方で貼合せを行い、異なる印では両対称を得る。平方核は接次元3、核なしは既存の楕円八次による30節点四次三様体型への所属。四辺有限の成分は30節点四次三様体型と楕円八次被覆型で尽きる。
 
 長さ20の全有限辺では sections/finite_hilbert_double_locus.tex。三文字像の余次元bに対し二辺の交叉にb行4列の式を加える。両反対非同定なら隣接二中心でb=0を選べる。これは未知成分の既約性や既知成分への包含を伴わない。
 
@@ -2280,7 +2280,7 @@ sections/finite_veronese_relative_points.tex で小拡大ごとの障害を計�
 
 孤立点を持つ全通過成分は sections/isolated_one_curve_reduction.tex の thm:isolated-finite-or-period-one。純次数4以下は同節末尾。特異四次の反転は python3 computations/verify_singular_quartic_inversion.py、放物型は以下の四次のコード末尾。孤立長1での五次は python3 computations/verify_quintic_cubic_conic.py、四次は python3 computations/verify_additive_quartics.py と python3 computations/verify_tacnode_length_two.py の末尾までを実行する（SymPy 1.14、最適化なし）。
 
-孤立長2以上の通過成分は sections/isolated_two_curve_reduction.tex 末尾。加法群三型は python3 computations/verify_additive_quartics.py（SymPy 1.14、最適化なし）。二次曲線二本は python3 computations/verify_fixed_node_digon.py と python3 computations/verify_tacnode_length_two.py で再現（SymPy 1.14、最適化なし）。孤立長2の三候補は sections/isolated_two_curve_reduction.tex。交換割線の検算は python3 computations/verify_cubic_swapped_secants.py（SymPy 1.14、最適化なし）。全孤立長での周期1接続と孤立長2の同型を含む純有理正規三次は sections/twisted_cubic_two.tex。再現は python3 computations/verify_twisted_cubic_two.py（SymPy 1.14、最適化なし）。節点と二枝接点と孤立長3は sections/quartic_single_embedded.tex。再現は python3 computations/verify_nodal_quartic_component.py と python3 computations/verify_quartic_tacnode.py（SymPy 1.14、最適化なし）。特異四次と孤立長4は sections/quartic_polygon_period.tex。再現は python3 computations/verify_quartic_polygon_period.py と python3 computations/verify_quartic_digon.py（SymPy 1.14、最適化なし）。楕円四次の入口は sections/elliptic_quartic_klein_cover.tex と computations/verify_elliptic_quartic_klein.py。非平行移動は thm:elliptic-rotation-product から cor:elliptic-quartic-global-cover まで。再現は python3 computations/verify_elliptic_quartic_rotations.py（SymPy 1.14、最適化なし）。二次曲線は sections/fixed_conic_completion.tex と computations/verify_fixed_conic_completion.py。五印以上の制限は thm:five-isolated-finite-or-period-one。孤立因子の直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での負成分判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
+孤立長2以上の通過成分は sections/isolated_two_curve_reduction.tex 末尾。加法群三型は python3 computations/verify_additive_quartics.py（SymPy 1.14、最適化なし）。二次曲線二本は python3 computations/verify_fixed_node_digon.py と python3 computations/verify_tacnode_length_two.py で再現（SymPy 1.14、最適化なし）。孤立長2の三候補は sections/isolated_two_curve_reduction.tex。交換割線の検算は python3 computations/verify_cubic_swapped_secants.py（SymPy 1.14、最適化なし）。全孤立長での周期1接続と孤立長2の同型を含む純有理正規三次は sections/twisted_cubic_two.tex。再現は python3 computations/verify_twisted_cubic_two.py（SymPy 1.14、最適化なし）。節点と二枝接点と孤立長3は sections/quartic_single_embedded.tex。再現は python3 computations/verify_nodal_quartic_component.py と python3 computations/verify_quartic_tacnode.py（SymPy 1.14、最適化なし）。特異四次と孤立長4は sections/quartic_polygon_period.tex。再現は python3 computations/verify_quartic_polygon_period.py と python3 computations/verify_quartic_digon.py（SymPy 1.14、最適化なし）。楕円四次の入口は sections/elliptic_quartic_klein_cover.tex と computations/verify_elliptic_quartic_klein.py。非平行移動は thm:elliptic-rotation-product から cor:elliptic-quartic-global-cover まで。再現は python3 computations/verify_elliptic_quartic_rotations.py（SymPy 1.14、最適化なし）。二次曲線は sections/fixed_conic_completion.tex と computations/verify_fixed_conic_completion.py。五印以上の制限は thm:five-isolated-finite-or-period-one。孤立因子の直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での二捩れ点付き楕円四次型判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
 
 ## 扱う問い
 
@@ -2292,8 +2292,8 @@ sections/finite_veronese_relative_points.tex で小拡大ごとの障害を計�
 | AS成分の生成点と周期1 incidence | 同節、`prop:as-components-generic-points`、`cor:period-one-component-finite-certificate` |
 | 一般周期4の75次元成分と周期1量子点の接続 | 同節、`thm:walsh-component-period-one-anchor` |
 | 全標準AS窓の半安定性 | [all_as_semistability.tex](../../sections/all_as_semistability.tex)、`thm:all-as-semistable` |
-| 純平方成分の全AS開・全indexed分類・全周期1 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:pure-square-full-as-classification` |
-| Ore成分の単一重複量子商層と正規化チャートの二欠落 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`prop:central-pbw-ore-single-face-layer` |
+| Sklyanin型の全AS開・全indexed分類・全周期1 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:pure-square-full-as-classification` |
+| 二次錐型の単一重複量子商層と正規化チャートの二欠落 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`prop:central-pbw-ore-single-face-layer` |
 | 正次元射影を持つ窓に関する判定 | [unrestricted_corridor_exclusion.tex](../../sections/unrestricted_corridor_exclusion.tex)、`cor:all-positive-dimensional-window-decision` |
 | 被約有限辺の非零Gramに関する条件 | [submaximal_curve_double_quartics.tex](../../sections/submaximal_curve_double_quartics.tex)、`thm:reduced-finite-edge-invertible-gram` |
 | 補完の行列式表示と例外因子 | [finite_edge_contact_quartic.tex](../../sections/finite_edge_contact_quartic.tex)、`thm:contact-quartic-exceptional-divisor-rigidity` |

@@ -36,14 +36,14 @@
 
 ## 第3段階　四辺有限の場合の2成分被覆
 
-`sections/finite_two_mark_overlap.tex` の `lem:finite-pair-direct` を対象とし、四辺有限な AS 点を通る周囲既約成分が Walsh 成分と反転成分に限られるという量化を保つ。`research/guides/finite-tangent-pencil.md`、`research/guides/finite-principal-trisecant.md` の順に、各置換を実際の証明にできるか検証する。
+`sections/finite_two_mark_overlap.tex` の `lem:finite-pair-direct` を対象とし、四辺有限な AS 点を通る周囲既約成分が 30節点四次三様体型と楕円八次被覆型に限られるという量化を保つ。`research/guides/finite-tangent-pencil.md`、`research/guides/finite-principal-trisecant.md` の順に、各置換を実際の証明にできるか検証する。
 
 - `prop:as-components-generic-points` と四辺有限性の開性から幾何学的一般点へ移り、反対位置の同定の有無で分ける。`59+15<75` と `16+9<26` で、固定する枠、動かす対象、有限な選択、上下界が測る空間を明示す。
 - `thm:finite-noncurvilinear-bound` などへの `thm:finite-tangent-edge-direct` と `cor:finite-tangent-direct` の適用を検証する。接次元2、二次初期式の消滅、四次経路次元35を確認し、一辺の上界43から射影四枠で73以下を導く。次元下界75だけを使う箇所も分離する。
 - 非同定の反対2位置について、両位置での像がそれぞれ直線に入る同一の長さ3の部分スキームが存在しない、という条件を切り出す。`finite_curvilinear_contractions.tex`、`finite_long_site.tex`、`finite_two_mark_trisecant.tex` の各使用箇所と `thm:principal-trisecant` の仮定を照合する。幾何学的一般点で全局所環が曲線状なら、各支持点でその切断イデアルが主となることを示して適用する。非被約部分も扱い、指定した1点の曲線状性から全支持点での局所主性を推論しない。
 - `prop:ambient-generic-curvilinear` や `cor:principal-finite-route` 経由の循環を検査する。被約20点を得る前に被約性を仮定しない。正次元側の被覆、大域 AS 開性、通常 graded 分類の尽性から独立した証明を保つ。
 
-## 第4段階　Walsh 成分との交叉
+## 第4段階　30節点四次三様体型との交叉
 
 `sections/negative_walsh.tex` の `lem:negative-character-determinants` の必要性で、`thm:finite-generic-edge-stabilizer` に代えて、`twenty_conormal_component.tex` の `thm:full-fifteen-component` と `walsh_full_component.tex` の `thm:walsh-full-component` から必要な安定群の自明性を直接得られるか検証する。
 

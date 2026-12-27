@@ -90,7 +90,7 @@ PY
 [全十七成分の標準 AS 族の両側 Noether 性](../../sections/affine_noetherian_all.tex) を得る。
 底は任意の可換 Noether 複素代数でよい。各素イデアルの上で使う表示や主開集合は異なってよい。
 反転の二束の多重次数は被約各成分を同時に延ばして保つ。
-負成分の付値曲線は幾何生成点で印と正規方向を得るためだけに用いる。
+二捩れ点付き楕円四次型の付値曲線は幾何生成点で印と正規方向を得るためだけに用いる。
 
 [圏の中心と開集合](../../sections/affine_category.tex) により底の環も圏から取り出せる。
 [底上の標準対象](../../sections/affine_category_lines.tex) は平坦で全閉点の圏で標準となる対象である。
@@ -102,7 +102,7 @@ PY
 対象の側では [安定束と整数移動の商](../../sections/geometric_stack.tex) に起点を取れ、四位置の射影枠が線型に持ち上がることが必要十分である。
 
 [一つの射影三空間と二つの普遍束](../../sections/affine_brauer.tex) で四枠の持上げ条件を表せる。
-[三つの障害の独立性](../../sections/affine_brauer_independence.tex) は可換点の安定群と Walsh 成分の [二枠の定理](../../sections/walsh_frame_indices.tex) から従う。
+[三つの障害の独立性](../../sections/affine_brauer_independence.tex) は可換点の安定群と 30節点四次三様体型の [二枠の定理](../../sections/walsh_frame_indices.tex) から従う。
 隣接相手は粗モジュライの点としては一意でも、実際の安定束としては片方だけを取れることがある。
 
 [尾部の fppf 降下](../../sections/affine_gerbe.tex) は、有限個の等式を高い切断で同時に実現して行う。
@@ -256,10 +256,10 @@ PY
 射影直線上に合わせて九点以上あれば、有理正規四次を消す二次式が戻る。
 一般の抽象曲線での次数四の結論はこの極限として現れる偏極についての主張である。
 
-### 楕円反転と純平方に共通する二点の曲線
+### 楕円八次被覆型とSklyanin型に共通する二点の曲線
 
 [第五の半標準束](../../sections/relative_trace.tex)、
-[反転成分の四次式の鉛筆との対応](../../sections/relative_trace_branches.tex) を参照。
+[楕円八次被覆型の四次式の鉛筆との対応](../../sections/relative_trace_branches.tex) を参照。
 
 ```sh
 python3 computations/relative_trace.py
@@ -299,7 +299,7 @@ PY
 
 [最小次数の楕円商](../../sections/relative_hurwitz.tex)、
 [一般の楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex)、
-[反転成分の分類への応用](../../sections/relative_hurwitz_reflection.tex) を参照。
+[楕円八次被覆型の分類への応用](../../sections/relative_hurwitz_reflection.tex) を参照。
 
 ```sh
 python3 computations/relative_hurwitz.py
@@ -390,7 +390,7 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## S(2,3) と L(1,1,1,1) の交叉における実乗法
 
-七次成分の二節点で現れた偏極の鉛筆を、平面七点の対数型の交叉に用いる。
+双楕円七次曲線型の二節点で現れた偏極の鉛筆を、平面七点の対数型の交叉に用いる。
 圏を復元する標識は、この交叉での二色の点配置から取る。
 
 [自己双対性の格子条件](../../sections/septic_two_real.tex) と
@@ -457,7 +457,7 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [次数四の四つの楕円商](../../sections/septic_two_minimal_maps.tex) を用いて
 [共通曲線から戻る四つの圏を区別する](../../sections/septic_two_minimal_four.tex)。
 
-## 七次成分
+## 双楕円七次曲線型
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
 [成分の全域](../../sections/septic_complete_chart.tex) と [八係数の証明](../../sections/septic_linear_syzygy.tex) と合わせて読む。
@@ -491,7 +491,7 @@ PY
 始点を替えて得られる添字保持類の不変量を集合で返す。等号は複素数上の圏同値を判定する。
 他の成分の圏、係数体上での降下や一般の導来同値の判定には用いない。
 
-## 二色の整域性とBell片側反転
+## 二色の整域性と調和六直線型
 
 [飽和と両側Noether性](../../sections/split_noetherian.tex) は、各色が二文字で、色をどちらの順にまとめても積が同型になるときに使える。
 一色の個数を固定した飽和イデアルは、他方の二変数上で自由になる。階数の差は最初に非零になると1に固定され、
@@ -499,15 +499,15 @@ PY
 特に [可逆二平面分解](../../sections/split_inverse_windows.tex) と [重み付きの持上げ](../../sections/invariant_line_filtered_lifts.tex) に適用できる。
 これは全次数の証明である。
 
-[片側反転の圏](../../sections/mixed_category.tex) では、六直線の被約グラフに順序付きの二線束が付く。
+[調和六直線型の圏](../../sections/mixed_category.tex) では、六直線の被約グラフに順序付きの二線束が付く。
 二つの三重点を結ぶ枝の輸送を `d`、各三重点から中心の直線上の点へ至る枝の輸送を
 `c,-c,e,-e` と書く。いずれも二線束の比で測る。
 `s=c/(d e)` の符号と逆数が選択に依存し、`m=s²+s⁻²` が完全不変量になる。
 
 | 値 | 自己同型の成分群 | 点対応 | 通る他成分 |
 |---|---|---|---|
-| −2 | 四次巡回群 | 二重の直線を含む | 七次成分 |
-| 2 | クラインの四元群 | 被約 | Bell追加単純 |
+| −2 | 四次巡回群 | 二重の直線を含む | 双楕円七次曲線型 |
+| 2 | クラインの四元群 | 被約 | 複比六直線型 |
 | 他 | 二次巡回群 | 被約 | なし |
 
 ```sh
@@ -532,7 +532,7 @@ print(m, group, thick)
 PY
 ```
 
-## 中央成分の三次曲面
+## 三次曲面鉛筆型の三次曲面
 
 [原始三重曲線と鉛筆](../../sections/cubic_pencil_category.tex) を参照。
 中心一次の印を選び、三生成商の巡回三次を可換化する。
@@ -865,7 +865,7 @@ PY
 
 [正規化に分岐が残るとき](../../sections/central_prym_flex.tex) は九枚の被覆に引き戻す。[二つの完全線型系の変曲点](../../sections/central_prym_flex_augmentation.tex) を使う補助二重被覆なら、[滑らかな底の全域](../../sections/central_prym_flex_category.tex) で二偏極、偶数重の分岐と零切断を含めて圏を区別できる。補助Prymの次元は三十三と二十七である。
 
-### 中央成分の全域と八交叉
+### 三次曲面鉛筆型の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
 
@@ -875,7 +875,7 @@ PY
 * 射影直線上の相異なる二点の対と次数二の因子。対の順は問わず、二つの型は三形式の消滅で区別する。
 
 後二種には因子の代わりに零多項式も許す。反転は三形式の消滅、S(2,3) は非零の三形式と平行移動対称性で認識できる。
-滑らかな切断ではWalshとの交叉は与えられた非零微分について `c4 = 1296` の条件になる。
+滑らかな切断では30節点四次三様体型との交叉は与えられた非零微分について `c4 = 1296` の条件になる。
 
 ### 楕円曲線上の被覆と二十七直線
 
@@ -900,7 +900,7 @@ PY
 この例では十二の単純分岐点があり、アフィンJacobian環で三次式を掛ける作用の特性多項式は次数八で重根を持たない。
 一般の種数七曲線から鉛筆への次数27の射のモノドロミーを `W(E6)` とする根系の議論は本文の証明である。
 
-## 引戻し成分と平面の七点
+## 平面七点型と平面の七点
 
 [圏の全域の対応](../../sections/plane_seven_category.tex) と [Geiser対合](../../sections/plane_geiser.tex) を参照。
 平面の二次葉層を固定因子も含めて考える。共通因子の次数を `d` とする。
@@ -910,7 +910,7 @@ PY
 |---|---|---|
 | 0 | 長さ六の部分がどれも二次曲線に載らない平面の長さ七のスキーム | `from_net` に三次式の基底を渡す。相異なる場合は `from_seven` も使える |
 | 1 | アフィン直線上の次数三の因子と真の部分因子 | `from_line` に二因子の方程式を渡す。重根も許す |
-| 2 | 平面二次曲線と一点 | `from_conic` に方程式と点を渡す。特異点なら中央成分にも入る |
+| 2 | 平面二次曲線と一点 | `from_conic` に方程式と点を渡す。特異点なら三次曲面鉛筆型にも入る |
 
 返すのは発散零の二次導分で、微分Ore拡大の三つの交換子の右辺に使う。
 固定因子を除いた後の零点まで分かっても、`d=1` では固有値のアフィン同型類を落とせない。
@@ -919,7 +919,7 @@ PY
 葉層の接線の写像は完備反標準系で、分岐四次曲線と七本の双接線から圏が戻る。
 四次だけで比較すると一般には288類を一つにする。曲線に自己同型があるときは288個の七本組をその作用で割る。
 同じ平面の長さ七の条件は [共通中心の七次](../../sections/septic_eigenscheme.tex) で証明されている。
-[七次成分](../../sections/septic_category.tex) の種数五の標準曲線とは異なる。
+[双楕円七次曲線型](../../sections/septic_category.tex) の種数五の標準曲線とは異なる。
 
 ```sh
 python3 computations/verify_plane_geiser.py
@@ -933,11 +933,11 @@ PY
 
 最初の計算は七点からの四次と双接線、対合の次数と基点、非被約な例、退化した固定因子等を調べる。
 また56本の交点数から互いに交わらない七本の集合を直接数え、鏡映の軌道と照合する。
-二番目は固有値が三重のときの三通りの部分因子である。最後の一つだけが中央成分にも入る。
+二番目は固有値が三重のときの三通りの部分因子である。最後の一つだけが三次曲面鉛筆型にも入る。
 
-## Bell追加単純、孤立split、楕円例外の曲線
+## 複比六直線型、等調和五直線型、楕円例外の曲線
 
-[追加単純](../../sections/extra_category.tex) は二直線の上の四点ずつを四本で結んだ抽象曲線から戻る。
+[複比六直線型](../../sections/extra_category.tex) は二直線の上の四点ずつを四本で結んだ抽象曲線から戻る。
 交点の順序は付けない。四本のうちどの二本を同符号にするかは起点に依存する。
 [計算](../../computations/arm_curves.py)は有理数の同次座標を取り、結線を0から数え、0を含む側で分割を表す。
 
@@ -957,7 +957,7 @@ PY
 
 最後の例の無標識類は `(-17/4, 0)` で、第二座標は三重点数である。
 起点を取ると一辺から `-1/4` と `-4` が戻る。三重点数が一と二のときは前者が例外二鎖、
-後者が片側反転の `m=2` と共通の圏である。
+後者が調和六直線型の `m=2` と共通の圏である。
 
 ### 端点から得る四つの二次式
 
@@ -1031,7 +1031,7 @@ PY
 二色と二頂点の交換が与える母数変更、四次式の射影的な不変性、
 結線への制限を検算する。一般の線織四次曲面では軸を二本とも特異点集合から取り戻せる。
 
-### Bell 追加単純の二つの境界と双有理同型
+### 複比六直線型の二つの境界と双有理同型
 
 [二色の次数](../../sections/bell_birational.tex) で一変数を分離し、可除代数を [二つの四元数のテンソル積](../../sections/bell_birational_symbols.tex) として表す。指数は 4、Brauer 群での位数は 2 である。二角形と四角形の二つの境界は圏として異なるが、[可除代数は同型](../../sections/bell_birational_boundary.tex) になる。
 
@@ -1043,7 +1043,7 @@ PY
 
 二変数の部分体で非自明な付値では [二つの平方類の独立性](../../sections/bell_vertical.tex) が必要である。[二つの母数の比](../../sections/bell_vertical_ratio.tex) による計算で候補は [三つの中間曲線への二重被覆](../../sections/bell_vertical_curves.tex) に限られ、それぞれに対応する付値を構成できる。
 
-### Bell 追加単純の可除代数の同型判定
+### 複比六直線型の可除代数の同型判定
 
 [座標の零と極の交点](../../sections/bell_division.tex) からは正の種数の被覆は増えない。[三つの中間曲線の分岐](../../sections/bell_division_axis.tex) で、二段の留数から得る正の種数の被覆は滑らかな場合にただ一つである。[双有理分類](../../sections/bell_division_inverse.tex) では滑らかな範囲で圏を復元でき、二つの境界が一つに合流する。
 
@@ -1051,19 +1051,19 @@ PY
 
 滑らかな場合で中心の一変数の零の付値を固定する。[四分岐点を二対に分けた直線](../../sections/bell_residue_symmetry.tex) の自己同型は [可除代数から全て実現](../../sections/bell_residue_symmetry_lift.tex) する。[アーベル圏から来る作用](../../sections/bell_residue_symmetry_abelian.tex) の像は二元群であり、通常は指数二、調和な場合は指数四となる。
 
-### 片側反転の可除代数と四元群
+### 調和六直線型の可除代数と四元群
 
 [有理直線の二対合と量子関係](../../sections/bell_mixed_field.tex) を使い、[先頭項による付値と中心](../../sections/bell_mixed_field_center.tex) を記述する。二つの対合には共通固定点がないので [可除代数の埋込み](../../sections/bell_mixed_field_norm.tex) は係数の体で剰余を保ち、二つの指数ベクトルの行列式は奇数になる。
 
 ### 二つの Bell 成分の一般点の比較
 
-[四乗根を有理関数で吸収](../../sections/bell_mixed_division.tex) できるので、[片側反転の双有理不変量](../../sections/bell_mixed_division_sign.tex) は六直線の母数の平方になる。[両成分で共通する唯一の一般点](../../sections/bell_mixed_division_meeting.tex) の上には二つの交点と追加単純の二角形の三類の圏がある。
+[四乗根を有理関数で吸収](../../sections/bell_mixed_division.tex) できるので、[調和六直線型の双有理不変量](../../sections/bell_mixed_division_sign.tex) は六直線の母数の平方になる。[両成分で共通する唯一の一般点](../../sections/bell_mixed_division_meeting.tex) の上には二つの交点と複比六直線型の二角形の三類の圏がある。
 
 ### 中心の直線に残る三点
 
-片側反転の母数の四乗が無限位数なら、一般点の中心は有理関数体である。[埋込みのときの奇数の局所次数](../../sections/bell_mixed_line.tex) で中心の射をすべて記述できる。[一般点は三点を自由に置換](../../sections/bell_mixed_line_action.tex) でき、アーベル圏から来る作用は恒等である。[全母数での四元群の作用](../../sections/bell_mixed_line_exclusion.tex) により、任意の次元の量子トーラスの商可除環への埋込みも排除できる。
+調和六直線型の母数の四乗が無限位数なら、一般点の中心は有理関数体である。[埋込みのときの奇数の局所次数](../../sections/bell_mixed_line.tex) で中心の射をすべて記述できる。[一般点は三点を自由に置換](../../sections/bell_mixed_line_action.tex) でき、アーベル圏から来る作用は恒等である。[全母数での四元群の作用](../../sections/bell_mixed_line_exclusion.tex) により、任意の次元の量子トーラスの商可除環への埋込みも排除できる。
 
-### 孤立splitの一般点と二つの巡回代数
+### 等調和五直線型の一般点と二つの巡回代数
 
 [二つの量子平面](../../sections/isolated_division.tex) で [中心式と二組の三乗根](../../sections/isolated_division_forms.tex) を作る。一般点は [有理中心の上で次数九](../../sections/isolated_division_center.tex) の可除環である。前二段の係数は [整数環での検算](../../computations/verify_isolated_split_division.py) と [四つのテスト](../../tests/test_verify_isolated_split_division.py) で再現できる。`python3 computations/verify_isolated_split_division.py` を使う。
 
@@ -1085,15 +1085,15 @@ PY
 
 ### 二移動の比からの比較
 
-負成分で [二移動の比の平方](../../sections/isolated_index.tex) は非定数の中心元で、比自身は二固有空間を交換符号で分ける。[次数九との比較](../../sections/isolated_index_finite.tex) はWalsh、七次、Bell二成分、反転の反対階数六にも及ぶ。
+二捩れ点付き楕円四次型で [二移動の比の平方](../../sections/isolated_index.tex) は非定数の中心元で、比自身は二固有空間を交換符号で分ける。[次数九との比較](../../sections/isolated_index_finite.tex) はWalsh、七次、Bell二成分、反転の反対階数六にも及ぶ。
 
 ### 楕円商を持つ中心一次の表示
 
-[正規三次式と曲線上の有限作用](../../sections/isolated_cubic.tex) から、四つの例外でもスカラー交換子群は有限である。[四乗根の交換子](../../sections/isolated_cubic_elliptic.tex) は定数補正の後にも残る。中央成分では滑らかな点三次の全域を孤立splitから分ける。
+[正規三次式と曲線上の有限作用](../../sections/isolated_cubic.tex) から、四つの例外でもスカラー交換子群は有限である。[四乗根の交換子](../../sections/isolated_cubic_elliptic.tex) は定数補正の後にも残る。三次曲面鉛筆型では滑らかな点三次の全域を等調和五直線型から分ける。
 
 [可除環での付値と二段の留数の比較](../../sections/isolated_tame.tex) により、非可換な剰余の中心が拡大するとき、[巡回群が保つ分岐付値](../../sections/isolated_tame_fixed.tex) が必ずある。
 
-中央成分は、[固定点での順序単項式と三辺の巡回](../../sections/isolated_triangle.tex) で分け、[量子トーラスで分岐が固定されないこと](../../sections/isolated_triangle_torus.tex) で除く。従って孤立splitの分数体を持つ圏は [全十七成分でちょうど三類](../../sections/isolated_triangle_full.tex)。上の二付値の非空部分集合で尽きる。
+三次曲面鉛筆型は、[固定点での順序単項式と三辺の巡回](../../sections/isolated_triangle.tex) で分け、[量子トーラスで分岐が固定されないこと](../../sections/isolated_triangle_torus.tex) で除く。従って等調和五直線型の分数体を持つ圏は [全十七成分でちょうど三類](../../sections/isolated_triangle_full.tex)。上の二付値の非空部分集合で尽きる。
 
 ### 等調和曲線の二鉛筆
 
@@ -1101,7 +1101,7 @@ PY
 
 ### 対角環の曲面
 
-孤立splitの [対角環を二次式で切る](../../sections/isolated_diagonal.tex) と等調和曲線の三捩れ移動になる。[二次曲面上の階数九の代数](../../sections/isolated_diagonal_order.tex) の [分岐曲線はその移動による商](../../sections/isolated_diagonal_cover.tex) であり、[二つの直線の鉛筆](../../sections/isolated_diagonal_class.tex) で例外の二平面のBrauer類が移る。
+等調和五直線型の [対角環を二次式で切る](../../sections/isolated_diagonal.tex) と等調和曲線の三捩れ移動になる。[二次曲面上の階数九の代数](../../sections/isolated_diagonal_order.tex) の [分岐曲線はその移動による商](../../sections/isolated_diagonal_cover.tex) であり、[二つの直線の鉛筆](../../sections/isolated_diagonal_class.tex) で例外の二平面のBrauer類が移る。
 
 [二付値での分解](../../sections/isolated_open.tex) から [二方向の局所化](../../sections/isolated_open_laurent.tex) を取り、[同じトーラス作用を持つ開部分](../../sections/isolated_open_model.tex) を得る。有限個の中心斉次元を逆にした Serre 商の同値である。
 
@@ -1127,7 +1127,7 @@ PY
 
 [共通の開部分の二端](../../sections/isolated_line.tex) を重み零の中心の関数体上で加える。[全ての束の分裂](../../sections/isolated_line_bundles.tex) から二頂点で生成でき、代数閉包上の箙は交互向きの六角形である。[自己同値の底での作用](../../sections/isolated_line_group.tex) は三次拡大のノルムによる拡大縮小に限る。元の三次元の圏を区別する最小層はこの共通の模型には含まれない。
 
-[孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
+[等調和五直線型](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
 [楕円例外](../../sections/elliptic_fixed_curves.tex) では位数3で三本の結線、
@@ -1311,13 +1311,13 @@ PY
 
 [非固定の変曲点から作る三生成環](../../sections/elliptic_nine.tex) の [第三 Veronese の中心](../../sections/elliptic_nine_center.tex) 上で、[三次の同種写像](../../sections/elliptic_nine_cubic.tex) が両方の圏に現れる。正規元の計算は `python3 computations/verify_elliptic_nine.py` で再現できる。
 
-[跡の行列式](../../sections/elliptic_nine_order.tex) は三次式の六乗で、[分岐に沿う留数](../../sections/elliptic_nine_order_local.tex) が同種写像を表す。[直線の完備化](../../sections/elliptic_nine_order_places.tex) を使うと [次数零の類](../../sections/elliptic_nine_order_symbol.tex) は孤立split側の二段目の類と位数三の作用込みで一致する。
+[跡の行列式](../../sections/elliptic_nine_order.tex) は三次式の六乗で、[分岐に沿う留数](../../sections/elliptic_nine_order_local.tex) が同種写像を表す。[直線の完備化](../../sections/elliptic_nine_order_places.tex) を使うと [次数零の類](../../sections/elliptic_nine_order_symbol.tex) は等調和五直線型側の二段目の類と位数三の作用込みで一致する。
 
-[次数方向の巡回積](../../sections/elliptic_nine_field.tex) を取ると [三成分の一般点は同じ可除環](../../sections/elliptic_nine_field_identity.tex) になる。内在的な二付値で [一次の最小部分の次元](../../sections/elliptic_nine_field_centers.tex) を測り、1を超える付値を選ぶと [三つの圏が二点の非空部分集合に対応](../../sections/elliptic_nine_field_classes.tex) する。二点から五直線、一点から楕円曲線と三直線が復元される。一般点だけからの五直線の復元には孤立splitという所属を使う。
+[次数方向の巡回積](../../sections/elliptic_nine_field.tex) を取ると [三成分の一般点は同じ可除環](../../sections/elliptic_nine_field_identity.tex) になる。内在的な二付値で [一次の最小部分の次元](../../sections/elliptic_nine_field_centers.tex) を測り、1を超える付値を選ぶと [三つの圏が二点の非空部分集合に対応](../../sections/elliptic_nine_field_classes.tex) する。二点から五直線、一点から楕円曲線と三直線が復元される。一般点だけからの五直線の復元には等調和五直線型という所属を使う。
 
 ## 例外成分のねじれ三次曲線と種数二
 
-[例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
+[例外型の圏](../../sections/exceptional_curves.tex) の全域では、まず三次曲面鉛筆型と平面七点型の所属を調べる。
 両方の外では、曲線の共通のアフィン座標の微分を使う。ブロックの長さは
 `(4), (3,1), (1,3), (2,2)` で、稠密な類ではねじれ三次曲線を得る。
 中央に属せば [中央の交叉条件](../../sections/cubic_boundary.tex) に従う。残る平面の部分は一点付き種数一曲線の族と十六の配置に分かれる。
@@ -1469,7 +1469,7 @@ PY
 最初の三曲線での一般の個数は、三回目までの二重性、三つの二捩れ点と六つの順序から出る。
 四因子の積の同種類に対する復元は非常に一般の圏についての主張である。
 
-### 中央成分と負成分に交わる二次錐の奇数回
+### 三次曲面鉛筆型と二捩れ点付き楕円四次型に交わる二次錐の奇数回
 
 [二つの有理平面曲線](../../sections/ore_odd.tex)、
 [三つの印付き曲線が一致する Walsh との交叉](../../sections/ore_odd_walsh.tex)、
@@ -1514,7 +1514,7 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 ### 中心の比を保つ特殊化
 
-[二経路の飽和格子](../../sections/ore_global.tex) で [純平方と反転の全AS点](../../sections/ore_global_center.tex) に非定数中心元が残る。中心が定数でスカラー交換子群が無限なら [全十七成分から二つの対数成分へ](../../sections/ore_global_support.tex) 絞れる。
+[二経路の飽和格子](../../sections/ore_global.tex) で [Sklyanin型と楕円八次被覆型の全AS点](../../sections/ore_global_center.tex) に非定数中心元が残る。中心が定数でスカラー交換子群が無限なら [全十七成分から二つの対数成分へ](../../sections/ore_global_support.tex) 絞れる。
 
 ### 二重直線の貼合せと分数の同型
 
@@ -1586,7 +1586,7 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二つの差が比例すると積の Kummer](../../sections/ore_special.tex) となる。[正則二形式の付値による特殊化](../../sections/ore_special_volume.tex) で [交換を重根と調和の場合にも延長](../../sections/ore_special_swap.tex) し、反転との交叉では負号が変わった Legendre 曲線を得る。
 
-[調和での五点配置](../../sections/ore_harmonic.tex) に [一点と二つの持上げ](../../sections/ore_harmonic_six.tex) を加えると圏になる。[純平方と負の共通の K3 と Walsh](../../sections/ore_harmonic_intersection.tex) を比較し、[複比が定数なら非零二捩れで復元](../../sections/ore_harmonic_product.tex) する。
+[調和での五点配置](../../sections/ore_harmonic.tex) に [一点と二つの持上げ](../../sections/ore_harmonic_six.tex) を加えると圏になる。[Sklyanin型と二捩れ点付き楕円四次型の共通の K3 と Walsh](../../sections/ore_harmonic_intersection.tex) を比較し、[複比が定数なら非零二捩れで復元](../../sections/ore_harmonic_product.tex) する。
 
 [六直線の標識格子と十五軌道](../../sections/ore_rootsix.tex) は Picard 数 16 で一定である。[判別群からの六文字の作用](../../sections/ore_rootsix_action.tex) に対し [調和の位数四の変換](../../sections/ore_rootsix_quarter.tex) は十五軌道を非自明に交換する。
 
@@ -1600,7 +1600,7 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [同変な楕円商に直交する部分](../../sections/ore_core.tex) が [抽象 K3 の全域判定](../../sections/ore_core_torelli.tex) を与える。[有理 Hodge 射は同変同種](../../sections/ore_core_isogeny.tex) で判定でき、[Picard 数 20 では楕円曲線への最小次数](../../sections/ore_core_maximum.tex) が残る。
 
-[純平方と負の二圏に共通する二つの商](../../sections/ore_reciprocal.tex) を取る。[種数 2 の商からの型 (1,2) の偏極](../../sections/ore_reciprocal_prym.tex)、[二次同種な二つの楕円曲線](../../sections/ore_reciprocal_two.tex) と [Walsh でも Picard 数 18 となる理由](../../sections/ore_reciprocal_walsh.tex) を得る。
+[Sklyanin型と二捩れ点付き楕円四次型の二圏に共通する二つの商](../../sections/ore_reciprocal.tex) を取る。[種数 2 の商からの型 (1,2) の偏極](../../sections/ore_reciprocal_prym.tex)、[二次同種な二つの楕円曲線](../../sections/ore_reciprocal_two.tex) と [Walsh でも Picard 数 18 となる理由](../../sections/ore_reciprocal_walsh.tex) を得る。
 
 [エタール二重被覆による原始閉包](../../sections/ore_oddform.tex) と [二つの Hermite 形式](../../sections/ore_oddform_gaussian.tex) から [階数 18 で判別式 16 と 64 を区別](../../sections/ore_oddform_kummer.tex) し、両方で Kummer 性を排除する。
 
@@ -1786,7 +1786,7 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [安定六点の忘却](../../sections/ore_sixstable.tex) は
 [一点と四直線の吹上げ](../../sections/ore_sixstable_blowup.tex) であり、
-[負成分の安定対との比較](../../sections/ore_sixstable_segre.tex) で忘れる側を決定した。
+[二捩れ点付き楕円四次型の安定対との比較](../../sections/ore_sixstable_segre.tex) で忘れる側を決定した。
 
 [二次錐の八圏と反転・Walshの切断](../../sections/ore_thetaorbit.tex) から
 [負の直線と七次の四圏](../../sections/ore_thetaorbit_counts.tex) に移り、
@@ -1937,7 +1937,7 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [一方を指定した抽象曲面だけから復元](../../sections/ore_endselect_intrinsic.tex) し、
 [二面が交換できる場合](../../sections/ore_endselect_unordered.tex) も決まる。
 
-負成分との交叉では [底の二次変更](../../sections/ore_third.tex) から
+二捩れ点付き楕円四次型との交叉では [底の二次変更](../../sections/ore_third.tex) から
 [四枚の有理曲面のIII型模型](../../sections/ore_third_model.tex) を作る。
 [双対複体は球面](../../sections/ore_third_dual.tex) となる。
 
@@ -2018,7 +2018,7 @@ for r,s in [(2,3),(1,3),(1,-1)]:
 PY
 ```
 
-## 負成分の楕円域とPrym
+## 二捩れ点付き楕円四次型の楕円域とPrym
 
 [独立稿](../../papers/elliptic-equivalences.tex) の `th:criterion` と `th:elliptic-open` の開部分全体で次の対応を使える。
 
@@ -2045,7 +2045,7 @@ PY
 
 [一つの奇シータ標数の Prym](../../sections/negative_octic_prym.tex) で[二つの相補的な楕円部分](../../sections/negative_octic_prym_elliptic.tex) を探す。[因子への所属](../../sections/negative_octic_prym_character.tex) が判定でき、[二つの非有効偶標数を加える](../../sections/negative_octic_prym_theta.tex) と圏まで戻る。
 
-[商直線の四分岐](../../sections/negative_humbert.tex) とその上の一点が[七次の Humbert 曲線の指定](../../sections/negative_humbert_polarization.tex) を与え、さらに純平方と反転の二つの有標曲線が戻る。[一般の一圏の上の二曲面](../../sections/negative_humbert_fibers.tex) は次数四の del Pezzo 曲面の開部分である。
+[商直線の四分岐](../../sections/negative_humbert.tex) とその上の一点が[七次の Humbert 曲線の指定](../../sections/negative_humbert_polarization.tex) を与え、さらにSklyanin型と楕円八次被覆型の二つの有標曲線が戻る。[一般の一圏の上の二曲面](../../sections/negative_humbert_fibers.tex) は次数四の del Pezzo 曲面の開部分である。
 
 [五つの楕円曲線](../../sections/negative_humbert_glue.tex) を[十個の二捩れの関係](../../sections/negative_humbert_glue_kernel.tex) で貼ると Humbert 曲線の主偏極 Jacobi 多様体となる。[二因子は種数三の Prym、三因子は六圏の楕円四次](../../sections/negative_humbert_glue_prym.tex) に対応する。
 
@@ -2077,7 +2077,7 @@ PY
 
 [二組に順序を付けると双対側の一点が残る](../../sections/negative_universal.tex)。[順序を忘れると元の楕円曲線に非零二捩れと偏極差を付ければよい](../../sections/negative_universal_point.tex)。[二曲面が一つになる条件](../../sections/negative_universal_fibers.tex) は、差が指定以外の非零二捩れであるか、四回転が印を保ち差がその印に等しいことである。
 
-## 負成分の良い還元と固定した有標楕円曲線の閉包
+## 二捩れ点付き楕円四次型の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
 [二つの係数比](../../sections/negative_elliptic_ratios.tex) を同じ座標で取り、
@@ -2127,7 +2127,7 @@ for q,lam,v in [(2,3,4),(12,3,2),(-1,-1,2)]:
 PY
 ```
 
-## 負成分からのEnriques曲面と種数二の鉛筆
+## 二捩れ点付き楕円四次型からのEnriques曲面と種数二の鉛筆
 
 * [平方二の束](../../sections/negative_enriques.tex) が滑らかな連結な元を持ち、互いに交わらない八本の滑らかな有理曲線に直交するとする。[標準被覆の二次曲面](../../sections/negative_enriques_branch.tex) は滑らかで、分岐曲線は各方向四本ずつの母線になる。[二つの種数一の鉛筆](../../sections/negative_enriques_grid.tex) と [積のKummer曲面](../../sections/negative_enriques_kummer.tex) から非零二捩れ付き楕円曲線の非順序対を得る。
 * [平方二の鉛筆](../../sections/negative_enriques_pencil.tex) で安定化が整な元を一つ取る。[曲面とその元](../../sections/negative_enriques_member.tex) から三対を戻し、[有限の印と商直線の一点](../../sections/negative_enriques_categories.tex) を加えると負の楕円域の全圏と往復できる。節点では主成分に二点で付く有理曲線まで含める。
@@ -2465,7 +2465,7 @@ print([gram(graph(a, b)).det() for a, b in product(range(2), repeat=2)])
 PY
 ```
 
-## 負成分の共鳴と二つの楕円曲線
+## 二捩れ点付き楕円四次型の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
 二つの二次因子と、積曲面の有理二形式および双標準形式を指定する。
@@ -2654,7 +2654,7 @@ PY
 
 可換点に向かう一つの商の弧を固定する。[接触次数の上限](../../sections/square_contact.tex) では[安定極限の核に対応する全ての半安定鉛筆](../../sections/square_contact_maximum.tex) を得る。[上限未満の各非負有理数](../../sections/square_contact_all.tex) では全ての不安定鉛筆が可能になる。
 
-[第一位置を保つ反転](../../sections/square_reversal.tex) は標点の符号を替える。[固定スキーム](../../sections/square_reversal_fixed.tex) は可換点と二捩れからなり、[純平方と反転成分の交叉](../../sections/square_reversal_scheme.tex) は後者の主束としてスキームの意味でも被約である。
+[第一位置を保つ反転](../../sections/square_reversal.tex) は標点の符号を替える。[固定スキーム](../../sections/square_reversal_fixed.tex) は可換点と二捩れからなり、[Sklyanin型と楕円八次被覆型の交叉](../../sections/square_reversal_scheme.tex) は後者の主束としてスキームの意味でも被約である。
 
 [交叉の二端点](../../sections/square_fricke.tex) は安定曲線の境界と重複度一、二で交わる。[二つの曲線を交換する Fricke 対合](../../sections/square_fricke_dual.tex) は二端点を交換する。[二曲線が同型になる四圏](../../sections/square_fricke_fixed.tex) のうち二圏だけで有標同型が成り立つ。
 
@@ -2745,10 +2745,10 @@ print(sorted(Counter(len(s) for s in flats(a) if len(s) >= 3).items()))
 PY
 ```
 
-## 反転の二つの三角形、種数二曲線、負成分
+## 反転の二つの三角形、種数二曲線、二捩れ点付き楕円四次型
 
 * [反不変周期](../../sections/reflection_triangles_period.tex) でA7の [原始閉包](../../sections/reflection_triangles_glue.tex) を取るとE7の二倍になる。直交補を二で割った [許される周期](../../sections/reflection_triangles_domain.tex) は [積偏極でない主偏極アーベル曲面](../../sections/reflection_triangles_wedge.tex) の周期で、貼合せの印が [二捩れ上の二つの平面](../../sections/reflection_triangles_theta.tex) を与える。
-* [滑らかな種数二曲線と偶シータ標数](../../sections/reflection_triangles_curve.tex) で圏と往復できる。[標準被覆](../../sections/reflection_triangles_kummer.tex) はJacobi多様体のKummer曲面。同じ曲線上の [異なる二つの偶シータ標数](../../sections/reflection_triangles_negative.tex) を順に選び、二点を除いた商直線上の一点を添えると、負成分の楕円域のうち付随する種数二曲線が滑らかな全圏を得る。
+* [滑らかな種数二曲線と偶シータ標数](../../sections/reflection_triangles_curve.tex) で圏と往復できる。[標準被覆](../../sections/reflection_triangles_kummer.tex) はJacobi多様体のKummer曲面。同じ曲線上の [異なる二つの偶シータ標数](../../sections/reflection_triangles_negative.tex) を順に選び、二点を除いた商直線上の一点を添えると、二捩れ点付き楕円四次型の楕円域のうち付随する種数二曲線が滑らかな全圏を得る。
 * [直接構成](../../sections/reflection_triangles_web.tex) では二平面の交線上の六点を使う。[二つの三角形からの逆](../../sections/reflection_triangles_diagonal.tex)、[法二の空間による共通の付番](../../sections/reflection_triangles_marking.tex) と [複比の剛性](../../sections/reflection_triangles_six.tex) により、[周期による対応と付番まで一致](../../sections/reflection_triangles_identity.tex) する。
 
 [検算](../../computations/reflection_triangles.py) の `web` は最初の三点と残る三点から四つの二次形式の行列と二組の三頂点を返す。次の例は二つの対角系の確認である。入力の各点は斉次座標を用いる。
@@ -2994,7 +2994,7 @@ PY
 
 [四次元の射影表現](../../sections/divisor_alternate.tex) を分類すると
 [対角作用は全ての量子多項式のPI点](../../sections/divisor_alternate_quantum.tex) であり、
-[唯一の非対角型はWalsh成分の井草四次](../../sections/divisor_alternate_class.tex) となる。
+[唯一の非対角型は30節点四次三様体型の井草四次](../../sections/divisor_alternate_class.tex) となる。
 
 [四境界の次数と対数形式の極](../../sections/divisor_toric.tex) から
 [射影三空間の対角被覆](../../sections/divisor_toric_quotient.tex) が戻る。
@@ -3063,7 +3063,7 @@ PY
 [四乗の位数が偶数の全点](../../sections/divisor_mixedcover_even.tex) はこの無限族に一致する。
 
 [二交点の位数16の群](../../sections/divisor_mixedcover_odd.tex) から奇数位数の場合も作れる。
-従って [Bell片側反転の全PI点](../../sections/divisor_mixedcover_all.tex) がこの体積を持つ。
+従って [調和六直線型の全PI点](../../sections/divisor_mixedcover_all.tex) がこの体積を持つ。
 
 線型化できるとき、作用は [四の倍数の半直積](../../sections/divisor_twolinear.tex) と
 [位数16の二つ](../../sections/divisor_twolinear_small.tex) およびその
@@ -3071,7 +3071,7 @@ PY
 
 [半直積の倍率](../../sections/divisor_sixlines.tex) と
 [二交点の倍率](../../sections/divisor_sixlines_small.tex) を決めると、
-[分岐付き中心だけで片側反転への所属が判定できる](../../sections/divisor_sixlines_class.tex)。
+[分岐付き中心だけで調和六直線型への所属が判定できる](../../sections/divisor_sixlines_class.tex)。
 [同じ対の上の圏の個数](../../sections/divisor_sixlines_count.tex) は上に有界ではない。
 
 中心は [偶数位数では二平面と四元群](../../sections/divisor_bellbase.tex)、
@@ -3086,12 +3086,12 @@ PY
 分岐因子は零で、圏の最小周期は一である。
 
 [射影表現による一辺の六関係](../../sections/divisor_noflip.tex) は
-[反転とWalshの共通閉軌道](../../sections/divisor_noflip_member.tex) のものである。
+[楕円八次被覆型と30節点四次三様体型の共通閉軌道](../../sections/divisor_noflip_member.tex) のものである。
 [反標準環と二重被覆](../../sections/divisor_noflip_ring.tex) を求めた。
 [体積32で射影三空間被覆を持つ圏](../../sections/divisor_noflip_result.tex) は
-この一類とBell片側反転のPI点で尽きる。
+この一類と調和六直線型のPI点で尽きる。
 
-反転とWalshのこの交点で反標準切断を動かすと
+楕円八次被覆型と30節点四次三様体型のこの交点で反標準切断を動かすと
 [二組の接触と八横断点](../../sections/divisor_ruling.tex) があり、
 [二本の四角形と八本の二角形を持つ楕円K3曲面](../../sections/divisor_ruling_kthree.tex)
 を得る。[四次偏極に直交する根](../../sections/divisor_ruling_sections.tex) は
@@ -3110,7 +3110,7 @@ PY
 [二つの拡大の種数二曲線はRichelot同種写像で結ばれる](../../sections/divisor_richelot.tex)。
 [このPicard格子型の抽象K3曲面と二曲線の順序のない組](../../sections/divisor_richelot_inverse.tex) が自然に一対一に対応する。
 
-[量子成分の判別曲面で得た格子型との関係](../../sections/divisor_richelot_incidence.tex) は
+[四面体型の判別曲面で得た格子型との関係](../../sections/divisor_richelot_incidence.tex) は
 Richelot辺の包含と同値で、[両方のファイバーは三類と八類](../../sections/divisor_richelot_incidence_count.tex) である。
 
 [Picard格子からの楕円鉛筆と六切断](../../sections/divisor_return.tex) を移送し、
@@ -3131,7 +3131,7 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [三点は核の三つの非零元](../../sections/divisor_pairmark.tex) となる。
 [圏の反標準切断を二曲線と一つのWeierstrass点対で分類](../../sections/divisor_pairmark_category.tex) できる。
 
-量子成分で得た格子型の [四曲面は四分裂](../../sections/divisor_pairlift.tex) に対応する。
+四面体型で得た格子型の [四曲面は四分裂](../../sections/divisor_pairlift.tex) に対応する。
 [印の二点を交換して組にする](../../sections/divisor_pairlift_mark.tex) と、
 [二曲面からも元の切断を復元できる](../../sections/divisor_pairlift_inverse.tex)。
 
@@ -3193,7 +3193,7 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [種数二曲線と順序付きの二つの偶シータ標数](../../sections/divisor_spin_two.tex) が切断を決める。
 [第一の標数は反転の二三角形の圏を与える](../../sections/divisor_spin_triangles.tex)。
 
-[負成分の楕円域からのファイバー](../../sections/divisor_negativeline.tex) は二点を除く射影直線である。
+[二捩れ点付き楕円四次型の楕円域からのファイバー](../../sections/divisor_negativeline.tex) は二点を除く射影直線である。
 [二つの標数の交換と商直線の二点](../../sections/divisor_negativeline_swap.tex) もこの表示で読める。
 
 [負の二点と周期から七次の貼合せを検査](../../sections/divisor_septic.tex) する。
@@ -3242,7 +3242,7 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [一本の直線の存在](../../sections/divisor_recnet_line.tex) は六接線条件と同値である。
 
 [十の自由対合と十五の積](../../sections/divisor_signpair.tex) を区別する。
-[対合付き偏極から反転と負の圏](../../sections/divisor_signpair_abelian.tex) が戻り、
+[対合付き偏極から楕円八次被覆型と二捩れ点付き楕円四次型の圏](../../sections/divisor_signpair_abelian.tex) が戻り、
 [二つの対合から切断の軌道](../../sections/divisor_signpair_cut.tex) も戻る。
 
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
@@ -3801,12 +3801,12 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [平面ファイバーの族による三次式](../../sections/product_weak_fano_cycle.tex) は整コホモロジーで消え、Chow 群では Abel–Jacobi 像が二つの偏極の差になる。非可換点で滑らかな場合には二倍しても零にならない。
 [標識を付けた中間 Jacobi 多様体](../../sections/product_weak_fano_cycle_torelli.tex) はテータ因子とこの点から一辺を向きを除いて復元する。さらに平面ファイバーの Abel 像の平行移動類を残せば向きも戻る。
 
-### 反転成分の一定の周期と動く一点
+### 楕円八次被覆型の一定の周期と動く一点
 
 [一般の次数八の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) の上で、中間 Jacobi 多様体を固定したまま Abel–Jacobi 像が次数 6 の楕円曲線の平行移動上を動く。原点を通らず、四つの二捩れ点が抜ける。
 [主偏極と一点](../../sections/product_weak_fano_reflection_inverse.tex) から無標識の圏が戻る。余次元三サイクルは無限位数も四以上の任意の偶数位数も取る。
 
-### 反転成分の四つの分岐と Enriques 曲面
+### 楕円八次被覆型の四つの分岐と Enriques 曲面
 
 [四枚の Enriques 曲面の上の同一曲線](../../sections/product_weak_fano_enriques.tex) は第一偏極の二倍に標準束を加えた線型系に属する。標準束の制限が中間 Jacobi 多様体で除かれた四つの二捩れ点になる。
 [標準 K3 被覆の制限](../../sections/product_weak_fano_enriques_cover.tex) は種数 41 の連結エタール二重被覆を与え、十二切断の半標準束を持つ。
@@ -3992,7 +3992,7 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 
 ### 残余圏だけで反転の軸を検査する
 
-共通の Kronecker 箙を取り除くと、[二つの始点と二つの終点を持つ次数付き箙](../../sections/product_weak_fano_segre_residual.tex) が残る。その [例外列を忘れた三角同値類](../../sections/product_weak_fano_segre_residual_invariant.tex) は、二束の第二外冪から得る二つの次元の平方和で決まる。これは残余圏の第二 Hochschild コホモロジーの次元であり、連続する二つの起点でともに 32 になることと反転成分に入ることが同値である。
+共通の Kronecker 箙を取り除くと、[二つの始点と二つの終点を持つ次数付き箙](../../sections/product_weak_fano_segre_residual.tex) が残る。その [例外列を忘れた三角同値類](../../sections/product_weak_fano_segre_residual_invariant.tex) は、二束の第二外冪から得る二つの次元の平方和で決まる。これは残余圏の第二 Hochschild コホモロジーの次元であり、連続する二つの起点でともに 32 になることと楕円八次被覆型に入ることが同値である。
 
 ### 特異点を固定せずに収縮先を変形する
 
@@ -4197,7 +4197,7 @@ S(2,3) の無標識圏を全域で分類する。固定直線側で平面の零�
 固定直線の場合に射影直線の四点のうち無限遠点を選び直す操作である。
 固定二次曲線では取り替えによって圏は変わらない。
 [指定点に対する標準平面](../../sections/plane_cayley_central.tex) を
-二次曲面の一成分とできることが中央成分との交叉を特徴付ける。
+二次曲面の一成分とできることが三次曲面鉛筆型との交叉を特徴付ける。
 
 ```sh
 python3 computations/plane_cayley.py
@@ -4283,7 +4283,7 @@ assert (equations(X)*Matrix(involution())).expand().is_zero_matrix
 PY
 ```
 
-### 七点成分の圏と反転成分の圏の入射
+### 平面七点型の圏と楕円八次被覆型の圏の入射
 
 [商の超平面切断](../../sections/plane_cayley_reye.tex) を二十八本のフロップで移すと、
 偏極に標準束を加えた Reye 合同が得られる。
@@ -4291,7 +4291,7 @@ PY
 滑らかな Enriques 曲面では、二十八点での吹上げが次数二の del Pezzo 曲面に
 次数六で写り、分岐因子は反標準類の二十倍である。
 [両側の切断の対応](../../sections/plane_cayley_reye_incidence.tex) で、滑らかな判別四次を
-持つ七点成分と、点対が有限な反転の反対階数六を結ぶ。
+持つ平面七点型と、点対が有限な反転の反対階数六を結ぶ。
 [選択の空間](../../sections/plane_cayley_reye_fibres.tex) では自己同型による同一視を行う。
 この入射は二圏が同値となる条件ではない。
 
@@ -4380,7 +4380,7 @@ PY
 
 ## 二重平面、階数一の層と許される分岐四次
 
-引戻し成分の可換な一類を除く全域で、[二重平面とその上の層](../../sections/plane_spectral.tex) による同値な分類がある。被覆が非被約でも、一般点で自由階数一であり直像が接束の $-1$ 捻りになる層を使う。被約な分岐では、[解消上の直線類](../../sections/plane_ade_surface.tex) を [重なりのある七点](../../sections/plane_ade_inverse.tex) に戻すことができる。
+平面七点型の可換な一類を除く全域で、[二重平面とその上の層](../../sections/plane_spectral.tex) による同値な分類がある。被覆が非被約でも、一般点で自由階数一であり直像が接束の $-1$ 捻りになる層を使う。被約な分岐では、[解消上の直線類](../../sections/plane_ade_surface.tex) を [重なりのある七点](../../sections/plane_ade_inverse.tex) に戻すことができる。
 
 ```sh
 python3 computations/ade_geiser.py
@@ -4397,7 +4397,7 @@ PY
 
 ## 七次の全域と純平方・反転の共通部分
 
-七次の圏の種数五の標準曲線は、[滑らかな種数一曲線または五種類の節点の輪](../../sections/septic_elliptic_pencil.tex) 上の二重被覆である。商曲線と次数四の線束と非自明二捩れを残すと、[純平方と反転の交叉](../../sections/square_picard.tex) を分類するデータが戻る。これは七次の圏から別の成分の圏への全射である。
+七次の圏の種数五の標準曲線は、[滑らかな種数一曲線または五種類の節点の輪](../../sections/septic_elliptic_pencil.tex) 上の二重被覆である。商曲線と次数四の線束と非自明二捩れを残すと、[Sklyanin型と楕円八次被覆型の交叉](../../sections/square_picard.tex) を分類するデータが戻る。これは七次の圏から別の成分の圏への全射である。
 
 ```sh
 python3 computations/septic_elliptic.py
@@ -4415,11 +4415,11 @@ PY
 
 [八係数](septic-inverse.md) の順で入力する。二つの二元二次形式の判別因子について零点の重なりを検査し、商の節点数と各成分の次数を返す。二節点でも二次曲線二本の場合とねじれ三次と割線の場合がある。最後の列は [許される切断](../../sections/septic_elliptic_system.tex) から平方根の座標を加えた [二重被覆と二点による逆構成](../../sections/septic_elliptic_inverse.tex) を、元の六関係からの復元と比較する。
 
-二捩れで移り合う二点を動かすと、[楕円曲線上では非自明なトーサー](../../sections/septic_elliptic_fiber.tex)、[輪の各成分では自明な束](../../sections/septic_elliptic_cycles.tex) になる。上の最後の例で末尾の1を0に変えると四角形の向かい側の辺全体で切断が消え、Bell片側反転との交点になる。
+二捩れで移り合う二点を動かすと、[楕円曲線上では非自明なトーサー](../../sections/septic_elliptic_fiber.tex)、[輪の各成分では自明な束](../../sections/septic_elliptic_cycles.tex) になる。上の最後の例で末尾の1を0に変えると四角形の向かい側の辺全体で切断が消え、調和六直線型との交点になる。
 
 ## 七次で二点を忘れた種数五曲線
 
-滑らかな曲線に対して、[楕円対合と印](../../sections/septic_bielliptic_marks.tex) を調べると、七次成分の圏を与える組が分かる。粗モジュライの [五次元の像の正規化と四枝](../../sections/septic_normalization.tex) によって同じ曲線の上の圏の数を枝の数として読める。
+滑らかな曲線に対して、[楕円対合と印](../../sections/septic_bielliptic_marks.tex) を調べると、双楕円七次曲線型の圏を与える組が分かる。粗モジュライの [五次元の像の正規化と四枝](../../sections/septic_normalization.tex) によって同じ曲線の上の圏の数を枝の数として読める。
 
 ```sh
 python3 computations/septic_marks.py
@@ -4807,7 +4807,7 @@ PY
 一つ負に捻った直線束に切断がなく、束の双対が直線上で切断を持つ条件に滑らかな二次曲線が含まれることが [認識条件](../../sections/product_restriction.tex) になる。
 二つのファイバーを指定すると、一般にはこの二次曲線の次数五の二つの自己写像が戻る。種数十一にはほかに五次元の係数を残す。
 [平面七点の圏への全補完](../../sections/product_lifts.tex) は四次元射影空間から二超平面を除いたもの。一般の五切断では圏同値で割っても [一般に一対一](../../sections/product_separation.tex)。
-[中央成分に入る十五点](../../sections/product_fifteen.tex) は五次曲線の平面切断と鉛筆の一ファイバーの和に線型同値で、一般には全て異なる圏を与える。
+[三次曲面鉛筆型に入る十五点](../../sections/product_fifteen.tex) は五次曲線の平面切断と鉛筆の一ファイバーの和に線型同値で、一般には全て異なる圏を与える。
 
 ```sh
 python3 computations/product_lifts.py
@@ -4849,12 +4849,12 @@ PY
 対角行列でカップ積を六つの平方の基底で計算すると、行列式の二乗との比は −65536 である。
 検算は双有理性や全ての五次曲線についての証明から独立である。
 
-## 二つの鉛筆から反転成分の九つの圏へ
+## 二つの鉛筆から楕円八次被覆型の九つの圏へ
 
 [共通の三次式](../../sections/product_cubic.tex) は五次曲線の束とその反転から得た二平面に制限して作る。
 [Hessianのエタール二重被覆](../../sections/product_elliptic_cover.tex) は共通の三次式が消す二次式の網の中の特異な元の二因子を選ぶ被覆であり、これから三次式が戻る。
 [二本の二次曲線の交わる四点](../../sections/product_frame.tex) で三次式を四つの立方の和にすると、束と五次曲線の族も、反転商も、種数十一の因子も [有理](../../sections/product_rationality.tex) と分かる。
-二本を結ぶ鉛筆の三つの特異な元に対し、二つずつの差で [反転成分の九つの圏](../../sections/product_reflection.tex) を得る。
+二本を結ぶ鉛筆の三つの特異な元に対し、二つずつの差で [楕円八次被覆型の九つの圏](../../sections/product_reflection.tex) を得る。
 第三行の三つは楕円曲線上の三角形の辺として [G₂ のWeyl群による商から逆構成](../../sections/product_weyl.tex) できる。
 この構成は各成分の圏の間の対応である。異なる成分の一般の圏を同値とするものではない。
 
@@ -5035,9 +5035,9 @@ PY
 
 [巡回基底変換で連結エタール被覆を得る条件](../../sections/octad_basechange.tex) と [特殊値を含む有限復元](../../sections/octad_basechange_inverse.tex) により、分解できない場合の開曲面の集合の全逆像が得られる。[一般の鉛筆で位数と逆像の個数を決める](../../sections/octad_basechange_count.tex)。
 
-[偶ファイバーの本数](../../sections/octad_even.tex) と [巡回核の二捩れ条件](../../sections/octad_even_kernel.tex) から、[Walshとの交叉を含む場合の七類の上界](../../sections/octad_even_bound.tex) を得る。
+[偶ファイバーの本数](../../sections/octad_even.tex) と [巡回核の二捩れ条件](../../sections/octad_even_kernel.tex) から、[30節点四次三様体型との交叉を含む場合の七類の上界](../../sections/octad_even_bound.tex) を得る。
 
-[二つの八重点](../../sections/octad_seven.tex) を使うと [次数二、四の基底変換の圏](../../sections/octad_seven_count.tex) と合わせて [同じ開曲面の集合を与える七類](../../sections/octad_seven_intersection.tex) が得られる。Walsh成分との交叉はこのうち一類である。
+[二つの八重点](../../sections/octad_seven.tex) を使うと [次数二、四の基底変換の圏](../../sections/octad_seven_count.tex) と合わせて [同じ開曲面の集合を与える七類](../../sections/octad_seven_intersection.tex) が得られる。30節点四次三様体型との交叉はこのうち一類である。
 
 [グラフのイデアルから二次関係を復元し](../../sections/octad_ambient.tex)、[Euler列で三次の合成を計算](../../sections/octad_ambient_euler.tex) する。[四つの束が三次元の圏の有界導来圏を許容部分圏として実現する](../../sections/octad_ambient_four.tex)。曲線もファイバーも非被約でよい。
 
@@ -5881,7 +5881,7 @@ Hesse鉛筆で片方の曲線が他方のHessianとなる場合には、[一点�
 * [種数2の抽象曲線](../../sections/reflection_cayley_stable.tex) は `r²=(t²−4)(t³−3t+a)`。被覆を忘れても不変量から `A=a²` が決まる。`A=4` の二節点と無限遠の一節点で安定化し、粗空間内の射影直線となる。
 * `A≠0,4` で [三本の曲線のうち一つと束の点を指定](../../sections/reflection_cayley_categories.tex) する。順に [Jacobi多様体の直交補](../../sections/reflection_cayley_complement.tex)、[符号の二次被覆](../../sections/reflection_cayley_hessian.tex)、三重被覆の標的であり、平面三次曲線、そのHessian、その [Cayleyan](../../sections/reflection_cayley_dual.tex) でもある。三捩れの貼合せも九変曲点と二次商で戻る。
 * [三本の具体式](../../sections/reflection_cayley_maps.tex) は `A=0` でも基点自由で、最初の二本が同型となる。この点は四対の全モノドロミーの範囲を出る。点の同一視は四次単位根まで増える。
-* 安定曲線の直線は [例外平面の直線](../../sections/exceptional_moduli.tex) と一節点の一点で異なる接線を持って交わり、[負成分の二つの楕円商の曲面](../../sections/reflection_cayley_negative.tex) と滑らかな四点と二節点の一点を共有する。ここで比較するのは補助曲線の同型類である。
+* 安定曲線の直線は [例外平面の直線](../../sections/exceptional_moduli.tex) と一節点の一点で異なる接線を持って交わり、[二捩れ点付き楕円四次型の二つの楕円商の曲面](../../sections/reflection_cayley_negative.tex) と滑らかな四点と二節点の一点を共有する。ここで比較するのは補助曲線の同型類である。
 
 ```sh
 python3 computations/reflection_cayley.py
@@ -6000,7 +6000,7 @@ print([stratum(a) for a in [(1, 2, 4, 9), (1, 2, 4, 8), (1, sp.I, 2, 2*sp.I)]])
 PY
 ```
 
-### 四極の三分割と負成分の五点配置
+### 四極の三分割と二捩れ点付き楕円四次型の五点配置
 
 [平方を含まない四次の鉛筆と三枚被覆の往復](../../sections/reflection_resolvent.tex)で
 [平面三次と直線](../../sections/reflection_resolvent_net.tex)を作る。
@@ -6024,7 +6024,7 @@ PY
 置換の積と同時共役からも得られる。最後は `[720, 108, 12]`。
 [楕円曲線の指定](../../sections/reflection_resolvent_degree.tex)は一般の曲線を使い、
 この三つの数では標的を同定して数える。
-[負成分への対応](../../sections/reflection_resolvent_negative.tex)には
+[二捩れ点付き楕円四次型への対応](../../sections/reflection_resolvent_negative.tex)には
 直線と三次曲線の交点を一つ追加で指定する。二次因子の規格化は非零二捩れを使う。
 [対応のファイバー](../../sections/reflection_resolvent_kummer.tex)は
 通常は楕円曲線の自己積のKummer曲面と双有理、例外値では有理である。
@@ -6343,7 +6343,7 @@ PY
 [逆構成](../../sections/walsh_bisecant_inverse.tex) は中心の二つの幾何的条件をスクロール上で判定する。
 
 [割線の端点からの Gysin 写像](../../sections/walsh_chordbrauer.tex) を経由すると、[Brauer 群の唯一の非零類](../../sections/walsh_chordbrauer_group.tex) の留数がこの被覆に一致する。
-[Walsh 成分に現れる二重切断の同型](../../sections/walsh_chordbrauer_class.tex) は無標識のアーベル圏の同値と有界導来同値の両方を判定する。実現範囲は別問題である。
+[30節点四次三様体型に現れる二重切断の同型](../../sections/walsh_chordbrauer_class.tex) は無標識のアーベル圏の同値と有界導来同値の両方を判定する。実現範囲は別問題である。
 
 [ノルムの二解](../../sections/walsh_bisection.tex) に対し、[階数二の束の二切断](../../sections/walsh_bisection_sections.tex) の外積で五節点が決まる。二解のそれぞれが [十次元の候補](../../sections/walsh_bisection_family.tex) を与える。
 
@@ -6652,12 +6652,12 @@ PY
 [次数零で平方が負六](../../sections/walsh_clifford_walls.tex) の類がないとき [特殊化の傾きを調整して](../../sections/walsh_clifford_walls_stable.tex) 二つの安定束を作れる。
 [次数二で平方が負六または負二](../../sections/walsh_clifford_walls_maps.tex) の類がなければ階数一の射もなく、[行列式から元の表示に戻る](../../sections/walsh_clifford_walls_inverse.tex)。
 
-### 同じ四次K3を持つ反転の圏とWalshの圏を数える
+### 同じ四次K3を持つ反転の圏と30節点四次三様体型の圏を数える
 
 [切断を動かす接空間](../../sections/walsh_clifford_tangent.tex) から二次式の方向を復元し、
 [十節点を持つ唯一の一員](../../sections/walsh_clifford_tangent_nodes.tex) から倍率を固定する。
 [非常に一般の偏極四次K3](../../sections/walsh_clifford_tangent_count.tex) を持つ反転の反対階数六の無標識の圏は523776個であり、
-各々にWalshの圏が524288個、中心が262144個対応する。
+各々に30節点四次三様体型の圏が524288個、中心が262144個対応する。
 [法二の印の有理商](../../sections/walsh_clifford_tangent_quotient.tex) は偏極Enriques曲面の九次元の族と十次元射影空間の積に双有理である。
 
 ```sh
@@ -6691,7 +6691,7 @@ PY
 [平面を固定する対合と偶シータ標数](../../sections/walsh_clifford_involution.tex) が八基点の印を分類する。
 [二十八の辺](../../sections/walsh_clifford_involution_edges.tex) はdel Pezzo曲面の二十八対の例外曲線を戻す。
 [一つの基点における核と像](../../sections/walsh_clifford_involution_seven.tex) で二つの階数二束を捻ると、
-Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線との同定を保てば、三十六印と各八点が七点成分の二百八十八通りの七本組を与える。
+Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線との同定を保てば、三十六印と各八点が平面七点型の二百八十八通りの七本組を与える。
 
 ### 滑らかな四次K3の二つの有限被覆の例外
 
@@ -6849,7 +6849,7 @@ PY
 
 `obstructions(g, basis, h, chains, b)` の入力は順に、周囲の整数格子の交点行列、原始的なPicard群の基底を列にした行列、同基底による偏極、同基底による例外鎖のリスト、滑らかな部分の類の任意の持上げの周囲の整数格子での座標である。幾何の仮定は別に確認する。返り値が空なら合格する。例の `IV` と `allowed` は同じPicard格子を使い、四束の存在と隣接評価までは同じで第二評価の条件で分かれる。
 
-### 一つの非常に一般の四次K3を持つWalshの圏
+### 一つの非常に一般の四次K3を持つ30節点四次三様体型の圏
 
 [局所同型の延長](../../sections/walsh_quartic_local.tex) で必要な条件は、一般の超平面での三次極式がJacobian環の二次から五次へ単射を与えることである。[圏の個数](../../sections/walsh_quartic_count.tex) では、Picard数1の計算と、同じ切断を持つ全ての中心が一般性の条件を満たす議論を分けた。非常に一般の一曲面に対し圏は274609471488個、中心はその半分である。[二つの中間被覆](../../sections/walsh_quartic_monodromy.tex) は順に中心を残す操作と切断のBrauer類の二倍を残す操作である。[反標準線型系](../../sections/walsh_quartic_incidence.tex) は圏や中心を固定すると現れる。特殊な周期で有限係数の被覆の全点を適合する切断と解釈することはできない。
 
@@ -6943,7 +6943,7 @@ PY
 
 ### 一つの双接線と七本組
 
-[反不変格子の六次元の商](../../sections/walsh_plane_bitangents.tex) は、交換した側の二重平面では反標準類に法二で直交する部分の商に移る。[一つの例外曲線と双接線](../../sections/walsh_plane_bitangents_line.tex) を選ぶのが符号を交換する印である。その双接線を含む [七十二の七本組](../../sections/walsh_plane_bitangents_seven.tex) を使って平面七点の成分の圏に対応させる。[二組の例外曲線のモノドロミー](../../sections/walsh_plane_bitangents_monodromy.tex) は二つの W(E₇) の直積である。
+[反不変格子の六次元の商](../../sections/walsh_plane_bitangents.tex) は、交換した側の二重平面では反標準類に法二で直交する部分の商に移る。[一つの例外曲線と双接線](../../sections/walsh_plane_bitangents_line.tex) を選ぶのが符号を交換する印である。その双接線を含む [七十二の七本組](../../sections/walsh_plane_bitangents_seven.tex) を使って平面七点型の圏に対応させる。[二組の例外曲線のモノドロミー](../../sections/walsh_plane_bitangents_monodromy.tex) は二つの W(E₇) の直積である。
 
 ```sh
 python3 computations/walsh_plane_bitangents.py
@@ -7073,7 +7073,7 @@ Picard 数九の交換先に奇数次数の曲線があると
 [最小の奇数次数とその次数での最大算術種数](../../sections/walsh_plane_odd_curves.tex) を
 ともに実現する完全線型系が二つなら一本の双接線で位数が下がり、
 十六なら全てで位数四である。後者では [八つの平面](../../sections/walsh_plane_odd.tex)
-の任意の二つを一本の双接線がつなぎ、各頂点は七点成分のデータを与える。
+の任意の二つを一本の双接線がつなぎ、各頂点は平面七点型のデータを与える。
 [種数零の場合の偶八本](../../sections/walsh_plane_odd_eight.tex) も線型系だけから復元する。
 
 ```sh
@@ -7088,7 +7088,7 @@ PY
 ### 交換先の対合で保たれる階数二の球面束
 
 [全 Picard 数の傾き安定束](../../sections/walsh_plane_spherical.tex) を対合で不変な直線束の捻りまで調べる。
-七十二類が七点成分の例外束の引戻しである。ほかは滑らかな逆像を持つ例外曲線で決まる。
+七十二類が平面七点型の例外束の引戻しである。ほかは滑らかな逆像を持つ例外曲線で決まる。
 二直線に割れると [二つの半安定な拡大](../../sections/walsh_plane_spherical_split.tex) が現れ、
 [不動曲線上の自己拡大](../../sections/walsh_plane_spherical_fixed.tex) が接点を復元する。
 検算では平面二次曲線 xy = s z² の上の次数一の束を二行二列の行列の余核で表示する。
@@ -7196,7 +7196,7 @@ PY
 [次数 −4 と −3 の相対Picard](../../sections/walsh_eight_picard.tex)が
 順に二重被覆ともう一枚の四次曲面になる。前者の普遍層は逆のBrauer類で捻られる。
 
-### 対称軸が一つのWalshの圏と四つの切断
+### 対称軸が一つの30節点四次三様体型の圏と四つの切断
 
 [幾何側の条件](../../sections/axis_quartic.tex)は、射影三空間上の階数2の束で
 行列式が O(4)、全切断の次元が4、大域生成の三つである。
@@ -7492,12 +7492,12 @@ assert [len(choices(examples(i))) for i in range(4)] == [2, 4, 6, 8]
 PY
 ```
 
-### 一つの中央成分の圏から反転と七点の圏へ
+### 一つの三次曲面鉛筆型の圏から反転と七点の圏へ
 
 [短い有理曲線への射](../../sections/reflection_square_pencil.tex) は非零二捩れごとに八重になる。
 滑らかな無限遠の平面三次を固定すると、[三重対称性](../../sections/reflection_square_pencil_symmetric.tex) によって反転側の一次項の転置が二重六の交換を表す。
 [行列式の展開](../../sections/reflection_square_pencil_fibres.tex) では対称部分が鉛筆の二次項を決め、交代部分を表すベクトルとその負が一つの三次曲面を決める。
-一般に [中央成分の一つの圏に反転の二十四類と七点の百九十二類が対応](../../sections/reflection_square_pencil_three.tex) する。異なる成分の圏の間で同じデータを共有することを数える。
+一般に [三次曲面鉛筆型の一つの圏に反転の二十四類と七点の百九十二類が対応](../../sections/reflection_square_pencil_three.tex) する。異なる成分の圏の間で同じデータを共有することを数える。
 中央側の微分はこの入射条件から外している。
 
 ```sh
@@ -7988,7 +7988,7 @@ PY
 射影表現の核が対合で保たれ、交代群に外部自己同型を誘導する条件の下で使える。
 二捩れ線束を掛ける操作と曲線同型を許す。
 [最大次数の部分直線束](../../sections/cubic_luroth_icosahedral_lines.tex) は跡の網の基点であり、
-[別の七点成分の圏](../../sections/cubic_luroth_icosahedral_categories.tex) を与える。
+[別の平面七点型の圏](../../sections/cubic_luroth_icosahedral_categories.tex) を与える。
 
 ```sh
 python3 computations/cubic_luroth_icosahedral.py
@@ -9063,7 +9063,7 @@ PY
 
 [二つの楕円Prymと双対の核](../../sections/plane_node_cuspfricke.tex) は
 [モジュラー曲線のFricke対合](../../sections/plane_node_cuspfricke_modular.tex) を与え、
-[負成分の周期一の部分族](../../sections/plane_node_cuspfricke_negative.tex) と対応する。
+[二捩れ点付き楕円四次型の周期一の部分族](../../sections/plane_node_cuspfricke_negative.tex) と対応する。
 
 [二つのPrymと第三の楕円商](../../sections/plane_node_cusptriple.tex) が
 [八次同種写像と二捩れ](../../sections/plane_node_cusptriple_kernel.tex) を定め、
@@ -9215,7 +9215,7 @@ PY
 [滑らかな巡回平面四次](../../sections/quantum_gaussian_smooth.tex) と
 [六つの特異な員](../../sections/quantum_gaussian_six.tex) が現れる。
 [中間二重被覆の楕円線織](../../sections/quantum_gaussian_kummer.tex) は
-負成分の例外に現れた Kummer 曲面に載る。
+二捩れ点付き楕円四次型の例外に現れた Kummer 曲面に載る。
 
 ```sh
 python3 computations/quantum_gaussian.py
@@ -9314,7 +9314,7 @@ PY
 [二点の K3](../../sections/quantum_harmonic.tex) に非自明な二捩れの捻りが対応する。
 [二対合の同時商](../../sections/quantum_harmonic_square.tex) と
 [三つの中間商](../../sections/quantum_harmonic_middle.tex) により
-負成分の多角形と二重平面に接続する。
+二捩れ点付き楕円四次型の多角形と二重平面に接続する。
 [二十一曲線の補集合](../../sections/quantum_harmonic_category.tex) が
 中間の j が 1728 の量子閉代表を分類する。
 
@@ -9329,7 +9329,7 @@ PY
 
 ガウス整数の場合の超越格子と指数二の偶な拡大を確認する。
 二十曲線の置換が交点行列を保ち十三軌道となることも確認する。
-導来同値は負成分で構成した核と曲面の同型を使う。
+導来同値は二捩れ点付き楕円四次型で構成した核と曲面の同型を使う。
 
 ### 等調和な中間楕円曲線での四尖点曲線
 
@@ -9398,7 +9398,7 @@ PY
 [標準類を保つ部分解消](../../sections/quantum_crepant.tex) は
 [安定群次元三の圏](../../sections/quantum_crepant_category.tex) を分類する。
 [二つの頂点の衝突](../../sections/quantum_crepant_family.tex) で例外方向と貼合せの比が対応し、
-[Ore 成分、負成分との交叉](../../sections/quantum_crepant_incidence.tex) は固有変換になる。
+[二次錐型、二捩れ点付き楕円四次型との交叉](../../sections/quantum_crepant_incidence.tex) は固有変換になる。
 
 ```sh
 python3 computations/quantum_crepant.py
@@ -9416,7 +9416,7 @@ PY
 ### 部分解消が幾何商になること
 
 [共通対角トーラスの固定部分](../../sections/quantum_geometric.tex) と
-[共鳴点を含む被約量子成分の切片](../../sections/quantum_geometric_slice.tex) を用いる。
+[共鳴点を含む被約四面体型の切片](../../sections/quantum_geometric_slice.tex) を用いる。
 [比例する二行列の商](../../sections/quantum_geometric_model.tex) を貼り合わせ、
 [四位置窓の幾何商](../../sections/quantum_geometric_quotient.tex) として特殊化も示す。
 
@@ -9433,9 +9433,9 @@ PY
 三文字の比較、末尾と先頭の交換、位置別基底変更から三つの自由度を確認する。
 二十四語の全隣接交換を直接課した場合の次元とも照合する。
 交換子の三成分と小行列式、非零冪零行列を通る切断での不変式を検算する。
-幾何商の主張は被約な量子成分に限る。
+幾何商の主張は被約な四面体型に限る。
 
-### 七点成分と量子成分の交叉に現れる二つの二次曲線
+### 平面七点型と四面体型の交叉に現れる二つの二次曲線
 
 [四節点三次の射影](../../sections/log_cayley.tex) と
 [分岐四次](../../sections/log_cayley_branch.tex) により、
@@ -9499,7 +9499,7 @@ PY
 [留数空間による正規化](../../sections/log_quotient.tex) と
 [二種類の吹上げの比較](../../sections/log_quotient_comparison.tex) から
 [被約七点までの分離的な幾何商](../../sections/log_quotient_separated.tex) を得る。
-[二色の五点での対合](../../sections/log_quotient_involution.tex) は Ore 成分も通ることを判定する。
+[二色の五点での対合](../../sections/log_quotient_involution.tex) は 二次錐型も通ることを判定する。
 
 ```sh
 python3 computations/log_quotient.py
@@ -9635,7 +9635,7 @@ PY
 
 [六直線のイデアルからの吹上げ](../../sections/log_second.tex) で
 [対数型の切断](../../sections/log_second_additive.tex) を作り、
-[量子成分の別の分離的幾何商](../../sections/log_second_category.tex) を得る。
+[四面体型の別の分離的幾何商](../../sections/log_second_category.tex) を得る。
 
 ```sh
 python3 computations/log_second.py
@@ -9712,7 +9712,7 @@ PY
 
 [順序付き分岐値と商曲線](../../sections/harmonic_legendre.tex) を
 [尖点を持つ反標準曲線](../../sections/harmonic_legendre_cusp.tex) に延ばす。
-[節点三次曲線の乗法群](../../sections/harmonic_legendre_order.tex) で中央成分との交叉を読む。
+[節点三次曲線の乗法群](../../sections/harmonic_legendre_order.tex) で三次曲面鉛筆型との交叉を読む。
 
 ```sh
 python3 computations/harmonic_legendre.py
@@ -9764,7 +9764,7 @@ PY
 接する場合には外側を `2xy+z²=0` とし、点 `[-r²/2:1:r]` と同様に定めた
 もう一点を結ぶ弦が内側に接する条件を双対二次式で調べる。
 
-### 中央成分での閉多角形の個数
+### 三次曲面鉛筆型での閉多角形の個数
 
 [零切断との交点数](../../sections/harmonic_polygons.tex) から
 [特異値の補正](../../sections/harmonic_polygons_bad.tex) を求め、
@@ -9808,7 +9808,7 @@ PY
 [楕円対数の微分](../../sections/harmonic_betti.tex) の回転数を
 [節点の乗法座標](../../sections/harmonic_betti_node.tex) で計算する。
 [五つの指数の総和](../../sections/harmonic_betti_real.tex) から
-[中央成分での個数](../../sections/harmonic_betti_count.tex) では全周期で重複度を外せる。
+[三次曲面鉛筆型での個数](../../sections/harmonic_betti_count.tex) では全周期で重複度を外せる。
 
 ```sh
 python3 computations/harmonic_betti.py

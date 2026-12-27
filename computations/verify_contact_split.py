@@ -1,4 +1,4 @@
-"""Exact flex and Fricke tests for the reducible contacts of the central component."""
+"""Exact flex and Fricke tests for the reducible contacts of the cubic pencil component CP."""
 from itertools import combinations
 from sympy import Matrix, cancel, eye, rem, resultant, symbols
 

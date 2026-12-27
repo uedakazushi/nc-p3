@@ -1,4 +1,4 @@
-"""Rational coordinates on the septic component where p q lambda is nonzero.
+"""Rational coordinates on the bielliptic septic component Bi_7 where p q lambda is nonzero.
 
 Slots on the first edge use R,S,h,x and R,S,h,Y.  Matrices of relations
 have 16 rows indexed by the two letters in lexicographic order.

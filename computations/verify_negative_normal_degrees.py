@@ -1,4 +1,4 @@
-"""Point involutions for both exceptional negative lifts, over Q(i)[Z,1/Z]."""
+"""Point involutions for both exceptional lifts in Q_{4,2}, over Q(i)[Z,1/Z]."""
 import sympy as s
 
 from verify_negative_shift_planes import A, B, C, J, X, Y, Z, a, z

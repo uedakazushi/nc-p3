@@ -1,4 +1,4 @@
-"""Two polarizations on the six-line curve of the mixed Bell component.
+"""Two polarizations on the harmonic six-line curve of H_6.
 
 The first embedding is normalized as in lem:mixed-reduced-graph.
 Input for the quotient bundle, in chosen frames, consists of the transport

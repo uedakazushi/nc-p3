@@ -1,4 +1,4 @@
-"""Thin gauge, projective parameter transformations, and the finite quotient of the negative chart."""
+"""Thin gauge, projective parameter transformations, and the finite quotient of the Q_{4,2} chart."""
 from itertools import product
 from functools import reduce
 from operator import xor

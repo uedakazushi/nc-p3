@@ -1,4 +1,4 @@
-"""Elliptic data from the septic component, and the converse double cover.
+"""Elliptic data from the bielliptic septic component Bi_7, and the converse double cover.
 
 Coordinates on the genus-one curve are r,u,s,v. The first and second pairs
 are the two eigenspaces. All inputs to the geometric routines are rational.

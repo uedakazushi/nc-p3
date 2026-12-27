@@ -219,7 +219,7 @@ def main():
     # At a double site the proof cites the length equation. Its theorem owner is
     # checked in manuscript-links, and the result index names that theorem.
     assert 'thm:principal-trisecant' in nodes['prop:double-site-paired-lines']['declared']
-    # Also check the full coordinates route, including the Walsh intersection.
+    # Also check the full coordinates route, including the intersection with Q_30.
     coordinates, _, _ = trace(DEFAULT_ROOT, ['thm:class-coordinates'])
     current = coordinates['nodes']
     determinants = current['lem:negative-character-determinants']

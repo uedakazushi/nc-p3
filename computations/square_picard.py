@@ -1,4 +1,4 @@
-"""Geometric strata of the pure square component over an algebraic closure.
+"""Geometric strata of the Sklyanin component Sk over an algebraic closure.
 
 Input is over QQ. The output for a complete intersection is the type of
 the connected Picard group, not a test of isomorphism of marked curves.

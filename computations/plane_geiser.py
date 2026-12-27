@@ -1,4 +1,4 @@
-"""Exact inverse for the seven-point, line and conic strata of S(2,3).
+"""Exact inverse for the seven-point, line and conic strata of P_7 = S(2,3).
 
 Rational data, geometric isomorphisms over C. Points have coordinates x,y,z.
 In the dual plane the point (a:b:c) represents the line ax+by+cz=0.

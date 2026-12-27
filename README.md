@@ -5,15 +5,15 @@
 ## 最重要研究課題
 
 **全17既約成分のそれぞれについて、圏同値類と幾何的データの同型類との一対一対応を確立することです。**
-構造層・シフト・例外列を指定しないアーベル圏から復元し、特殊点と交叉を含めて逆構成を確かめます。
+無標識の圏からの復元と逆構成を特殊点・交叉でも確かめます。
 
-[十七成分の一覧](research/guides/seventeen-geometries.md)・[全AS点の往復と交叉](sections/geometric_classification.tex)・[導来同値の判定](sections/derived_all_components.tex)・[七次ほかの計算例](research/guides/geometric-categories.md)・[反転の二偏極と鉛筆](papers/reflection.tex)・[変形論からの方針案](research/notes/deformation-strategy.md)。
+[17成分の名称・記号・別称](sections/component_names.tex)・[成分別の幾何](research/guides/seventeen-geometries.md)・[全AS点の往復と交叉](sections/geometric_classification.tex)・[導来同値の判定](sections/derived_all_components.tex)・[計算例](research/guides/geometric-categories.md)・[楕円八次被覆型](papers/reflection.tex)・[変形論からの方針案](research/notes/deformation-strategy.md)。
 
-[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転ノート](research/reflection.md)・[八点と次数2曲面の圏同値](papers/octads.tex)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
+[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[Sklyanin型と二捩れ点付き楕円四次型](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[30節点四次三様体型二稿](research/walsh-equivalences.md)・[八次被覆ノート](research/reflection.md)・[八点と次数2曲面の圏同値](papers/octads.tex)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の到達点
 
-2026-12-27 / 数学版3740・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-28 / 数学版3740・命名第1版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -28,18 +28,18 @@ python3 scripts/research_context.py task GEOM-015
 
 標数零の代数閉体上の、標準14641型の四次元 quadratic Koszul 左右AS正則 indexed \(\mathbb Z\)-代数を、**添字保持同型**で完全分類します。一般対象に domain・noetherian・PBW・CY を追加仮定しません。
 
-全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証と無消去判定例](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
+全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証と無消去判定例](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[30節点四次三様体型の移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
 
 完全分類まで途中公表は行いません。
 
 ## 現在の大域結果と残る問題
 
 - **被覆の証明書** 有限Frobenius表示で全次数AS軌跡を \(\mathcal K=\bigcap_N U_N\) とすると、構成可能な領域 \(D\) について \(\mathcal K\subset D\) と、ある有限段階での \(U_N\subset D\) は同値です。この[大域被覆節](sections/global_component_coverage.tex)の同値は構成可能性を仮定しません。
-- **[正次元かつ最小周期1の九点で全17成分を検出](sections/nine_component_points.tex)。** [直線を要求すると十点](sections/line_component_points.tex)。[正次元の判定](sections/graph_cubic_automatic.tex)は二切断と片側評価だけで済みます。[二次因子](sections/quadric_divisor_order.tex)・[微分](sections/planar_incident_lines.tex)・[反標準因子](sections/reflection_anticanonical.tex)。[量子窓と不変直線](sections/quantum_all_incident.tex)を処理し、[七次成分の全AS点](sections/septic_complete_chart.tex)を八係数で分類しました。
-- **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。[全AS点で四次中心系は自由、指数4](sections/walsh_all_centers.tex)で、点の四移動は恒等、[点曲線は6次以下](sections/walsh_point_curve.tex)です。
-- **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。[安定商と全通常表示](sections/sklyanin_four_boundary.tex)は楕円曲線と非零点で決まり、通常表示は16、8、14、13類です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
+- **[正次元かつ最小周期1の九点で全17成分を検出](sections/nine_component_points.tex)。** [直線を要求すると十点](sections/line_component_points.tex)。[正次元の判定](sections/graph_cubic_automatic.tex)は二切断と片側評価だけで済みます。[二次因子](sections/quadric_divisor_order.tex)・[微分](sections/planar_incident_lines.tex)・[反標準因子](sections/reflection_anticanonical.tex)。[量子窓と不変直線](sections/quantum_all_incident.tex)を処理し、[双楕円七次曲線型の全AS点](sections/septic_complete_chart.tex)を八係数で分類しました。
+- **30節点四次三様体型。** 一般商15次元、一般周期4で周期1の量子窓を含みます。[全AS点で四次中心系は自由、指数4](sections/walsh_all_centers.tex)で、点の四移動は恒等、[点曲線は6次以下](sections/walsh_point_curve.tex)です。
+- **Sklyanin型のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。[安定商と全通常表示](sections/sklyanin_four_boundary.tex)は楕円曲線と非零点で決まり、通常表示は16、8、14、13類です。証明・計算と点検状態は [三次曲面鉛筆型節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
 
-**全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。[Ore商と三曲線](sections/ore_projective_quotient.tex)も参照。
+[半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。Sklyanin型の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。[Ore商と三曲線](sections/ore_projective_quotient.tex)も参照。
 
 共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[固定as4の38終端](sections/terminal_image_reductions.tex)の全像を被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。[全多重交叉の非空条件](sections/component_nerve.tex)を得ました。[二十点の群](sections/elliptic_mark_groups.tex)も検証。周期1の[最小中山位数8の全類は一族と三類](sections/eighth_pencil_fibers.tex)です。一般周期1の十二成分で最小位数1,2,4は順に9,1,2個です。
 

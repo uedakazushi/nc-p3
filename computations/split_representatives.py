@@ -1,4 +1,7 @@
-"""Rational first edges and four-windows on three split components.
+"""Rational first edges and four-windows on H_6, X_6 and Eq_5.
+
+The mixed, extra and isolated labels denote the harmonic six-line (H_6),
+cross-ratio six-line (X_6) and equianharmonic five-line (Eq_5) components.
 
 The mixed parameter is a^2 + a^(-2). The extra parameter is b. At b=-1
 there are two classes: use --extra -1 for the closed one and --jordan for

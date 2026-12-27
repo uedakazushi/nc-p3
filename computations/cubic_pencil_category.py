@@ -1,4 +1,4 @@
-"""Central R(1,3), a cubic surface pencil and an adjunction form.
+"""Cubic surface pencils and adjunction forms on CP = R(1,3).
 
 Use exact rational coefficients. The chosen hyperplane is t=0 and the
 coordinates in both positions are x,y,z,t, with six relations as columns.

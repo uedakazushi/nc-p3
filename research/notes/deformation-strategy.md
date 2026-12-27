@@ -1,6 +1,6 @@
 # 十七成分を変形から説明するための研究方針案
 
-2026-12-28 / v1。対象は数学版3740の標準14641型、以下では複素数上で考える。[現行方針](../plan_ja.tex)の目標・検証状態・課題キューは維持する。以下は共同検討用の提案である。新しい議論は研究ノート段階であり、全依存の監査、形式検証、先行研究に対する新規性の確認は未了。
+2026-12-28 / v1.1。対象は数学版3740の標準14641型、以下では複素数上で考える。[現行方針](../plan_ja.tex)の目標・検証状態・課題キューは維持する。以下は共同検討用の提案である。新しい議論は研究ノート段階であり、全依存の監査、形式検証、先行研究に対する新規性の確認は未了。
 
 ## 最も価値の高い問い
 
@@ -28,11 +28,11 @@ $$
 
 | 商の点 | その点を通る成分 | 上から順に新たに数える個数 |
 | --- | --- | ---: |
-| 可換点 | $L,Q,N,P,S,E$ | 6 |
-| 全面値 $-1$ | $L,Q,N,P,B$ | 1 |
-| 全面値 $\iota$、$\iota^2=-1$ | $L,Q,P,C_-,W$ | 2 |
-| Bell 片側反転 $m=2$ | $M,T$ | 2 |
-| Bell 片側反転 $m=-2$ | $M,C_{65}$ | 1 |
+| 可換点 | $\mathrm{Tet},\mathrm{QC},\mathrm{Sk},\mathrm{CP},\mathrm{P}_{7},\mathrm{Exc}$ | 6 |
+| 全面値 $-1$ | $\mathrm{Tet},\mathrm{QC},\mathrm{Sk},\mathrm{CP},\mathrm{O}_{8}$ | 1 |
+| 全面値 $\iota$、$\iota^2=-1$ | $\mathrm{Tet},\mathrm{QC},\mathrm{CP},\mathrm{Q}_{4,2},\mathrm{Q}_{30}$ | 2 |
+| 調和六直線型 $m=2$ | $\mathrm{H}_{6},\mathrm{X}_{6}$ | 2 |
+| 調和六直線型 $m=-2$ | $\mathrm{H}_{6},\mathrm{Bi}_{7}$ | 1 |
 
 [十点による検出の証明](../../sections/line_component_points.tex)の最初の五点と[交叉表](../../sections/component_nerve.tex)を使った。[対角作用の構成](../../sections/divisor_alternate_quantum.tex)で量子二点を得る。[Bellの両交点](../../sections/divisor_mixedcover_odd.tex)の群はいずれも位数16である。五点からの局所変形だけで成分の重複や大域的尽性が従うわけではない。
 
@@ -52,7 +52,7 @@ $H$ とその各元の持上げの点直線上の固有値を固定する。該�
 
 [楕円例外の四成分](../../sections/elliptic_fixed_curves.tex)は全ての軌道で被約点スキームに楕円曲線を既約成分として持つので除かれる。
 
-[孤立split](../../sections/isolated_split_component.tex)の一類では[可除環の次数](../../sections/isolated_division_center.tex)が9なので、商の点なら $|\Gamma|=81$。$4\lambda=0$ かつ群の位数でも消えるので作用を線型化できる。有限3群の複素既約表現の次元は3の冪なので、四次元の一次式には一次元直和因子がある。指標を掛けて $W=\mathbf Cz\oplus W'$、$z$ は不変とできる。全位置で同じ既約表現 $V$ を取れ、通常表示は
+[等調和五直線型](../../sections/isolated_split_component.tex)の一類では[可除環の次数](../../sections/isolated_division_center.tex)が9なので、商の点なら $|\Gamma|=81$。$4\lambda=0$ かつ群の位数でも消えるので作用を線型化できる。有限3群の複素既約表現の次元は3の冪なので、四次元の一次式には一次元直和因子がある。指標を掛けて $W=\mathbf Cz\oplus W'$、$z$ は不変とできる。全位置で同じ既約表現 $V$ を取れ、通常表示は
 
 $$
 (\operatorname{Sym}W\otimes\operatorname{End}V)^\Gamma

@@ -1,4 +1,4 @@
-"""Lift the exceptional split tensor exactly and bound its unrestricted tangent space."""
+"""Lift the equianharmonic five-line tensor (Eq_5) exactly and bound its unrestricted tangent space."""
 from itertools import product
 
 import sympy as sp

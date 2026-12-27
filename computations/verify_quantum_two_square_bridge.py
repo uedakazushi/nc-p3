@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two-square PBW bridge from the public resonant anchor to the Walsh component.
+"""Two-square PBW bridge from the public resonant anchor to the 30-nodal quartic component Q_30.
 
 Regenerates the highest tensor over Q(r,P,Q), the all-parameter PBW identities,
 an exact four-position anchor comparison over Q[zeta]/(zeta^4+1), and all

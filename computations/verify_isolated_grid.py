@@ -1,4 +1,4 @@
-"""The equianharmonic (2,2) curve of the two colours of isolated split.
+"""The equianharmonic (2,2) curve of the two colours of Eq_5.
 
 Run python3 computations/verify_isolated_grid.py. Uses only exact polynomials.
 The coefficient w is a primitive cube root and the curve is y^2 = 1 + 4*x^3.

@@ -1,4 +1,4 @@
-"""Verify the two descent tables and the signs in the negative component."""
+"""Verify the two descent tables and the signs in the marked 2-torsion component Q_{4,2}."""
 from itertools import combinations, product
 
 import sympy as sp

@@ -1,4 +1,4 @@
-"""Exact word and graph calculations for the two order-three exceptional components.
+"""Exact word and graph calculations for the two Eisenstein components Ei_lambda.
 
 Run python3 computations/verify_elliptic_nine.py. No external packages.
 An element of Q(q), q^2 + q + 1 = 0, is a pair of rational numbers.

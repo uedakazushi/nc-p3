@@ -1,4 +1,4 @@
-"""Two normal shift maps on the generic negative component over Q(a,b,c,d,z)."""
+"""Two normal shift maps on the generic point of Q_{4,2} over Q(a,b,c,d,z)."""
 from itertools import product
 
 import sympy as sp

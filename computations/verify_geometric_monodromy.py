@@ -1,4 +1,4 @@
-"""Incidence cocycle and connected covers on the component containing Walsh."""
+"""Incidence cocycle and connected covers of the nine-component union containing Q_30."""
 
 from itertools import combinations, permutations
 from math import gcd

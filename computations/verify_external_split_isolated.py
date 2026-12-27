@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact isolated-split recognition for an externally supplied four-tensor.
+"""Recognition of the equianharmonic five-line component Eq_5 for an externally supplied four-tensor.
 
 Input JSON has 256 coefficient strings in lexicographic order. Coefficients
 must belong to Q(sqrt(-3)); no source table or tensor is bundled. The supplied

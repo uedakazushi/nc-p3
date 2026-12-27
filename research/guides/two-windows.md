@@ -68,6 +68,6 @@ python3 computations/verify_twisted_cubic_domain.py
 python3 scripts/replay_classification.py --extended --only verify_twisted_cubic_domain --only verify_twisted_cubic_two --run /tmp/three-orbits --bind-sources TWISTED-DOMAIN-COMPONENTS TWISTED-DOMAIN-LIMITS
 ~~~
 
-二平面の式は有理数係数の恒等式と D=0 での剰余で検算する。例外は ω²+ω+1 での剰余を使う。両切断の階数が6で保たれる素点 (13,ω−3) で左右核から接空間の方程式を作る。標数零の階数下界181と反転成分の次元を併用する。有理数の十例は独立な判定器との比較用であり、開条件の全称は平面の直線と二割線の議論による。
+二平面の式は有理数係数の恒等式と D=0 での剰余で検算する。例外は ω²+ω+1 での剰余を使う。両切断の階数が6で保たれる素点 (13,ω−3) で左右核から接空間の方程式を作る。標数零の階数下界181と楕円八次被覆型の次元を併用する。有理数の十例は独立な判定器との比較用であり、開条件の全称は平面の直線と二割線の議論による。
 
 孤立長2の安定性は四単根上の二次核で判定する。孤立長0では24置換と四つの追加係数が対角トーラスの閉軌道性を与える。半安定開内の真の軌道特殊化は同じ射影三係数で孤立長1から0への一通り。

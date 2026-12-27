@@ -27,7 +27,7 @@ python3 computations/edge_comparison.py --up-to-shift "$work/v.json" "$work/w.js
 * `indexed_isomorphic` と `--maps` の `projective_maps` は従来通り j が 0 の場合に限る。最初の例では添字保持同型がないので個数は 0 だが、`isomorphic_up_to_shift` は真である。
 * 一致する移動量があれば、その個数は 4 を共通最小周期で割った値である。空なら両者の周期の一致については何も言えない。比較では各補完から元の二位置に戻る部分跡を使い、移動後の消去は二つの補完体のうち次数が小さい方で行う。
 
-両方が負成分の AS 点なら、[独立稿](../../papers/elliptic-equivalences.tex)の `th:negative` により、複素数に移した無標識の複素線形アーベル圏の同値は `matching_shifts` が空でないことと同値である。この適用では負成分への所属を別に確認する。最初の二例では[整節点四次の定理](../../sections/nodal_quartic_orbits.tex)が所属を与える。Walsh の比較例にはこの圏同値判定を適用していない。
+両方が二捩れ点付き楕円四次型の AS 点なら、[独立稿](../../papers/elliptic-equivalences.tex)の `th:negative` により、複素数に移した無標識の複素線形アーベル圏の同値は `matching_shifts` が空でないことと同値である。この適用では二捩れ点付き楕円四次型への所属を別に確認する。最初の二例では[整節点四次の定理](../../sections/nodal_quartic_orbits.tex)が所属を与える。Walsh の比較例にはこの圏同値判定を適用していない。
 
 同じ独立稿の `th:negative-stack` での整数 n は n ≡ −j (mod 4) を満たす。起点を固定した射影自己同型が r 個なら、巡回群の商での射の数は r と `matching_shifts` の長さの積である。整数の商ではさらに各射につき n を選ぶ。最初の節点四次の例では r は 2、巡回群の商の射は 4 個である。
 

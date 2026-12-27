@@ -1,4 +1,4 @@
-# 負成分の通常像閉包の全点判定
+# 二捩れ点付き楕円四次型の通常像閉包の全点判定
 
 [主原稿](../../sections/negative_ordinary_total.tex) の二零表示を照合する。
 以下を /tmp/qc25.py に保存し、ルートから PYTHONPATH=computations python3 -P /tmp/qc25.py で実行する。

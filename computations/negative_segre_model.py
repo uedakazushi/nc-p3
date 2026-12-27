@@ -1,4 +1,4 @@
-"""Weighted resolutions of the Segre cubic for the negative component."""
+"""Weighted resolutions of the Segre cubic for the marked 2-torsion component Q_{4,2}."""
 from collections import Counter
 from itertools import combinations
 

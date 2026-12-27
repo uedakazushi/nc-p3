@@ -1,6 +1,6 @@
 # 薄い指標上の跡対合
 
-[原稿](../../sections/finite_thin_trace_pairing.tex)の底は有限Walsh成分から
+[原稿](../../sections/finite_thin_trace_pairing.tex)の底は四辺有限な30節点四次三様体型から
 非AS因子を全て除いた部分である。[薄い基点の排除](finite-thin.md)により
 一周倍率を含む薄い単純に対し五中心の一つは非零である。
 全閉路の跡を点グラフの上で正則に延長し、各幾何点での値を半単純表現で実現する。

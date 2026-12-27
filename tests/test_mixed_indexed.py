@@ -1,4 +1,4 @@
-"""Mixed Bell indexed forms, rational periods and minimal one-shift fields."""
+"""Indexed forms on H_6, rational periods and minimal one-shift fields."""
 from importlib.util import find_spec
 from pathlib import Path
 import sys

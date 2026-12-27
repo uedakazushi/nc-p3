@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uniform opposite-kernel obstruction to Ore-component membership for W_theta.
+"""Uniform opposite-kernel obstruction to membership in the quadric cone component QC for W_theta.
 
 All calculations are in K[theta], K=Q[a]/(a^4+1).  Opposite flattening has
 rank14 and its kernel pencil contains a matrix of rank3 for every theta.

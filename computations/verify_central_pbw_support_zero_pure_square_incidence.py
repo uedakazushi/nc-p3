@@ -1,4 +1,4 @@
-"""Identify the support-zero pure-square family with the existing N component.
+"""Identify the support-zero pure-square family with the Sklyanin component Sk.
 
 This certificate compares all 256 tensor coefficients with the support-one
 h=0 family and checks the smooth connecting line and the three-dimensional

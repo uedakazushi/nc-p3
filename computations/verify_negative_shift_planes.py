@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All shift lifts on the two negative period-one planes, including their intersection.
+"""All shift lifts on the two period-one planes in Q_{4,2}, including their intersection.
 
 Use rational functions with formal square roots.  Reductions are in the
 Laurent ring, also on the loci where individual tensor entries vanish.

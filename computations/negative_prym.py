@@ -1,4 +1,4 @@
-"""Finite checks of the smooth elliptic stratum of the negative component.
+"""Finite checks of the smooth elliptic stratum of the marked 2-torsion component Q_{4,2}.
 
 The group calculation is on eight-torsion.  It checks descent and the
 period test on this finite subset only.  No smoothness is inferred by sampling.

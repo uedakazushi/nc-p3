@@ -1,4 +1,4 @@
-"""Exchange-shift graded forms at the two exceptional mixed Bell parameters.
+"""Exchange-shift graded forms at the two exceptional H_6 parameters in Bell coordinates.
 
 Use exact rational numbers. A presentation maps its ordered basis (X,Y,T,Z)
 to any input by the columns of the returned change of basis. See mixed_forms.tex.

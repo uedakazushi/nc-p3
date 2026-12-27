@@ -1,4 +1,4 @@
-# 有限Walsh部分の三検査と純性
+# 30節点四次三様体型の有限辺部分の三検査と純性
 
 [原稿](../../sections/finite_failure_purity.tex)では[長さ8の開集合](finite-failure-corner.md)を
 次の検査で絞る。全てのAS点が残る。

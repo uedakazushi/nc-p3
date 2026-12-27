@@ -36,10 +36,10 @@
 
 [楕円四成分の開座標](elliptic-charts.md)で両符号と分裂・非分裂の通常代表を与え、係数体上で比較する。
 
-[追加単純の二段の比較](eighth-comparison.md)で通常入力間の添字付き同型と通常同型を決め、指標と基底変換を復元する。
+[複比六直線型の二段の比較](eighth-comparison.md)で通常入力間の添字付き同型と通常同型を決め、指標と基底変換を復元する。
 
 [例外三類の通常形式](split-forms.md)で通常入力の復元と二次・巡回拡大からの降下を検算する。
-[片側反転の通常形式](mixed-forms.md)では単独文字の順序を使って通常同型と添字付き同型を比較する。
+[調和六直線型の通常形式](mixed-forms.md)では単独文字の順序を使って通常同型と添字付き同型を比較する。
 
 [三つの例外類の通常表示](split-graded.md)で六関係と中山を構成し、通常同型・右twistを比較する。
 
@@ -49,9 +49,9 @@
 
 [負交換の代表と定義体](negative-descent.md)で有理商の値、二次体のノルムと四次での代表を検算する。
 
-[七次成分の全域](septic-inverse.md)で六関係と幾何学的な同型類の座標を相互に変換し、全特殊化を列挙する。
+[双楕円七次曲線型の全域](septic-inverse.md)で六関係と幾何学的な同型類の座標を相互に変換し、全特殊化を列挙する。
 
-[七次成分の五座標](septic-rational.md)で二つの有理点と順序を忘れた周期、降下を検算する。
+[双楕円七次曲線型の五座標](septic-rational.md)で二つの有理点と順序を忘れた周期、降下を検算する。
 
 [二つの中心印と六重交叉](sixfold-graded.md)で全通常表示と右twist、五類の通常同型判定を検算する。
 
@@ -66,12 +66,12 @@
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
 [二窓の延長](two-windows.md)で辺の有限性の組合せと対辺の階数を照合する。
 [交叉検算](incidence.md)で全分解と最小所属条件を照合する。[各層の有理点](incidence-fields.md)で所属と周期を指定した代表を検算する。
-[反転と中心](reflection-center.md)でWalshとの交叉の全次数の対角形と中心からの逆判定を調べる。
+[反転と中心](reflection-center.md)で30節点四次三様体型との交叉の全次数の対角形と中心からの逆判定を調べる。
 [四次中心のEuler判定](klein-euler.md)で第二補完の三つの関数体を扱う。
 [片側直交](long-contact.md)では六次式の高次消滅で切断を縮約する。
 [有限辺の一般被約性](long-small.md)の別証明で比を一括して扱う。
 [長い印の六次式](long-sextic.md)で三段目の行列式と四錐を検算する。
-[Walsh成分の分岐因子](double-walsh.md)で所属・中心商・十八点を検算する。
+[30節点四次三様体型の分岐因子](double-walsh.md)で所属・中心商・十八点を検算する。
 [四辺の単純分岐](double-discriminant.md)で長さ二の印の定数項と判別式を検算する。
 [平面印の双線型方程式](plane-incidence.md)で非曲線状部分の次元を調べる。
 [通常像の閉包](ordinary-boundary.md)で四行の判定と七変形を確認する。
@@ -87,7 +87,7 @@
 [周期一と周期二の全接触](walsh-period-incidence.md)で平行移動核と二指標を検算する。
 [通常像と反転の交叉](walsh-period-one.md)で二指数の全28組と二反転の五軌道を検算する。
 [Walsh単独の最小周期二](walsh-period-two.md)で全交叉表と二法線の指標を検算する。
-[反転とWalshの共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。
+[楕円八次被覆型と30節点四次三様体型の共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。
 [通常表示での閉路の障害](graded-cycle.md)で二つの両負の直線への作用を検算する。
 [有限安定群の最大値](sharp-stabilizer.md)で二十点の全置換群と通常五類を検算する。
 [六次の三次生成と七次検出](sextic-cubics.md)で、行列式の展開、二次曲面、Hilbert分子とChern類を検算する。[共通方向が一つの全表示](single-direction.md)では二切断・第一辺・一移動を再計算する。[同時零二方向](two-base-directions.md)では例外階数と軸の作用、[二方向の指数](cubic-exponents.md)では四表示と十五例を照合する。[相反型の通常表示](coprime-cubics.md)と[二方向型の作用](cubic-direction-action.md)で全ての残る周期を判定する。
@@ -189,7 +189,7 @@ PY
 
 末尾の二重点例はガウス有理数体で六本を列とする行列 S を作る。印を b,c として U=(b⊗I)S と V=(I⊗c)S の核基底を S で戻し u,v とする。v の三列を左に、u の三列を右に新しい三文字を添えて束ね、中央二文字のうちそれぞれ右、左で縮約した像を L,M とする。I₃⊗S⊗I₃ を両商へ射影すると階数47。A=(c⊗I)S の核基底にピボット列番号の標準ベクトルを添えた行列を B とし、D は単位行列の先頭行を c に変更する。D(I⊗y)SB の右下三次を t 倍し、四列ずつ辞書順で行列式を並べる。和4の非負整数四組 y を辞書順に走査し t=1 で独立な行を貪欲に十五本取り、同じ行で t=2 と行列式比を照合する。
 
-## 隣接二辺と反転成分
+## 隣接二辺と楕円八次被覆型
 
 関連検算は `python3 scripts/replay_classification.py --extended --only verify_finite_window_rigidity --only verify_finite_rank_recognition --only verify_universal_edge --only verify_finite_square_chart --only verify_finite_square_tangent_instantons --workers 2 --bind-sources --run /tmp/ncp3-adjacent` を新規出力先で実行する。
 [隣接二辺](../../sections/adjacent_pair_reconstruction.tex)の直接検算では `verify_finite_window_rigidity.py` の `verify_flip_obstructions()` が返す関係行列、その転置辺、外積六関係の各々を $R$ とする。$S=R^t$、$Q$ は $S$ の列を消す十行の基底とする。有理数上で $[R\otimes I,-I\otimes S]$ は階数44、$(I\otimes Q\otimes I)(R\otimes R)$ は階数35となる。前者の核の基底四列の上半分に $R\otimes I$ を掛けた64行4列を四テンソルとし、両隣接切断の階数6を確認する。
@@ -252,7 +252,7 @@ PY
 
 `computations/verify_negative_shift_planes.py` は[負交換の二平面](../../sections/negative_shift_planes.tex)での交線・トーラス・滑らかな二次曲面の全一移動を有理関数とClifford跡で検査する。
 
-`computations/verify_septic_nakayama.py` は[七次成分の中山](../../sections/septic_nakayama.tex)の全台の整数核と四例の最高係数をSymPyとpython-flintで検査する。
+`computations/verify_septic_nakayama.py` は[双楕円七次曲線型の中山](../../sections/septic_nakayama.tex)の全台の整数核と四例の最高係数をSymPyとpython-flintで検査する。
 
 `computations/verify_triple_fourth.py` は[孤立文字四乗](../../sections/triple_fourth.tex)の消去、二次商、双対正規列、追加点、八根の全比較をSymPyで確認する。
 
@@ -335,7 +335,7 @@ python3 scripts/research_context.py commands "語句またはファイル名"
 
 ## 原始入力・全母数を保つ検算
 
-### Ore成分の単一重複量子商層
+### 二次錐型の単一重複量子商層
 
 ```sh
 python3 computations/verify_central_pbw_ore_single_face_layer.py
@@ -434,7 +434,7 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 ### 一辺から反転補完
 
-`python3 computations/reflection_edge_rank.py INPUT.json` は各関係を行優先で並べた長さ16の独立な六行のリストを読む。係数は整数または有理数文字列。`reflection` が `null` なら反転成分内にAS補完はない。他の場合は所属と特異性の表示および四位置順のテンソルを返す。`python3 computations/verify_reflection_edge_rank.py` で基底変更と二次式の階数も検算する。
+`python3 computations/reflection_edge_rank.py INPUT.json` は各関係を行優先で並べた長さ16の独立な六行のリストを読む。係数は整数または有理数文字列。`reflection` が `null` なら楕円八次被覆型内にAS補完はない。他の場合は所属と特異性の表示および四位置順のテンソルを返す。`python3 computations/verify_reflection_edge_rank.py` で基底変更と二次式の階数も検算する。
 
 ### 七次の切断と四正則性
 
@@ -444,7 +444,7 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 scripts/replay_classification.py cor:edge-twenty-specialization cor:walsh-identity-recognition` で[全域判定](../../sections/global_identity_shift.tex)の参照計画を取得する。Bellの軸は `python3 computations/verify_generic_fixed.py`、中央拡大の三次式は `python3 computations/verify_central_walsh.py` で検算する。量子の微分と可換極限の議論は[別節](../../sections/quantum_identity_shift.tex)にある。
 
-### 負成分の固定曲線
+### 二捩れ点付き楕円四次型の固定曲線
 
 `python3 computations/verify_negative_fixed_curves.py` で反転付き重複の全28語と四つの移送比を有理関数体上で確認し、分子分母の例外を検査する。`python3 computations/verify_nodal_walsh.py` は節点の負重みの不在を全母数で、零対の二軸と閉極限のGram行列と軌道階数を有理数上で調べる。`python3 scripts/replay_classification.py thm:negative-two-lines thm:nodal-walsh` で依存計画を得る。
 
@@ -574,7 +574,7 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_higher_incidence.py` の `topology` は[全交叉表](../../sections/higher_incidence.tex)の64点の順序と53所属集合を使う。116交叉、53指定層、九成分の全511部分和を列挙し、各除去で真の下集合の最大元または真の上集合の最小元を確認する。[連結性と基本群](../../sections/incidence_topology.tex)に使う包含と収縮の合成も照合する。判定は集合演算で、点の記号と幾何学的閉包との対応には本文の証明を使う。
 
-### 共通中心七次と引戻し成分の交叉
+### 共通中心七次と平面七点型の交叉
 
 `python3 computations/verify_pullback_scheme.py` は有理数上で階数1の方向の張る次元と
 平面七点の復元を照合する。非被約例と六点が二次曲線に載る除外例を含む。
@@ -607,9 +607,9 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 
 [固定長四の開集合](../../sections/generic_fixed_lengths.tex) は
 python3 computations/verify_generic_fixed.py で二つのBell表示の一般計算、
-法109での負成分の階数48と孤立成分の軸の位数を検算する。
-[有限固定開集合の交叉](../../sections/finite_fixed_incidence.tex) の片側反転 a=1 も同じ検査に含めた。
-負成分では滑らかな曲線族上の非消滅、孤立成分では位数1,2の排除に用いる。
+法109での二捩れ点付き楕円四次型の階数48と孤立成分の軸の位数を検算する。
+[有限固定開集合の交叉](../../sections/finite_fixed_incidence.tex) の調和六直線型 a=1 も同じ検査に含めた。
+二捩れ点付き楕円四次型では滑らかな曲線族上の非消滅、孤立成分では位数1,2の排除に用いる。
 
 ### 曲面の有限固定長
 
@@ -808,7 +808,7 @@ PY
 別の座標で同じ定数を使うと商次元が変わり得る。全軌道には同型を使う。
 `python3 computations/verify_finite_rank_recognition.py` では三十五方向の評価と従来の
 七十方向の評価、両対称を含む各枝の有理数入力を検算する。
-`python3 computations/verify_mixed_bell_shifts.py` は片側反転の係数表、例外二点の置換、
+`python3 computations/verify_mixed_bell_shifts.py` は調和六直線型の係数表、例外二点の置換、
 共役作用と中山の線型化を記号的に照合する。
 `python3 computations/verify_middle_cut.py` は中央二次数を貼る長さ3と7の短縮判定を
 有理数上で二周期平方と量子四乗に適用し、変数が残る例の棄却も確認する。
@@ -966,7 +966,7 @@ print(replay_inputs.compare(ROOT,[directory]))
 [横断切片](../../sections/walsh_shift_rigidity.tex) の同変変形と
 [中心の印](../../sections/walsh_all_centers.tex) は論証による。
 幾何学的一般切断は特殊な一枚で代用しない。有限辺での四次判定に使う三十五方向は
-Walsh所属が分かる場合には正次元でも使える。判定に通ったことだけから所属は推定しない。
+30節点四次三様体型への所属が分かる場合には正次元でも使える。判定に通ったことだけから所属は推定しない。
 
 ## 一隅の四行列恒等式とノルム
 
@@ -1012,7 +1012,7 @@ python3 computations/verify_vertical_cubics.py は[固定積の平面三次式](
 
 python3 computations/verify_reflection_integral_lines.py は[整な反対曲線](../../sections/reflection_integral_lines.tex)の二面体型の全共役、分岐と節点での局所式、および[環状境界](../../sections/reflection_reduced_lines.tex)の四点判定と三捩れの両端を検算する。係数は整数、有理数、四乗根・六乗根の体を用いる。支配分割の尽性、最高直線の倍率と垂直分割は本文の証明による。
 
-python3 computations/verify_reflection_product_degree.py は[反転成分の積超曲面](../../sections/reflection_product_hypersurface.tex)の次数、一般有限性・有限被約性を有理対称行列の十一組について三通りの基底で確認し、重複度10の局所計算を終結式で検算する。degree_profile は二二次式完全交叉を仮定する。一般の証明と全鉛筆の判定は本文にある。
+python3 computations/verify_reflection_product_degree.py は[楕円八次被覆型の積超曲面](../../sections/reflection_product_hypersurface.tex)の次数、一般有限性・有限被約性を有理対称行列の十一組について三通りの基底で確認し、重複度10の局所計算を終結式で検算する。degree_profile は二二次式完全交叉を仮定する。一般の証明と全鉛筆の判定は本文にある。
 
 python3 computations/verify_finite_ternary_twists.py は[二列の捩れ](../../sections/finite_ternary_pair_dimension.tex)の二次行列式、射影写像の二乗、階数二の両切断の符号と消去、二次曲線への制限を有理係数多項式環で検算する。型の尽性と階数の前提は本文で証明する。
 

@@ -146,7 +146,7 @@
 
 [一組の重みによる有限被覆](finite-weight-cover.md)で底次元17と三通りの重みを照合する。
 
-[一重消滅の全解と一般の Walsh 成分](finite-mixed-weight.md)で一重消滅と Walsh 成分の許容二印を調べる。
+[一重消滅の全解と一般の 30節点四次三様体型](finite-mixed-weight.md)で一重消滅と 30節点四次三様体型の許容二印を調べる。
 
 [同時倍率の曲線の三つの四次鉛筆](finite-radial-pencils.md)で二変数補間と三つの判別式を検査する。
 

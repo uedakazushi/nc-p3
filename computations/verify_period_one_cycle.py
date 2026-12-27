@@ -1,4 +1,4 @@
-"""Two ends of the period-one path in the negative component over Q(i)."""
+"""Two ends of the period-one path in the marked 2-torsion component Q_{4,2} over Q(i)."""
 from itertools import combinations, permutations, product
 
 import sympy as sp

@@ -1,4 +1,10 @@
-"""Recognize three split AS components from an arbitrary rational first edge."""
+"""Recognize H_6, X_6 and Eq_5 from an arbitrary rational first edge.
+
+The output keys mixed, extra and isolated denote harmonic six-line (H_6),
+cross-ratio six-line (X_6) and equianharmonic five-line (Eq_5) respectively.
+The intersection with Bi_7 is reported as septic. The jordan key denotes
+the nonclosed class of X_6 above b=-1.
+"""
 from __future__ import annotations
 
 import argparse

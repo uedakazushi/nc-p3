@@ -1,4 +1,4 @@
-"""All ordinary dS forms on the mixed Bell component over QQ.
+"""All ordinary dS forms on the harmonic six-line component H_6 over QQ.
 
 Use a rational matrix with 16 rows for words in the order (x,Y,X,z) and
 six columns for relations. The inverse accepts any common basis on both

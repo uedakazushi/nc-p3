@@ -1,4 +1,4 @@
-"""Intrinsic order-four planes. Polynomial identities and two open orbits."""
+"""The Gaussian components G_lambda. Order-four planes and two open orbits."""
 from itertools import product
 import sympy as sp
 from verify_external_open_orbit_component import certificate

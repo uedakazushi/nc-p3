@@ -1,4 +1,4 @@
-"""Recover the two fourth-order extensions from the elliptic graph and its conic."""
+"""Recover the Gaussian extensions from the elliptic graph and its conic."""
 from itertools import product
 
 import sympy as sp

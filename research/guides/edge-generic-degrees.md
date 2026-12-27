@@ -1,8 +1,8 @@
 # 十七成分の一般辺の次数表
 
-[主原稿](../../sections/edge_generic_degrees.tex)。[二枠の軌道次数の十五値](edge-degree-spectrum.md)に対して成分ごとの一般値を求める。以下を一時ファイルに保存し、リポジトリ直下から PYTHONPATH=computations python3 -P にそのファイルを渡す。Python 3 と SymPy を使い、追加単純の入力を既存の verify_split_inverse_windows、verify_split_simple_surface、verify_split_spectral_line の各モジュールから復元する。
+[主原稿](../../sections/edge_generic_degrees.tex)。[二枠の軌道次数の十五値](edge-degree-spectrum.md)に対して成分ごとの一般値を求める。以下を一時ファイルに保存し、リポジトリ直下から PYTHONPATH=computations python3 -P にそのファイルを渡す。Python 3 と SymPy を使い、複比六直線型の入力を既存の verify_split_inverse_windows、verify_split_simple_surface、verify_split_spectral_line の各モジュールから復元する。
 
-例外の全三辺、片側反転、追加単純の順で、関係の第一評価行列の十五個の最大小行列式を全て取る。最初は有理数体、次は変数 a を元の倍率に虚数単位を掛けたものとした有理関数体、最後は虚数単位を含む有理関数体である。出力は斉次座標環の Hilbert 級数に (1−h)² を掛けた多項式とその1での値。先頭単項式を一つずつ加える際に、既存の各最小公倍数との最小公倍数に係数の反数を足すことで、全ての部分集合の包除和になる。変数ごとの最大値を取る操作は非平方自由な単項式にも通用する。係数の特殊化で分母や先頭係数が消える場合の計算には使用しない。
+例外の全三辺、調和六直線型、複比六直線型の順で、関係の第一評価行列の十五個の最大小行列式を全て取る。最初は有理数体、次は変数 a を元の倍率に虚数単位を掛けたものとした有理関数体、最後は虚数単位を含む有理関数体である。出力は斉次座標環の Hilbert 級数に (1−h)² を掛けた多項式とその1での値。先頭単項式を一つずつ加える際に、既存の各最小公倍数との最小公倍数に係数の反数を足すことで、全ての部分集合の包除和になる。変数ごとの最大値を取る操作は非平方自由な単項式にも通用する。係数の特殊化で分母や先頭係数が消える場合の計算には使用しない。
 
 ```python
 from itertools import product,combinations

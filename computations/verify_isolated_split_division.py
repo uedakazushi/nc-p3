@@ -1,4 +1,4 @@
-"""Exact checks for the isolated split algebra in isolated_division*.tex.
+"""Exact checks for the equianharmonic five-line algebra (Eq_5) in isolated_division*.tex.
 
 Only Python's standard library is needed. The proof of the division-ring
 statement uses the PBW theorem and dimension arguments in the manuscript.

@@ -15,7 +15,7 @@
 量子6→3は量子族内のtwist忘却であり、一般の全gradedファイバーとは区別する。
 Clifford9→15は指定graded表示とindexed対象の一次変形の比較。
 二次障害Qの計算だけでは全局所環・成分次元を結論できないが、指定点の完全局所環と
-同型類次元14の反転成分は `sections/clifford_complete_deformation.tex` の
+同型類次元14の楕円八次被覆型は `sections/clifford_complete_deformation.tex` の
 `thm:clifford-full-miniversal-cone`、`cor:clifford-original-as-neighborhood` に証明を記載する。
 二つの一周期構造は `sections/clifford_period_roots.tex` が正本。
 九次元の選択graded族の像を対象側の成分そのものと同一視しない。

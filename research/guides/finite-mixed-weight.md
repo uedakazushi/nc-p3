@@ -1,4 +1,4 @@
-# 一重消滅の全解と一般の Walsh 成分
+# 一重消滅の全解と一般の 30節点四次三様体型
 
 [主原稿](../../sections/finite_mixed_weight.tex)。[二つの倍率](finite-weight-cover.md)で広げた後も二つの跡は異なる。核次元6では[四積](../../sections/finite_two_mark_fixed_products.tex)、[二極](../../sections/finite_two_mark_product_lines.tex)、[旗](../../sections/finite_two_mark_flags.tex)、[倍率微分](../../sections/finite_two_mark_radial.tex)の順で底次元22を除く。単位根のある側で両因子が特異な場合には thm:two-mark-one-invertible を先に使う。非零重みの両立を排除する場合には thm:two-mark-equal-unit を使う。
 

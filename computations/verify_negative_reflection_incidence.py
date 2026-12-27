@@ -1,4 +1,4 @@
-"""Closed negative/reflection representatives. Exact identities over Q and Q(i)."""
+"""Closed representatives in the intersection of Q_{4,2} and O_8. Exact identities over Q and Q(i)."""
 from itertools import combinations, product
 
 from sympy import I, Matrix, diag, expand, eye, groebner, prod, symbols, zeros
