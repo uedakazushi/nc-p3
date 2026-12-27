@@ -1606,6 +1606,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [非分裂性](../../sections/ore_levelsign_nosplit.tex) を示し、
 [十五の隣接曲線の付番](../../sections/ore_levelsign_dual.tex) とレベル四を同定した。
 
+[十五の交換に必要十分な偶奇](../../sections/ore_leveligusa.tex) により
+[井草四次のBrauer類](../../sections/ore_leveligusa_brauer.tex) と
+[十五の特異直線での留数](../../sections/ore_leveligusa_residue.tex) を復元した。
+
+[交換数八・十・六](../../sections/ore_levelenriques.tex) から
+[三十一のEnriques商と反転の十六圏](../../sections/ore_levelenriques_bijection.tex)、
+[井草型の圏と単純対象の個数](../../sections/ore_levelenriques_walsh.tex) を復元した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
