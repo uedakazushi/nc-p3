@@ -6387,6 +6387,16 @@ PY
 [各実現から五節点型へ動かし](../../sections/walsh_bifull.tex)、[小ループ上の留数](../../sections/walsh_bifull_residue.tex) をトーラスで測る。
 [一般横断 A₁ 型の全圏の一対一対応](../../sections/walsh_bifull_class.tex) では、孤立点と特別な横断型に条件はない。全中心で正規化の二重被覆の類だけが実現する。
 
+### 横断 A₃ 型の楕円正規五次
+
+[正種数で各枝が滑らかな場合の開閉成分](../../sections/walsh_gaussian.tex) に
+[曲線の外の階数三](../../sections/walsh_gaussian_rank.tex) と
+[余分な直線の排除](../../sections/walsh_gaussian_line.tex) を合わせる。
+
+[五捩れ全体では四次式を保てない](../../sections/walsh_gaussian_center.tex) ので、
+[全自己同型群](../../sections/walsh_gaussian_center_group.tex) が選ぶ次数五の商から
+[中心と圏を同時に復元](../../sections/walsh_gaussian_center_inverse.tex) できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
