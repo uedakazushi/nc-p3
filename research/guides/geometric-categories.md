@@ -2457,6 +2457,14 @@ PY
 体積の比が平方因子を持たないとき、[各例外列の全ての射](../../sections/divisor_row_paths.tex) は線型系の切断、
 積は通常の積になる。[四組後の移動は被覆の分岐付き反標準類](../../sections/divisor_row_serre.tex) である。
 
+[誘導した格子の自己射](../../sections/divisor_orbit.tex) が
+[軌道の大きさの下限と等号時の階数一](../../sections/divisor_orbit_minimum.tex) を与える。
+[最小軌道の中の標準列](../../sections/divisor_orbit_optimal.tex) は被覆上の因子のHilbert多項式から決まる。
+
+[四組の差が被覆上の分岐付き因子類群を生成](../../sections/divisor_invariant.tex) し、
+[不変な捩れの平行移動](../../sections/divisor_invariant_translate.tex) が各組で自由に作用する。
+[体積32では各組の差が全て同じ二捩れか、全て無限位数](../../sections/divisor_invariant_two.tex) である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

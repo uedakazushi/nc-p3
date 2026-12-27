@@ -94,6 +94,8 @@
 
 [最大被覆上の拡大](../../sections/divisor_blocks.tex) と [各項の重複度](../../sections/divisor_blocks_volume.tex) は [四組の充満強例外列と一般点の指数](../../sections/divisor_blocks_exceptional.tex) を与える。 [被覆に移した根基](../../sections/divisor_residue.tex) と [相対跡](../../sections/divisor_residue_trace.tex) で [全頂点での跡双対の長さ](../../sections/divisor_residue_end.tex) が分かる。 分裂時には [格子列の安定化環](../../sections/divisor_chain.tex) と [行格子](../../sections/divisor_chain_rows.tex) で [残る分母](../../sections/divisor_chain_degree.tex) を制限できる。 [因子類の主等質空間](../../sections/divisor_row.tex) と [線型系の全ての積](../../sections/divisor_row_paths.tex)、[反標準類の移動](../../sections/divisor_row_serre.tex) が得られる。
 
+[格子の安定群](../../sections/divisor_orbit.tex) から [最小軌道](../../sections/divisor_orbit_minimum.tex) を求め、[標準列を与える軌道](../../sections/divisor_orbit_optimal.tex) を識別する。 [四組の差による生成](../../sections/divisor_invariant.tex) と [不変な捩れの作用](../../sections/divisor_invariant_translate.tex) により [体積32の二つの場合](../../sections/divisor_invariant_two.tex) を得る。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
