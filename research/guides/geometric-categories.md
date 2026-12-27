@@ -4079,6 +4079,10 @@ PY
 
 [三次元の中心は重み付き二重被覆](../../sections/octad_threecenter.tex) で、[一般点の可除代数の指数は位数の二倍](../../sections/octad_threecenter_division.tex) になる。[有限代数の層による表示と無標識の圏からの復元](../../sections/octad_threecenter_sheaf.tex) は二つの頂点で同じ Brauer 類を与える。
 
+[八点が相異なるときに反標準環と比較](../../sections/octad_threefiber.tex) し、[函数体上の導来圏を得る](../../sections/octad_threefiber_field.tex)。[底変更で指数が半減する条件](../../sections/octad_threefiber_index.tex) は八枚被覆の奇数枚の成分の存在である。
+
+[全空間の正規性](../../sections/octad_fanopencil.tex) と[反標準写像](../../sections/octad_fanopencil_canonical.tex) から抽象多様体の鉛筆を読み、[基底曲線の吹上げで二重平面の平坦族を復元する](../../sections/octad_fanopencil_graph.tex)。位数二でのみこの吹上げはクレパントである。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
