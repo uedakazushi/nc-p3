@@ -4243,6 +4243,12 @@ PY
 [閉点の類を一つずつ追う](../../sections/octad_totalpoint.tex) ことで、例外列を保つという仮定なしで
 [全成分に共通の符号または倍率](../../sections/octad_totalpoint_group.tex) が一般化ヤコビ多様体の作用から決まる。
 
+[相対圏の特異圏](../../sections/octad_totalglue.tex) では、各成分の構造層の階数差が節点の枝の向きを決める。
+[正規化から元の曲線への降下](../../sections/octad_totalglue_curve.tex) には、後の二項の部分圏の保存を仮定しない。
+
+[一般点と全体での点差](../../sections/octad_relclass.tex) を比較する。二つの符号が一致しないときは各直線の二枚被覆の自己同型で束を合わせられる。
+[底上の相対圏は全ての被約型で三次元の圏を分類](../../sections/octad_relclass_theorem.tex) する。一般点だけで残った二類や三類の例も分離できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
