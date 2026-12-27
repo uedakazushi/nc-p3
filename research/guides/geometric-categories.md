@@ -4215,6 +4215,12 @@ PY
 [一方の枝だけを定数倍する自己同型の境界](../../sections/octad_orient.tex) は、出る側なら逆数、入る側ならその定数になる。
 この差から [節点の置換とヤコビ多様体の符号](../../sections/octad_orient_degree.tex) が多重次数への作用を決める。
 
+[組の平均で得る商の計量](../../sections/octad_signs.tex) と節点の向きを合わせる。
+[三角形の第六の符号](../../sections/octad_signs_triangle.tex) と [四角形の対辺](../../sections/octad_signs_square.tex) が保たれ、導来圏の周期に余分な同一視は生じない。
+
+[反転の許容八点の全導来分類](../../sections/octad_entire.tex) では五行とも無標識アーベル圏同値と導来同値が同じ周期を与える。
+[被約商の集合](../../sections/octad_entire_set.tex) を導来同値類だけで取っても、復元の上限と例外は同じになる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
