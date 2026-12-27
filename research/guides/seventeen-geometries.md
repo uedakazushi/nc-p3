@@ -424,7 +424,9 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 欠損が零なら [切断の Picard 群](../../sections/walsh_limitcut.tex) と [四捩れの特殊化](../../sections/walsh_limitcut_mark.tex) から [同じ切断を持つ Walsh 中心](../../sections/walsh_limitcut_model.tex) を構成できる。 [切断を固定する二つの極限の比較](../../sections/walsh_fixcut_limit.tex) を使う。 [指定した成分での孤立中心の実現条件](../../sections/walsh_severiclass.tex) は欠損零であり、[三次の捩れによる向き](../../sections/walsh_severiclass_pair.tex) を選べば無標識の圏と往復する。
 
-[任意の滑らかな切断上の自己同型の忠実性](../../sections/walsh_constcut.tex) から [表示の取替えの分離](../../sections/walsh_constcut_proper.tex) を得る。 [実現する巡回部分群と三十節点の成分の解析的な枝](../../sections/walsh_severibranch_all.tex) が対応し、[滑らかな正規化の上で二つの向きと八つの印](../../sections/walsh_severibranch_normal.tex) が動く。
+[任意の滑らかな切断上の自己同型の忠実性](../../sections/walsh_constcut.tex) から [表示の取替えの分離](../../sections/walsh_constcut_proper.tex) を得る。 [実現する巡回部分群と三十節点の成分の解析的な枝](../../sections/walsh_severibranch_all.tex) が対応し、[滑らかな正規化の上で二つの向きと八つの印](../../sections/walsh_severibranch_normal.tex) が動く。 [八枚の被覆は連結でモノドロミーは二面体群](../../sections/walsh_eightcover_global.tex) である。
+
+[滑らかな任意の切断の印付き同型が一意に延びる](../../sections/walsh_opencut.tex)。[実現する切断の開埋込み](../../sections/walsh_opencut_torsor.tex) により [候補全体の連結性](../../sections/walsh_opencut_period.tex) が分かる。
 
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 

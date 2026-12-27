@@ -5195,6 +5195,10 @@ PY
 
 [切断の変形から構成した滑らかな枝](../../sections/walsh_severibranch.tex) は [三次の位数四の巡回部分群と一対一対応](../../sections/walsh_severibranch_all.tex) する。[欠損零で正規化は滑らか](../../sections/walsh_severibranch_normal.tex) で、その上で二つの向きと八つの窓の印を比較できる。
 
+[窓と表示の空間の既約性](../../sections/walsh_eightcover.tex) から、[二面体群の八枚の有限エタール被覆](../../sections/walsh_eightcover_global.tex) が正規化の上で連結だと分かる。
+
+[任意の滑らかな切断上の印付き同型の一意な延長](../../sections/walsh_opencut.tex) は四束の安定性を仮定しない。[実現する印の空間は開](../../sections/walsh_opencut_torsor.tex) で [候補全体の有限被覆は連結](../../sections/walsh_opencut_period.tex) となる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
