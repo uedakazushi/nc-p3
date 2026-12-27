@@ -4195,6 +4195,14 @@ PY
 
 [二節点から A3 への同時小解消](../../sections/octad_collision.tex) を作り、[合流四枝でも位数四の不分岐群](../../sections/octad_collision_order.tex) を得た。[抽象中心を固定した圏の分類](../../sections/octad_collision_classes.tex) では交叉の外で生成元を選び、交叉上では印を要しない。
 
+### 可約な四次曲線の反標準切断と制限
+
+[二本の二次式の余法線](../../sections/octad_conormal.tex) が対角上で偏極の差を二つ与える。
+特異点の余分な核から構造層への射はない。[反標準切断は全許容八点で一意](../../sections/octad_conormal_unique.tex) になる。
+
+[両側加群での切断](../../sections/octad_bimodule.tex) を比較すれば、任意の傾斜複体の
+[制限の自己射複体と単位](../../sections/octad_bimodule_cone.tex) が、Serre 関手から定まる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
