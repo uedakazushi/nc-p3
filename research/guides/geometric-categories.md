@@ -1381,6 +1381,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [エタール二重被覆による原始閉包](../../sections/ore_oddform.tex) と [二つの Hermite 形式](../../sections/ore_oddform_gaussian.tex) から [階数 18 で判別式 16 と 64 を区別](../../sections/ore_oddform_kummer.tex) し、両方で Kummer 性を排除する。
 
+[交代形式が偶数値を取る指数二の部分格子](../../sections/ore_lift.tex) は、作用を保つ条件でただ一つになる。[相反な二点で階数 18 なら圏の母数が戻る](../../sections/ore_lift_parameter.tex)。[二捩れだけを忘れると一つの対合](../../sections/ore_lift_forgotten.tex) が残る。
+
+[二圏の交換とは別に、二捩れの標識を忘れると共通の次数二の像](../../sections/ore_starbase.tex) を得る。[K3 となる三つの基底変換](../../sections/ore_starbase_triple.tex) と [判別式と引戻し指数](../../sections/ore_starbase_lattices.tex) で四曲面を比較する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
