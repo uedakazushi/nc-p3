@@ -4258,6 +4258,12 @@ PY
 [特異点を含む Cartier 因子](../../sections/octad_abszero_reduced.tex) によって被約な場合の消滅を完全複体で証明し、
 [冪零に作用する厚い部分](../../sections/octad_abszero_thick.tex) に曲線上の有界連接複体を含める。
 
+[射の圏の表示](../../sections/octad_abslift.tex) では二本の中心元の積を [反標準切断に持ち上げる](../../sections/octad_abslift_product.tex) ことができる。
+[内部から得た商は曲線外の商](../../sections/octad_abslift_open.tex) に一致し、四移動も残る。
+
+[余次元二以上を除いた心](../../sections/octad_hartogs.tex) から二重双対を戻せる。
+さらに [一般点に残る射の次元](../../sections/octad_hartogs_growth.tex) は二つのコホモロジーの階数の積に応じて三次に増える。十七成分で使える。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
