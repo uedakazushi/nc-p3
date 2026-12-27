@@ -5285,6 +5285,13 @@ PY
 [五つの二次式](../../sections/walsh_chord.tex) は楕円正規五次曲線の割線を [二次対称積のスクロール](../../sections/walsh_chord_scroll.tex) に縮める。
 [四次式を二次式に移す同型](../../sections/walsh_chord_quadric.tex) は井草型から来るという仮定を要しない。
 
+[二次超曲面の滑らかさ](../../sections/walsh_bisecant.tex) には因子類群を使う。
+交線は [算術種数六の五節点曲線](../../sections/walsh_bisecant_nodes.tex) であり、正規化が与える連結エタール二重被覆は Abel 写像の制限である。
+[逆構成](../../sections/walsh_bisecant_inverse.tex) は中心の二つの幾何的条件をスクロール上で判定する。
+
+[割線の端点からの Gysin 写像](../../sections/walsh_chordbrauer.tex) を経由すると、[Brauer 群の唯一の非零類](../../sections/walsh_chordbrauer_group.tex) の留数がこの被覆に一致する。
+[Walsh 成分に現れる二重切断の同型](../../sections/walsh_chordbrauer_class.tex) は無標識のアーベル圏の同値と有界導来同値の両方を判定する。実現範囲は別問題である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
