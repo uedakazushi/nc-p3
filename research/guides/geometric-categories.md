@@ -697,6 +697,14 @@ PY
 [一次項から二次項への線型同型](../../sections/cubic_incidence_theta_linear.tex) を誘導し、
 [反標準次数二の曲線を次数四の曲線に移す](../../sections/cubic_incidence_theta_curve.tex)。
 
+[反転で割った方向の曲線](../../sections/cubic_incidence_common.tex) は
+[三つの核に共通の正規化と交点対応](../../sections/cubic_incidence_common_graph.tex) を与え、
+[Veronese曲面と持上げ可能性](../../sections/cubic_incidence_common_plane.tex) が一致する。
+
+[双対同種写像の引戻し](../../sections/cubic_incidence_kernel.tex) と
+[共通の十二次因子の対分け](../../sections/cubic_incidence_kernel_glue.tex) から
+[正規化の交点対応に高々三圏](../../sections/cubic_incidence_kernel_class.tex) を得る。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
