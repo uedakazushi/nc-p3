@@ -418,6 +418,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。 局所式 xy=f では [滑らかな高々四枝と異なる四捩れの値](../../sections/walsh_suspension_colors.tex) を得る。 [例外集合の捩れで不分岐性を判定](../../sections/walsh_unramified_test.tex) でき、[リンクの二次ホモロジーに捩れがない全域](../../sections/walsh_unramified_abstract.tex) では抽象中心と不分岐生成元が圏を分類する。 [枝を同時に分解](../../sections/walsh_chain.tex) して [小解消の鎖](../../sections/walsh_chain_resolution.tex) を得る。 [四捩れが枝の巡回順序を決め、間隔が単純の次元](../../sections/walsh_flag_weights.tex) になる。 [全枝の同時分解が局所代数の持上げの必要十分条件](../../sections/walsh_flaglift_order.tex) となる。 [局所の最大節点数の閉包](../../sections/walsh_deltalocus_nodes.tex) は滑らかで余次元は節点数に等しい。
 
+孤立特異点を持つ全 Walsh 中心で [滑らかな反標準切断を指定した形式変形](../../sections/walsh_sliceperiod_smooth.tex) は偏極 K3 の十九次元の変形に一致する。[不分岐群が非零](../../sections/walsh_sliceperiod_finite.tex) なら窓の全変形が Walsh に留まる。 全点が xy=f 型なら [中心の分解変形と窓の変形](../../sections/walsh_patch_inverse.tex) は Artin 底で往復する。
+
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 
 [分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。

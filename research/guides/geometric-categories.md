@@ -5175,6 +5175,10 @@ PY
 
 [枝を延ばす障害の長さ](../../sections/walsh_deltalocus.tex) は節点数に等しい。[半普遍底の滑らかな部分空間](../../sections/walsh_deltalocus_base.tex) は [最大節点数の軌跡の被約閉包](../../sections/walsh_deltalocus_nodes.tex) であり、その Artin 点がちょうど局所代数の延びる変形である。
 
+[滑らかな反標準切断と窓の接写像](../../sections/walsh_sliceperiod.tex) から [全中心を保つ変形と偏極 K3 の形式変形](../../sections/walsh_sliceperiod_smooth.tex) を同定する。[不分岐類の非消滅](../../sections/walsh_sliceperiod_finite.tex) で安定群が有限となり、中心を保つ条件を外せる。
+
+[分解を保つ中心の変形上で代数層を貼る](../../sections/walsh_patch.tex) と、[経路と四周期の復元](../../sections/walsh_patch_paths.tex) により [特殊ファイバーを同定した変形の自然な全単射](../../sections/walsh_patch_inverse.tex) を得る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
