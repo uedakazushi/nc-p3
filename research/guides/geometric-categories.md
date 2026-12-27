@@ -8638,6 +8638,15 @@ PY
 [一尖点の圏と印を持つ種数二曲線](../../sections/plane_node_cuspmark_class.tex) の対応が得られる。
 [二つの四次元空間](../../sections/plane_node_cuspmark_spaces.tex) は有理である。
 
+[尖点を避ける十直線と二十本の切断](../../sections/plane_node_cusplines.tex) から
+[重み付き七直線の和](../../sections/plane_node_cusplines_seven.tex) を計算し、
+[直線の一部からも圏を復元](../../sections/plane_node_cusplines_class.tex) する。
+
+[十六本の極限](../../sections/plane_node_cusplimit.tex) と
+[重みを保つ候補](../../sections/plane_node_cusplimit_choices.tex) を
+[有限平坦性で実現](../../sections/plane_node_cusplimit_flat.tex) し、
+二枝が尖点へ合流する圏を決める。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
