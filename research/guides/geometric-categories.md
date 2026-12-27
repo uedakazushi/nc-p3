@@ -1441,6 +1441,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [自由軌道での接写像](../../sections/ore_spinpoint_free.tex) と
 [節点での双方向の接写像](../../sections/ore_spinpoint_node.tex) は全て同型となる。
 
+[点層による同値判定](../../sections/ore_spinfun.tex) を使い、
+[半スピン変換での像](../../sections/ore_spinfun_images.tex) が
+[異なる軌道では直交](../../sections/ore_spinfun_orthogonal.tex) することを得る。
+
+[双対数の指標が指定する拡大の成分](../../sections/ore_spinext.tex) を使って
+[全次数の比較](../../sections/ore_spinext_pair.tex) と
+[偶符号の同変導来圏からGale双対への同値](../../sections/ore_spinext_equivalence.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
