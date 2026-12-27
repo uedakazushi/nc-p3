@@ -1722,6 +1722,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [III型では印なしに圏を復元](../../sections/ore_outer_recovery.tex) でき、
 [調和条件でWalshも検出](../../sections/ore_outer_walsh.tex) できる。
 
+[同じ複比](../../sections/ore_parabolic.tex) で放物型まで
+[三次元アフィン空間](../../sections/ore_parabolic_quotient.tex) になり
+[残る一固定点と恒等の境界](../../sections/ore_parabolic_limit.tex) は四族である。
+
+[平行移動する二次式の有理楕円曲面](../../sections/ore_translation.tex) の
+[複比写像の分岐対](../../sections/ore_translation_class.tex) で復元し、
+[指定ファイバーを忘れた効果](../../sections/ore_translation_unmarked.tex) も分かる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
