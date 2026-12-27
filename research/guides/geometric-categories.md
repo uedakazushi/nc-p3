@@ -6558,6 +6558,14 @@ PY
 [モジュラー曲線の座標](../../sections/walsh_twinslevel_modular.tex) を与える。
 [二次式・判別式の検算](../../computations/verify_twins_exchange.py) では特殊化前に結果式を計算する。
 
+[割線の端点での消滅因子](../../sections/walsh_twinsresidual.tex) は加法で決まる。
+[残りの曲面](../../sections/walsh_twinsresidual_chord.tex) から
+[開集合の Euler 数 30](../../sections/walsh_twinsresidual_euler.tex) を得る。
+
+[Milnor 数の総和](../../sections/walsh_twinsnodes.tex) で
+[三十節点が全て](../../sections/walsh_twinsnodes_list.tex) と分かり、
+[中心と Brauer 類の自己同型群](../../sections/walsh_twinsnodes_group.tex) が決まる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
