@@ -4175,6 +4175,10 @@ PY
 
 [五次元のサイクルのノルム](../../sections/octad_prym.tex) は二束の差の負の三倍である。[一般の鉛筆で中間 Jacobi 多様体上の一点を巡回部分群に替えると中心が残る](../../sections/octad_prym_cyclic.tex)。[二倍と Brauer 剰余の二つの完全列](../../sections/octad_prym_residue.tex) で偶数位数の曖昧さを比較する。
 
+[反転と Walsh の交叉での中心の変形](../../sections/octad_smoothing.tex) を二つの単純対象の間の隅で測る。[順序を替えると交代部分が符号を変え](../../sections/octad_smoothing_skew.tex)、[特異曲線上の二捩れ束で捻った切断の平方](../../sections/octad_smoothing_square.tex) が中心の二次変分となる。
+
+[二移動の局所持上げ](../../sections/octad_normaltwist.tex) と [局所コホモロジーでの大域化](../../sections/octad_normaltwist_lift.tex) により [Walsh 内の法空間の射影化が特異楕円曲線のもう一つの鉛筆](../../sections/octad_normaltwist_normal.tex) になる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
