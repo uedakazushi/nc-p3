@@ -721,6 +721,14 @@ PY
 [三平面の置換による分岐の下限](../../sections/cubic_incidence_root_rank.tex) により
 [一つの鏡映から全 Weyl 群](../../sections/cubic_incidence_root_full.tex) を得る。
 
+[二つの分岐の和](../../sections/cubic_incidence_transitive.tex) を満たす
+[六分割の全生成群](../../sections/cubic_incidence_transitive_count.tex) を求め、
+[連結なら合流を含め三群](../../sections/cubic_incidence_transitive_group.tex) と示す。
+
+[対称な十点の一意性](../../sections/cubic_incidence_orbit.tex) により
+[連結な正規化の写像の全ファイバー](../../sections/cubic_incidence_orbit_inverse.tex) を求める。
+[種数一の等差条件と一対の印](../../sections/cubic_incidence_orbit_pair.tex) で核も分かる。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
