@@ -27,6 +27,10 @@
 * [有界導来同値の判定](../../sections/derived_all_components.tex) と [同値関手、整数移動と障害類](../../sections/geometric_stack.tex) では対象とする射が異なる。前者は全ての導来同値関手の記述までは与えない。
 * [次元一以下を除いた三角商と反標準移動の正冪](../../sections/octad_hartogs_inverse_class.tex) だけでも、全十七成分で元の無標識アーベル圏の同値類が決まる。[復元は合成を保つ](../../sections/octad_absfun_law.tex)。
 
+### 余次元一の圏と直線
+
+[捩れなし対象の持上げ](../../sections/divisor_line.tex) で [全成分の直線](../../sections/divisor_line_exists.tex) を構成する。[余次元一の心](../../sections/divisor_line_order.tex) からは移動の指定なしで階数と次数差が戻る。 [点の双対](../../sections/divisor_dual.tex) から [点だけを除いた拡大の有限性](../../sections/divisor_dual_ext.tex) が従う。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |

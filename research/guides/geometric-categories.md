@@ -2281,6 +2281,14 @@ for m in (0,1,3):
 PY
 ```
 
+## 余次元一までの圏を移動の指定なしに比較する
+
+[捩れなし対象の一意な持上げ](../../sections/divisor_line.tex) から [全十七成分に存在する直線](../../sections/divisor_line_exists.tex) を得る。
+階数二の任意の関係で成立し、二位置の直線の類で [商の順序付き群](../../sections/divisor_line_order.tex) が決まる。
+
+[次元零の両側の双対](../../sections/divisor_dual.tex) を三次に集中させる。
+[点だけを除いた第一拡大](../../sections/divisor_dual_ext.tex) は標的が標準対象間の核なら有限次元である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
