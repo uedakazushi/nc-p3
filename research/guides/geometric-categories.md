@@ -4083,6 +4083,10 @@ PY
 
 [全空間の正規性](../../sections/octad_fanopencil.tex) と[反標準写像](../../sections/octad_fanopencil_canonical.tex) から抽象多様体の鉛筆を読み、[基底曲線の吹上げで二重平面の平坦族を復元する](../../sections/octad_fanopencil_graph.tex)。位数二でのみこの吹上げはクレパントである。
 
+[三つの局所表示での反射的加群の射影性](../../sections/octad_order.tex) と[余次元一での極大性](../../sections/octad_order_higher.tex) から、[一般点の森田同値が二重平面上に延びる](../../sections/octad_order_lattice.tex)。節点と有理二重点を含む。
+
+[反射的加群の生成対象から心を構成](../../sections/octad_fanoclass.tex) し、[函数体上の二重平面とBrauer類](../../sections/octad_fanoclass_generic.tex)、さらに [抽象的なFano三次元多様体と一つのBrauer類](../../sections/octad_fanoclass_result.tex) による分類を得る。値域は構成の像。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
