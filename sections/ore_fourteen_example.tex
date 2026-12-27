@@ -1,0 +1,43 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{proposition}[十四圏を持つ曲面の存在]\label{prop:ore-fourteen-example}
+$Q=\{0,\infty\}$、$\Delta=\{1,\zeta,6\}$ とし、
+$\zeta$ を原始三乗根とする。このとき対応するK3曲面のPicard数は
+十六であり、前定理の十四の場合が実現する。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:ore-recognize-curve}の証明で現れた表示により
+\[
+                 C:\quad y^2=z(z^2-1)(z^2-\zeta)(z^2-6)
+\]
+を取る。この曲線と四次作用が指定の配置を与えることは
+$x=z^2$ と $y$ の四乗から直接分かり、階数を仮定しない。
+$\zeta\mapsto3$ となる十三の上の素点で七次式の根は全て相異なる。
+還元した曲線の $\mathbb F_{13^r}$ での点数は
+$r=1,2,3$ の順に $18,192,2298$ である。
+実際、右辺に二次指標を適用して $z$ について足した値が
+$4,22,100$ となる。二次、三次にはそれぞれ
+$u^2+3u+1,\ u^3+4u^2+1$ の剰余体を使った。
+前二つの証明での比の恒等式とこの計算は
+\path{computations/verify_ore_fourteen.py} で再現できる。
+
+よって一次コホモロジーのFrobenius多項式は
+Newtonの公式と双対性により
+\[
+               T^6+4T^5+19T^4+88T^3+247T^2+676T+2197 .
+\]
+三を法として第七円分多項式になり、三は七を法として位数六なので
+有理数上既約である。
+一方 $E:W^2=U^3-U$ の十三での跡は六だから固有値は
+$\beta=3\pm2\mathrm i$ である。
+標数零で $J(C)$ に $E$ と同種な因子があれば、
+有限拡大で定義された同種分解を良い還元に特殊化して、
+上の六次式の根 $\xi$ とある正整数 $m$ について
+$\xi^m=\beta^m$ を得る。
+$\beta/\bar\beta$ は $\mathbb Q(\mathrm i)$ の一の根でないから
+$\beta^m$ は非実であり $\mathbb Q(\mathrm i)\subset\mathbb Q(\xi)$ となる。
+従って $\xi/\beta$ の位数を $h$ とすると $\mathbb Q(\xi)$ は
+位数 $\operatorname{lcm}(4,h)$ の円分体である。
+しかし四の倍数のEuler関数は二または四の倍数であり、六にはならない。
+これで $E$ と同種な因子が排除され、
+定理\ref{thm:ore-gaussian-jump}と前定理で主張を得る。
+\end{proof}

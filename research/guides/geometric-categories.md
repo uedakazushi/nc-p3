@@ -1397,6 +1397,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [型 (1,2) の偏極からの唯一の持上げ](../../sections/ore_recognizetwo.tex) により [判別式 64 の K3 と別の K3 上の一指標](../../sections/ore_recognizetwo_twist.tex) を往復する。[純平方側と負側のそれぞれで抽象曲面一つ](../../sections/ore_recognizetwo_abelian.tex) が圏を決める。
 
+[階数 16 では五点配置の安定群が自明](../../sections/ore_eleven.tex) で、[全ての射影で六方向が分離](../../sections/ore_eleven_lines.tex) する。[十五の射影を割る互換と十一軌道](../../sections/ore_eleven_action.tex) が一般性なしで求まる。
+
+[十一鉛筆での三比](../../sections/ore_fourteen.tex) を比較すると [抽象 K3 に対応する圏は十二または十四](../../sections/ore_fourteen_count.tex) である。二点の比が原始三乗根となる場合の二圏を明示し、[実現例](../../sections/ore_fourteen_example.tex) と [点数・射影・母数の検算](../../computations/verify_ore_fourteen.py) を与える。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
