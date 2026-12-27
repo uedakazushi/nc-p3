@@ -4059,6 +4059,10 @@ PY
 
 [交換子の次数を下げる議論](../../sections/octad_filtered.tex) と [節点の平滑化](../../sections/octad_filtered_smoothing.tex) を合わせて [中心元を全て持ち上げる](../../sections/octad_filtered_finite.tex)。反標準環が中心上有限になるのは二束の差が有限位数のときに限る。
 
+[中心の二重平面](../../sections/octad_centralmodel.tex) に [曲面の心を与える有限代数](../../sections/octad_centralmodel_order.tex) と [商曲線への巡回被覆を記録するイデアル](../../sections/octad_centralmodel_ideal.tex) が載る。
+
+境界の [可逆両側イデアルを局所で一元にし](../../sections/octad_border.tex)、[滑らかな点では歪群環](../../sections/octad_border_regular.tex)、[節点では完備量子平面](../../sections/octad_border_node.tex) を得る。[中心の全特異点は境界と交わらない](../../sections/octad_border_result.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
