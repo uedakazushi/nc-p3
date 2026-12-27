@@ -4095,6 +4095,10 @@ PY
 
 [一般ファイバーからの上界](../../sections/octad_picbrauer.tex) を [八点の置換と Picard 群](../../sections/octad_picbrauer_lattice.tex) で評価する。[単純分岐で不分岐 Brauer 群全体が位数二](../../sections/octad_picbrauer_result.tex) となる。偶数位数で剰余と位数を固定しても二つの類が残る。
 
+[完全線型系上で中心の斉次係数を求め](../../sections/octad_linear.tex)、[境界を固定した重み付き射影空間](../../sections/octad_linear_weights.tex) に移す。[周期と Weyl 群による一般次数の下界](../../sections/octad_linear_degree.tex) は滑らかな楕円曲線で `288m⁷` となる。
+
+[次数の上界で基点を排除](../../sections/octad_weighted.tex) し、[長さ八の全因子の中心を E7 周期で求める](../../sections/octad_weighted_limits.tex)。[境界を保つ一般ファイバーの同型は全域に延びる](../../sections/octad_weighted_extension.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
