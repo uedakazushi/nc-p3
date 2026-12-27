@@ -38,6 +38,8 @@
 
 [斉次分数環](../../sections/divisor_fraction.tex) に [四次の基本類](../../sections/divisor_fraction_cycle.tex) が残る。 [異なる中心作用での消滅](../../sections/divisor_central.tex) と合わせ [四移動は一般点の中心を固定](../../sections/divisor_central_fix.tex) し、[超越次数三なら中心上有限](../../sections/divisor_central_size.tex) となる。 独立な二元がある場合も [一次の上界](../../sections/divisor_linear.tex)、[左右乗法](../../sections/divisor_linear_rank.tex)、[超越元の排除](../../sections/divisor_linear_transcendence.tex) を使える。 [直交冪等元の数](../../sections/divisor_orthogonal.tex) を抑えて [有限性](../../sections/divisor_orthogonal_finite.tex) を得る。 従って [中心の超越次数は 0、1、3](../../sections/divisor_pi.tex) であり、3 の場合は [三角商だけから復元](../../sections/divisor_pi_recover.tex) できる。
 
+[PI点の射影中心とBrauer類](../../sections/divisor_model.tex) を [整環の表示](../../sections/divisor_model_order.tex) と [台の次元](../../sections/divisor_model_support.tex) で調べる。 各素因子で格子は [射影的](../../sections/divisor_local.tex) かつ [自由](../../sections/divisor_local_free.tex) であり、[極大整環は共役](../../sections/divisor_local_maximal.tex) になる。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |

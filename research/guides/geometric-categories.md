@@ -2344,6 +2344,14 @@ PY
 3 は標準折り畳みの PI 性とも、何らかの周期での中心上の有限性とも同値である。
 [独立な二つの中心関数がある圏では三角商だけで分類](../../sections/divisor_pi_recover.tex) できる。
 
+### PI点の射影中心と一つのBrauer類
+
+[偏極を指定しない対](../../sections/divisor_model.tex) は無標識の圏から定まる。
+[零番隅の整環](../../sections/divisor_model_order.tex) を用いると、[次元と階数](../../sections/divisor_model_support.tex) は射影中心上の通常の意味を持つ。
+
+各素因子で [格子の射影性](../../sections/divisor_local.tex) と [全階数での自由性](../../sections/divisor_local_free.tex) を示す。
+[極大整環の共役](../../sections/divisor_local_maximal.tex) はこの自由性から直接従う。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
