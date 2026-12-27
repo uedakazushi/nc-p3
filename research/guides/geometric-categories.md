@@ -8671,6 +8671,14 @@ PY
 [Cayley三次曲面](../../sections/plane_node_cuspcayley_class.tex) を与え、
 [非同種のときは偏極も復元](../../sections/plane_node_cuspcayley_bare.tex) できる。
 
+[五点のうち三点の順序](../../sections/plane_node_cuspfive.tex) が負の圏を与え、
+[三次曲面の三座標](../../sections/plane_node_cuspfive_surface.tex) と
+[三成分の交叉](../../sections/plane_node_cuspfive_log.tex) を結ぶ。
+
+[四座標と三つの平方](../../sections/plane_node_cuspsquare.tex) から
+[三点の二乗と射影の一致](../../sections/plane_node_cuspsquare_map.tex) を得る。
+[一般の二次曲線対に負の二十四圏、尖点の七十二圏](../../sections/plane_node_cuspsquare_degree.tex) が対応する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

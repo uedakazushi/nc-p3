@@ -527,6 +527,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 二次元の層では [二つのPrymともう一つの楕円商](../../sections/plane_node_cusptriple.tex) から [八次同種写像](../../sections/plane_node_cusptriple_kernel.tex) を得て、[第三の曲線でだけ加法拡大が分裂](../../sections/plane_node_cusptriple_split.tex) する。 [各二捩れの座標](../../sections/plane_node_cuspcayley.tex) が [Cayley三次曲面](../../sections/plane_node_cuspcayley_class.tex) 上の一点を与え、[三者が非同種なら主偏極も復元](../../sections/plane_node_cuspcayley_bare.tex) できる。
 
+[二色の五点で三点を順序付ける](../../sections/plane_node_cuspfive.tex) と負成分の族になり、[三座標](../../sections/plane_node_cuspfive_surface.tex) の一致が [三成分の交叉](../../sections/plane_node_cuspfive_log.tex) を検出する。 [四節点三次](../../sections/plane_node_cuspsquare.tex) からの [射影は三点の二乗](../../sections/plane_node_cuspsquare_map.tex) になり、[一般の二次曲線対に負の二十四圏、尖点の七十二圏](../../sections/plane_node_cuspsquare_degree.tex) が対応する。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
