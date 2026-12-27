@@ -7,7 +7,7 @@
 **全17既約成分のそれぞれについて、圏同値類と幾何的データの同型類との一対一対応を確立することです。**
 構造層・シフト・例外列を指定しないアーベル圏から復元し、特殊点と交叉を含めて逆構成を確かめます。
 
-[十七成分の一覧](research/guides/seventeen-geometries.md)と[往復の定理](sections/geometric_classification.tex)に全AS点での対応と交叉の比較をまとめました。[有界導来圏でも同じ分類になります](sections/derived_all_components.tex)。[七次の二点ほかの計算例](research/guides/geometric-categories.md)・[反転の二偏極と鉛筆](papers/reflection.tex)。
+[十七成分の一覧](research/guides/seventeen-geometries.md)・[全AS点の往復と交叉](sections/geometric_classification.tex)・[導来同値の判定](sections/derived_all_components.tex)・[七次ほかの計算例](research/guides/geometric-categories.md)・[反転の二偏極と鉛筆](papers/reflection.tex)・[変形論からの方針案](research/notes/deformation-strategy.md)。
 
 [Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転ノート](research/reflection.md)・[八点と次数2曲面の圏同値](papers/octads.tex)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
