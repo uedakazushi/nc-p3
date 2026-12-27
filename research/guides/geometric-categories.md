@@ -1357,6 +1357,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二対の交換と共役な二方向を持つ二次曲線](../../sections/ore_conjugate.tex) で圏に対応する六点配置を記述した。[十五の射影中心の比較](../../sections/ore_conjugate_open.tex) は `python3 computations/verify_ore_six.py` で再現できる。[同じ二重平面が二つの圏を与える](../../sections/ore_conjugate_partner.tex)。
 
+[判別形式の六文字の表示](../../sections/ore_fifteen.tex) と [鉛筆の安定群の像](../../sections/ore_fifteen_stabilizer.tex) から [自己同型を許して楕円鉛筆は高々十五](../../sections/ore_fifteen_bound.tex) となる。階数 16 で六直線が一般なら十五の射影中心で尽きる。
+
+[二根の比の負号付きの値と繊維倍率の交換](../../sections/ore_exchange.tex) が [非常に一般で抽象 K3 が一致する二圏](../../sections/ore_exchange_count.tex) を与える。[一般点と整超越格子による復元](../../sections/ore_exchange_hodge.tex) では相手に一般性を課さない。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
