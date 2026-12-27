@@ -4203,6 +4203,12 @@ PY
 [両側加群での切断](../../sections/octad_bimodule.tex) を比較すれば、任意の傾斜複体の
 [制限の自己射複体と単位](../../sections/octad_bimodule_cone.tex) が、Serre 関手から定まる。
 
+[相対的な乗法の比較](../../sections/octad_multiply.tex) では、単位を固定するため、単位の錐の導来テンソル冪を使う。
+[反標準の場合](../../sections/octad_multiply_apply.tex) は負次数の消滅だけで高次の障害が全て消える。
+
+[曲面の導来圏から曲線への制限を復元](../../sections/octad_perfect.tex) する。
+[多重次数零の周期](../../sections/octad_perfect_period.tex) と代数群が残り、五つの根格子の型が導来同値で分離する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
