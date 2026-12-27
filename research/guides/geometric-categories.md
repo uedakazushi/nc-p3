@@ -5227,6 +5227,10 @@ PY
 
 [切断を取る有限射](../../sections/walsh_adeperiod.tex) と [周期から窓への有限全射](../../sections/walsh_adeperiod_lift.tex) を比較する。[特殊化を同定した切断付き窓の変形](../../sections/walsh_adeperiod_group.tex) では、印との交点が四の倍数である根の反射だけで先に割る。
 
+[切断上の恒等の上の直線束](../../sections/walsh_adeinertia.tex) は [印の安定群を反射で割った群](../../sections/walsh_adeinertia_action.tex) に対応する。[例外格子の飽和](../../sections/walsh_adeinertia_lattice.tex) により計算できる。
+
+滑らかな切断の [有限被覆の正規化](../../sections/walsh_adecover.tex) を取り、[表示付き窓の写像](../../sections/walsh_adecover_frame.tex) の像を求める。[全有理二重点域での幾何学的商](../../sections/walsh_adecover_quotient.tex) は三条件の開部分である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
