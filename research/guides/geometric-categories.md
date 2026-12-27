@@ -6413,6 +6413,14 @@ PY
 [同じ二捩れ](../../sections/walsh_gaussian_brauer_pair.tex) である。
 [中間Jacobianの三つの印](../../sections/walsh_gaussian_brauer_mark.tex) が二圏を分ける。
 
+[三つのノルムのうち二つ](../../sections/walsh_gaussian_limit.tex) が
+[接触する五点の線型系](../../sections/walsh_gaussian_limit_divisor.tex) に沿い、
+[横断 A₁ から A₃ へ特殊化](../../sections/walsh_gaussian_limit_arc.tex) する。
+
+[二枝の正規化](../../sections/walsh_gaussian_norm.tex) を比べる。
+[平方写像で与える法方向](../../sections/walsh_gaussian_norm_direction.tex) は交わらず、
+[四次単数による交換](../../sections/walsh_gaussian_norm_quotient.tex) で二枝が同一視される。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
