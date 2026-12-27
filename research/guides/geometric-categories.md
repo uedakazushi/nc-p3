@@ -745,6 +745,14 @@ PY
 [組紐の作用](../../sections/cubic_four_hurwitz_braid.tex) から
 [変曲点の写像による復元](../../sections/cubic_four_hurwitz_inverse.tex) を得る。
 
+[相対ホモロジー上の捻り](../../sections/cubic_four_division.tex) を使い、
+[差の三等分](../../sections/cubic_four_division_natural.tex) から
+[三捩れでない点を持つ楕円曲線](../../sections/cubic_four_division_point.tex) を得る。
+
+[臨界多項式](../../sections/cubic_four_square.tex) を平方と立方の和にし、
+[有限点の公式](../../sections/cubic_four_square_inverse.tex) と
+[二捩れでの復元](../../sections/cubic_four_square_infinity.tex) を与える。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
