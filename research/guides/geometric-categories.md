@@ -6421,6 +6421,14 @@ PY
 [平方写像で与える法方向](../../sections/walsh_gaussian_norm_direction.tex) は交わらず、
 [四次単数による交換](../../sections/walsh_gaussian_norm_quotient.tex) で二枝が同一視される。
 
+五鎖の [貼合せ](../../sections/walsh_gaussian_mirror.tex) から
+[二移動](../../sections/walsh_gaussian_mirror_shift.tex) と
+[二種類の反対窓](../../sections/walsh_gaussian_mirror_even.tex) に対応する互換が分かる。
+
+[四元群の作用](../../sections/walsh_gaussian_fixed.tex) で
+[二つの十次元の固定部分](../../sections/walsh_gaussian_fixed_split.tex) が交わり、
+[一般切断の節点数](../../sections/walsh_gaussian_fixed_degree.tex) が五から十になる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
