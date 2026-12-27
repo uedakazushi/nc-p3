@@ -1638,6 +1638,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [全双有理群](../../sections/ore_igcanonical_group.tex) と
 [種数二の被覆](../../sections/ore_igcanonical_field.tex) が戻る。
 
+[十五の二次中間被覆](../../sections/ore_igpic.tex) と
+[Legendre曲線の二次捩り](../../sections/ore_igpic_twist.tex) で
+[開部の有理Picard群が消える](../../sections/ore_igpic_vanish.tex)。
+
+[構造層](../../sections/ore_ighodge.tex) と
+[Euler数164](../../sections/ore_ighodge_euler.tex) から
+[境界の全関係とHodge数](../../sections/ore_ighodge_boundary.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
