@@ -2378,6 +2378,11 @@ PY
 各素因子で [両側分数イデアル](../../sections/divisor_ramify.tex) は根基の冪に限る。
 [分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) から [指数で分母を許す因子の整数移動](../../sections/divisor_ramify_degree.tex) が得られる。
 
+[二位置での跡の符号](../../sections/divisor_serre.tex) を比較し、全AS点で [心の自然変換環が標準四周期の中心](../../sections/divisor_serre_center.tex) であることを示す。四周期性も結論である。
+
+[Serre関手を与える両側格子](../../sections/divisor_log.tex) を跡双対で計算する。
+[分岐付き反標準体積](../../sections/divisor_log_volume.tex) は斜体の次数を `s` として `64/s²` であり、[分岐付き反標準環](../../sections/divisor_log_ring.tex) は標準四周期の中心に一致する。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

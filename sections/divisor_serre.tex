@@ -1,0 +1,64 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{Serre関手の矢への作用と中心環}
+\label{sec:divisor-serre}
+
+分岐から反標準環を計算するには、Serre関手の作用を
+対象の対応だけでなく矢ごとに標準四周期と比較する必要がある。
+ここだけはPI性を使わず全AS点で計算する。
+$\mathbb S[-3]$ を $\tau$、右自由加群を $U_i=e_i A$、
+その像を $P_i$ とする。矢の空間を $V_i=A_{i,i+1}$ とする。
+
+\begin{lemma}[隣接二位置の跡の比較]\label{lem:divisor-serre}
+標準Frobenius四周期の座標で $V_i$ と $V_{i+4}$ を同定する。
+$\operatorname{Ext}^3(P_i,P_{i+5})$ に対し
+\[
+   V_i \longrightarrow\operatorname{Ext}^3(P_i,P_{i+5})^*,
+   \qquad
+   V_{i+4} \longrightarrow\operatorname{Ext}^3(P_i,P_{i+5})^*
+\]
+をそれぞれ前合成と後合成によって作る。
+値はそれぞれ $\operatorname{Ext}^3(P_{i+1},P_{i+5})$ と
+$\operatorname{Ext}^3(P_i,P_{i+4})$ の非零な跡で測る。
+この二つは同一の射影同型を与える。
+\end{lemma}
+\begin{proof}
+$M=U_i/(U_i)_{\ge i+2}$ とし、$M_i=\mathbb C,\ M_{i+1}=V_i$ とする。
+別稿 \path{papers/elliptic-equivalences.tex} の \path{lem:duality} の証明の
+切断の計算で、$j=i+4,i+5$ に対し
+\[
+          \operatorname{Ext}^3(P_i,P_j)
+                \simeq \operatorname{Ext}^4_{\rm gr}(M,U_j)
+\]
+である。実際、切断をさらに高くしたときに加わる組成因子は
+$j-4$ の位置を持たず、AS双対性で遷移は既に同型である。
+この同定は後合成に自然で、前合成の矢 $u\in V_i$ には
+$i+1$ の単純加群から $M$ への $u$ による包含
+（$u=0$ なら零射）が対応する。
+
+$M$ を両側Koszul解消に掛けると、長さ $a$ の射影項は
+$\bigoplus_{p=i,i+1}M_p\otimes W_{p,a}\otimes U_{p+a}$ である。
+ここで $W_{p,a}$ はKoszul交差空間で、最終生成元は $w_p$ とする。
+これは命題\ref{prop:divisor-fraction-cycle}の局所化前の解消を
+添字で開いたものである。片側では射影加群の分裂解消なので
+テンソル後も完全である。
+$U_{i+5}$ への射を取ると、次数四の項は $V_i^*$、次数三の項は零である。
+前合成はこの $\lambda\in V_i^*$ の $u$ での評価である。
+
+$U_{i+4}$ への射を取ると、次数四の項は
+$\mathbb C\oplus(V_i^*\otimes V_{i+4})$、
+次数三の項は $(V_i\otimes W_{i+1,3})^*$ となる。
+$w_i=\sum_a u_a\otimes t_a$ と基底で書けば、巡回回転により
+$w_{i+1}=\sum_a t_a\otimes u_a$ である。
+従って次数三の汎関数 $f$ の境界は
+\[
+    \left(\sum_a f(u_a\otimes t_a),\
+                 u\longmapsto\sum_a f(u\otimes t_a)\,u_a\right)
+\]
+である。二項の符号は長さ四で同符号となる。
+第一成分は第二成分の跡であり、第二成分は全行列を動く。
+従って $v\in V_{i+4}$ の後合成で得る $(0,\lambda\otimes v)$ は
+余核で $(-\lambda(v),0)$ に等しい。非零跡の選択による倍率を除いて
+二つの対合が一致した。
+\end{proof}
+
+\input{../sections/divisor_serre_center}

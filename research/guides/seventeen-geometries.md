@@ -42,7 +42,7 @@
 
 逆向きには [単純対象の拡大](../../sections/divisor_space.tex) から [射影中心の構造層](../../sections/divisor_space_sheaf.tex) と [関数体の類](../../sections/divisor_space_class.tex) が戻る。 [格子の四項](../../sections/divisor_helix.tex) から [周期三と四](../../sections/divisor_helix_step.tex)、[三次の増大](../../sections/divisor_helix_cubic.tex) で重複度が決まる。 [高次消滅](../../sections/divisor_realize.tex) と [左右の解消](../../sections/divisor_realize_as.tex) が [対の実現に必要十分な条件](../../sections/divisor_realize_pair.tex) を与える。 [極値格子の一意性](../../sections/divisor_intrinsic.tex) によって [格子の選択も除ける](../../sections/divisor_intrinsic_test.tex)。
 
-射影中心では [Weil 因子が整数移動](../../sections/divisor_picard.tex) を与える。[因子類群の捩れ](../../sections/divisor_picard_size.tex) は有限で、[Picard 群は無限巡回](../../sections/divisor_picard_line.tex) となる。 [根基の冪](../../sections/divisor_ramify.tex) で [分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) を記述し、[指数で割った移動量](../../sections/divisor_ramify_degree.tex) も整数になる。
+射影中心では [Weil 因子が整数移動](../../sections/divisor_picard.tex) を与える。[因子類群の捩れ](../../sections/divisor_picard_size.tex) は有限で、[Picard 群は無限巡回](../../sections/divisor_picard_line.tex) となる。 [根基の冪](../../sections/divisor_ramify.tex) で [分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) を記述し、[指数で割った移動量](../../sections/divisor_ramify_degree.tex) も整数になる。 [跡の符号](../../sections/divisor_serre.tex) を揃えると [心の反標準環が標準四周期の中心](../../sections/divisor_serre_center.tex) となる。 [標準両側格子](../../sections/divisor_log.tex) から分岐付き反標準類の [豊富性と体積](../../sections/divisor_log_volume.tex)、[切断環](../../sections/divisor_log_ring.tex) が決まる。
 
 ## 十七成分の評価
 
