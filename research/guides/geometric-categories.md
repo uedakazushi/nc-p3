@@ -4027,6 +4027,10 @@ PY
 
 [相対射の代数と各点への制限](../../sections/octad_sheaf.tex)、[有界連接加群による相対的な同値](../../sections/octad_sheaf_equivalence.tex)、[特異ファイバーへの制限の厚い生成](../../sections/octad_sheaf_special.tex) を区別する。
 
+[有限射の双対性で第二の四矢を取り出し](../../sections/octad_rotation.tex)、[曲線の成分を変異して第二の偏極の評価を得る](../../sections/octad_rotation_gluing.tex)。[Gale双対の底上の同値](../../sections/octad_rotation_equivalence.tex) は重複したファイバーでも成立する。
+
+[曲線の両側の変異を球面捻りで比較](../../sections/octad_spherical.tex) すると、[共通商の心には対角イデアルの変換による起点の移動](../../sections/octad_spherical_diagonal.tex)、[三次元の圏には全標準対象の一歩の移動](../../sections/octad_spherical_helix.tex) を得る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
