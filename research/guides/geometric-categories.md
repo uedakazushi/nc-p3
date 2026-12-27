@@ -1738,6 +1738,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [有理曲面と反標準曲線](../../sections/ore_parapair_class.tex) または
 [印のないII型](../../sections/ore_parapair_glue.tex) で分類できる。
 
+[二切断の一致と星型の位置](../../sections/ore_parathird.tex) を取り、
+[二重曲線の二つの分岐](../../sections/ore_parathird_resolve.tex) を使って
+[三面のIII型退化](../../sections/ore_parathird_model.tex) を構成する。
+
+[自己交点からの区別](../../sections/ore_paracap.tex) により
+[印を付けない一つの有理曲面](../../sections/ore_paracap_surface.tex) で放物型を復元し、
+[三面と四面](../../sections/ore_paracap_union.tex) で二つのIII型を分ける。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
