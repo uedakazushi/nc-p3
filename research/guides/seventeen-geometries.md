@@ -116,6 +116,8 @@
 
 [判別形式の三点集合](../../sections/divisor_three.tex) への [豊富錐の安定群の作用](../../sections/divisor_three_cone.tex) がある。 [二成分の半和](../../sections/divisor_threecuts.tex) と [配置の安定群](../../sections/divisor_threecuts_stabilizer.tex) によって、[各辺はちょうど三つの切断軌道を持つ](../../sections/divisor_threecuts_degree.tex)。 [同種写像の核の三つの非零元](../../sections/divisor_pairmark.tex) から、[Weierstrass 点の一対を印とする分類](../../sections/divisor_pairmark_category.tex) が得られる。 [四つの量子側の格子の分裂](../../sections/divisor_pairlift.tex) で [印の二点を交換](../../sections/divisor_pairlift_mark.tex) すれば、[二曲面から元の切断を復元](../../sections/divisor_pairlift_inverse.tex) できる。
 
+[十二点の安定群](../../sections/divisor_symaction.tex) は [滑らかな四次 K3 曲面のシンプレクティック作用](../../sections/divisor_symaction_cover.tex) から得られる。 [例外鎖での制限](../../sections/divisor_link.tex) と [持上げの符号](../../sections/divisor_link_table.tex) が Brauer 類の計算を与える。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
