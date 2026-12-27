@@ -388,6 +388,11 @@ PY
 Schur 補行列の対称部分を消して交代部分を測る。例は二次まで消え、三次に初めて非零になる。
 局所的な階数条件の計算であり、この特別な例自体を滑らかな K3 や圏の族に使う必要はない。
 
+## S(2,3) と L(1,1,1,1) の交叉における実乗法
+
+七次成分の二節点で現れた偏極の鉛筆を、平面七点の対数型の交叉に用いる。
+圏を復元する標識は、この交叉での二色の点配置から取る。
+
 [自己双対性の格子条件](../../sections/septic_two_real.tex) と
 [固定領域の次元](../../sections/septic_two_real_dimension.tex) により
 [二次元成分を実乗法で特徴付ける](../../sections/septic_two_real_criterion.tex)。
@@ -443,6 +448,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [実乗法の格子の飽和](../../sections/septic_two_maximum.tex) と
 [偏極自己同型群](../../sections/septic_two_maximum_group.tex) から
 [同じ種数二曲線に対応する圏の最良上限四](../../sections/septic_two_maximum_model.tex) を得る。
+
+[三つの平方根で生成する全自己準同型環](../../sections/septic_two_unique.tex) と
+[イデアル類を移す平方根の差](../../sections/septic_two_unique_ideal.tex) から
+[四圏の共通曲線の一意性](../../sections/septic_two_unique_curve.tex) を得る。
+
+[四捩れのグラフによる自己積の商](../../sections/septic_two_minimal.tex) と
+[次数四の四つの楕円商](../../sections/septic_two_minimal_maps.tex) を用いて
+[共通曲線から戻る四つの圏を区別する](../../sections/septic_two_minimal_four.tex)。
 
 ## 七次成分
 
