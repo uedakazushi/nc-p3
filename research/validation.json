@@ -1,33 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-27",
-  "mathematical_version": 3589,
+  "mathematical_version": 3590,
   "organization_revision": 7,
-  "scope": "直線の任意の射影曲線が張る第一拡大は余次元一の心で無限次元になる。点を除いた拡大との比較により、移動を指定しない同値の下で二次の数値が一定となる。",
+  "scope": "階数一の核のモナドを有界にし、全十七成分で余次元一の無標識なアーベル圏から元の圏と同値を自然同型まで含めて復元した。反標準移動も指定しない。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "直線の任意の射影曲線が張る第一拡大は余次元一の心で無限次元になる。点を除いた拡大との比較により、移動を指定しない同値の下で二次の数値が一定となる。",
+    "note": "階数一の核のモナドを有界にし、全十七成分で余次元一の無標識なアーベル圏から元の圏と同値を自然同型まで含めて復元した。反標準移動も指定しない。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/divisor_span.tex:lem:divisor-span",
-      "sections/divisor_span_infinite.tex:thm:divisor-span-infinite",
-      "sections/divisor_defect.tex:lem:divisor-defect",
-      "sections/divisor_defect_constant.tex:thm:divisor-defect-constant"
+      "sections/divisor_monad.tex:lem:divisor-monad",
+      "sections/divisor_monad_gap.tex:lem:divisor-monad-gap",
+      "sections/divisor_monad_bounded.tex:thm:divisor-monad-bounded",
+      "sections/divisor_class.tex:lem:divisor-class",
+      "sections/divisor_class_growth.tex:prop:divisor-class-growth",
+      "sections/divisor_class_equivalence.tex:thm:divisor-class-equivalence"
     ],
-    "checked": "関係の直線の負の符号、定階数行列による持上げ、共通部分での拡大の線型結合と一意延長を点検した。核への一意延長、二次差分の符号、点を除いた第一拡大への因子分解、両方向無限の整数列の凹性を点検した。",
-    "limits": "全十七成分の各位置での階数二の関係の軌跡に含まれる任意の整射影曲線。全十七成分で移動を指定しない余次元一の心の同値。二次数値の一定性まで。独立監査なし。"
+    "checked": "濾過から選ばれる項の数、切れ目の左右の完全性、低い複体への拡大の消滅、両側の端の等号を点検した。全射の開条件の安定、四位置での生成、異なる二対象のEuler数の一次項、高次拡大の一様な上界、自然同型の全射による一意性を点検した。",
+    "limits": "全十七成分で標準対象の有限和の間の射の核となる階数一対象。全十七成分の複素線型アーベル圏同値と自然同型。曲線と点を全て除いた商の心に標識は不要。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Tautological negative line of relations, constant rank families of linear maps on an integral projective curve, Yoneda extensions and extension of morphisms to standards. Reflexive lifting, first extensions in two successive Serre quotients, the Hilbert polynomial and nonnegative concave sequences indexed by all integers. No independent audit."
+      "The monad and dominance inequality for torsion free rank one kernels, cancellation in a complex of standards and unique extension into a kernel across dimension at most one. Noetherian stabilization of increasing open loci for the graded sections, Koszul generation, Euler polynomial, uniform bounds for higher extensions and extension from standard presentations. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +631,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of divisor_span, divisor_span_infinite, divisor_defect, divisor_defect_constant.",
+    "scope": "Plan and integrated sectional checks of divisor_monad, divisor_monad_gap, divisor_monad_bounded, divisor_class, divisor_class_growth, divisor_class_equivalence.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3576 (1016b5cf7), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8517 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 10137,
-    "current_description": "既存10133件と証明資産を保持。主稿に余次元一の第一拡大と直線の移送を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 10143,
+    "current_description": "既存10137件と証明資産を保持。主稿に十七成分の余次元一の無標識なアーベル圏と同値の復元を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2888,8 @@
       ]
     },
     "after": {
-      "nodes": 13292,
-      "edges": 40690,
+      "nodes": 13298,
+      "edges": 40711,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2923,20 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:divisor-span",
-        "thm:divisor-span-infinite",
-        "lem:divisor-defect",
-        "thm:divisor-defect-constant"
+        "lem:divisor-monad",
+        "lem:divisor-monad-gap",
+        "thm:divisor-monad-bounded",
+        "lem:divisor-class",
+        "prop:divisor-class-growth",
+        "thm:divisor-class-equivalence"
       ],
       "sizes": [
+        1701,
         1714,
         1715,
-        1853,
-        1858
+        1716,
+        1717,
+        2292
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,27 +2997,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3589,
+    "version": 3590,
     "results": [
       {
-        "command": "sections/divisor_span*.tex",
+        "command": "sections/divisor_monad*.tex",
         "result": "PASS",
-        "scope": "Verified the inverse scaling of extension classes, local regularity using a single presentation, finite intersections in the Serre kernel and recovery of the containment from lifted middle term maps. No independent audit."
+        "scope": "Checked the two threshold counts with equality allowed, the positions of the middle cohomology in the filtration, exactness on the lower side and the split extension needed on the upper side. No independent audit."
       },
       {
-        "command": "sections/divisor_defect*.tex",
+        "command": "sections/divisor_class*.tex",
         "result": "PASS",
-        "scope": "Checked unique extension into the kernel of the lifted matrix, the factor one half and sign in the second difference, and the finite dimensional contradiction on a whole relation curve. No independent audit."
+        "scope": "Checked positivity and cancellation in the Euler calculation, the translation used only to normalize each second object, the uniform constant and naturality both before and after passage to the quotient. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1714, 1715, 1853, 1858 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 6 additional closures of sizes 1701, 1714, 1715, 1716, 1717, 2292 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 6 external labels and 8-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 10 external labels and 9-page extract with 8 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

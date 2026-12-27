@@ -25,11 +25,12 @@
 * [閉じた部分族の比較](../../sections/geometric_dictionary_subsets.tex) には、一般型曲面と種数 181 の曲線のモジュライ空間を使える。対応する既約成分の次元差は 153 で、閉包に含まれる圏から元の部分族が復元される。モジュライ空間への包含を残す。
 * [十七次元多様体への埋込み](seventeen-geometries.md#非可換射影三空間の導来圏の埋込み) では起点を保つ圏と多様体の変形が一致する。[二束を交換するフロップ](seventeen-geometries.md#二束の交換とフロップ) で逆向きの圏も比較できる。
 * [有界導来同値の判定](../../sections/derived_all_components.tex) と [同値関手、整数移動と障害類](../../sections/geometric_stack.tex) では対象とする射が異なる。前者は全ての導来同値関手の記述までは与えない。
+* [曲線と点を全て除いたアーベル圏](../../sections/divisor_class_equivalence.tex) には移動も階数も指定しなくてよい。元の圏の同値とその間の自然同型がそのまま戻る。
 * [次元一以下を除いた三角商と反標準移動の正冪](../../sections/octad_hartogs_inverse_class.tex) だけでも、全十七成分で元の無標識アーベル圏の同値類が決まる。[復元は合成を保つ](../../sections/octad_absfun_law.tex)。
 
 ### 余次元一の圏と直線
 
-[捩れなし対象の持上げ](../../sections/divisor_line.tex) で [全成分の直線](../../sections/divisor_line_exists.tex) を構成する。[余次元一の心](../../sections/divisor_line_order.tex) からは移動の指定なしで階数と次数差が戻る。 [点の双対](../../sections/divisor_dual.tex) から [点だけを除いた拡大の有限性](../../sections/divisor_dual_ext.tex) が従う。 [関係の射影曲線](../../sections/divisor_span.tex) を動かすと [余次元一の拡大は無限次元](../../sections/divisor_span_infinite.tex) となる。 [直線の一次係数](../../sections/divisor_defect.tex) が保たれ、[二次の数値が一定](../../sections/divisor_defect_constant.tex) となる。
+[捩れなし対象の持上げ](../../sections/divisor_line.tex) で [全成分の直線](../../sections/divisor_line_exists.tex) を構成する。[余次元一の心](../../sections/divisor_line_order.tex) からは移動の指定なしで階数と次数差が戻る。 [点の双対](../../sections/divisor_dual.tex) から [点だけを除いた拡大の有限性](../../sections/divisor_dual_ext.tex) が従う。 [関係の射影曲線](../../sections/divisor_span.tex) を動かすと [余次元一の拡大は無限次元](../../sections/divisor_span_infinite.tex) となる。 [直線の一次係数](../../sections/divisor_defect.tex) が保たれ、[二次の数値が一定](../../sections/divisor_defect_constant.tex) となる。 [項数](../../sections/divisor_monad.tex) と [次数の分離](../../sections/divisor_monad_gap.tex) から [モナドの一様有界性](../../sections/divisor_monad_bounded.tex) を得る。 [生成](../../sections/divisor_class.tex) と [射の一様な上界](../../sections/divisor_class_growth.tex) によって [移動の指定なしで元の圏と同値を復元](../../sections/divisor_class_equivalence.tex) できる。
 
 ## 十七成分の評価
 

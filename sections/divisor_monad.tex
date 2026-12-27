@@ -1,0 +1,66 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{階数一の核のモナドの有界性}
+\label{sec:divisor-monad}
+
+一つの $\mathcal C$ において、標準対象の有限和の間の射の核で
+階数一の $Y$ を考える。$d=d(Y),\ e=e(Y)$ と置く。
+定理\ref{thm:derived-bidual-bound}の証明のモナド
+\[
+           U\xrightarrow{\alpha}V\xrightarrow{\beta} W
+\]
+を取る。$\alpha$ は単射、$\beta$ は全射、中間のコホモロジーが
+$Y$ である。各項は $\mathcal O(a)=P_{-a}$ の有限和である。
+同じ次数の間で非零の成分があれば、行と列の操作でその恒等成分を
+直和因子として消しておく。従って残る非零成分は必ず次数を増す。
+$B$ は $V$ の次数の多重集合、
+$\Lambda$ は $U,W$ の次数に $d$ を一つ加えた多重集合とする。
+以下 $x_+=\max(x,0)$ と書き、各整数 $q$ に対して
+\[
+      h(q)=\sum_{\lambda\in\Lambda}(\lambda-q)_+
+                        -\sum_{b\in B}(b-q)_+
+\]
+と定める。二つの多重集合の大きさと総和は等しい。
+
+\begin{lemma}[各端の項数の上界]\label{lem:divisor-monad}
+$h(q)$ は非負で $\sum_q h(q)=e$ となる。
+$U,W$ における $\mathcal O(q)$ の個数を $u_q,w_q$ とすると
+\[
+                       u_q\le h(q+1),\qquad
+                       w_q\le h(q-1)
+\]
+である。従って三項の階数はそれぞれ $e,2e+1,e$ 以下である。
+\end{lemma}
+\begin{proof}
+$0\subset U\subset\ker\beta\subset V$ を
+$U,W$ の次数の高い順に直和因子で細分する。
+$V$ の部分対象 $S$ をこの濾過と交わらせる。
+非零な商は階数一で、対応する因子の次数以下の次数を持つ。
+これは $Y$ も捩れなし階数一であるためである。
+非零な商がある位置を $\Lambda$ の中で選ばれた位置とする。
+その個数は $r(S)$ で次数の和は $d(S)$ 以上である。
+
+$S=V_{>q}$ または $V_{\ge q}$ を対応する直和とすると、
+いずれも $d(S)-q r(S)=\sum_{b\in B}(b-q)_+$ である。
+従って選ばれなかった $\lambda>q$ の $\lambda-q$ の和と
+選ばれた $\lambda<q$ の $q-\lambda$ の和を足したものは
+$h(q)$ 以下である。特に $h(q)\ge0$ となる。
+十分小さい下限から $q$ を足し合わせると一次以下が相殺し、
+$\sum h(q)=(\sum\lambda^2-\sum b^2)/2=e$ である。
+
+さらに $S=V_{>q}$ は $\alpha(U_{\ge q})$ を含むから
+$U$ の次数 $q$ の位置は全て選ばれる。
+選ばれなかった $\lambda>q$ は高々 $h(q)$ 個であり、
+\[
+  u_q\le \#B_{>q}-\#\Lambda_{>q}+h(q)=h(q+1)
+\]
+を得る。一方、$S=V_{\ge q}$ の像は $W_{>q}$ に入るから、
+$W$ の次数 $q$ の位置は全て選ばれない。
+選ばれた $\lambda<q$ は高々 $h(q)$ 個なので
+\[
+  w_q\le\#\Lambda_{\ge q}-\#B_{\ge q}+h(q)=h(q-1)
+\]
+となる。これで項数の主張も従う。
+\end{proof}
+
+\input{../sections/divisor_monad_gap}
+\input{../sections/divisor_monad_bounded}
