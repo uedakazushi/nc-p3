@@ -1524,6 +1524,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [三次元の族の一般点での八圏](../../sections/ore_eightclasses_count.tex)、
 [反転の四角形との次数八の関係](../../sections/ore_eightclasses_reflection.tex) を得た。
 
+[直線上の片方だけの交換](../../sections/ore_dihedral.tex) と
+[二重六直線を保つ二辺の交換](../../sections/ore_dihedral_swap.tex) が
+[八圏の二面体群によるGalois被覆](../../sections/ore_dihedral_galois.tex) を与える。
+
+[二十七直線には位数128の部分群](../../sections/ore_dihedralweyl.tex) が作用し、
+[十六本の四分割](../../sections/ore_dihedralweyl_blocks.tex) によって
+[八圏上での左右の正則作用と位数16の核](../../sections/ore_dihedralweyl_image.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
