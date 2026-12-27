@@ -4055,6 +4055,10 @@ PY
 
 [反標準環の局所化](../../sections/octad_open.tex) の [随伴次数環は曲線の束で記述できる](../../sections/octad_open_grade.tex)。有限位数で中心上有限なら [中心の特異点は周期零の根系の各因子と一致する](../../sections/octad_open_complete.tex)。
 
+[無限位数では局所化の中心は体](../../sections/octad_symbol.tex) であり、[有限位数の随伴次数環の中心は商曲線の次数二の錐](../../sections/octad_symbol_cone.tex) である。滑らかな場合に [錐の負次数の二重導分と中心を消す導分](../../sections/octad_symbol_derivation.tex) を調べる。
+
+[交換子の次数を下げる議論](../../sections/octad_filtered.tex) と [節点の平滑化](../../sections/octad_filtered_smoothing.tex) を合わせて [中心元を全て持ち上げる](../../sections/octad_filtered_finite.tex)。反標準環が中心上有限になるのは二束の差が有限位数のときに限る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
