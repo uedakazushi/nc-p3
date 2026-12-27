@@ -2560,6 +2560,13 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [配置の安定群](../../sections/divisor_threecuts_stabilizer.tex) がその一点の安定群になる。
 従って [各Richelot辺が与える切断は三軌道](../../sections/divisor_threecuts_degree.tex) である。
 
+[三点は核の三つの非零元](../../sections/divisor_pairmark.tex) となる。
+[圏の反標準切断を二曲線と一つのWeierstrass点対で分類](../../sections/divisor_pairmark_category.tex) できる。
+
+量子成分で得た格子型の [四曲面は四分裂](../../sections/divisor_pairlift.tex) に対応する。
+[印の二点を交換して組にする](../../sections/divisor_pairlift_mark.tex) と、
+[二曲面からも元の切断を復元できる](../../sections/divisor_pairlift_inverse.tex)。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
