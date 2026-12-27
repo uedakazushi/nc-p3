@@ -2645,6 +2645,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [種数二曲線の二捩れ](../../sections/divisor_fourproduct_cuts.tex) を表す。
 [独立な交換は百三十九](../../sections/divisor_fourproduct_rank.tex) である。
 
+[六根の微分の平方根](../../sections/divisor_signs.tex) で
+[積の符号](../../sections/divisor_signs_choice.tex) をそろえると
+[三百六十類のモノドロミー全体](../../sections/divisor_signs_group.tex) が決まる。
+
+[六文字の置換の持上げは非分裂](../../sections/divisor_heisenberg.tex) である。
+[二次外積と符号の交換子](../../sections/divisor_heisenberg_exterior.tex) から
+[二倍のシータ系の平行移動群の正規化群](../../sections/divisor_heisenberg_theta.tex) が商として得られる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
