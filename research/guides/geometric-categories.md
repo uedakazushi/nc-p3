@@ -2636,6 +2636,15 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [十の抽象四次被覆と三百六十の七次の圏](../../sections/divisor_branched_count.tex) を得る。
 [印を動かす群](../../sections/divisor_branched_action.tex) は六文字対称群である。
 
+[二点の規格化](../../sections/divisor_binomial.tex) による
+[百八十の既約分岐因子](../../sections/divisor_binomial_orbit.tex) が
+[四十五の四辺形](../../sections/divisor_binomial_cycle.tex) を作る。
+[整数と有理式による再現](../../computations/verify_septic_six.py)。
+
+[四つの貼合せの積](../../sections/divisor_fourproduct.tex) は
+[種数二曲線の二捩れ](../../sections/divisor_fourproduct_cuts.tex) を表す。
+[独立な交換は百三十九](../../sections/divisor_fourproduct_rank.tex) である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

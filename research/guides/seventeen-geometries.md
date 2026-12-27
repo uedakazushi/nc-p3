@@ -130,6 +130,8 @@
 
 [商直線の特別な二点と周期](../../sections/divisor_septic.tex) で [二節点の七次の圏から切断への対応](../../sections/divisor_septic_inverse.tex) が決まる。[一般の四次被覆には三十六類](../../sections/divisor_septic_degree.tex) が対応する。 [十分一般の種数二曲線](../../sections/divisor_branched.tex) の上の [七次の圏は三百六十類](../../sections/divisor_branched_count.tex) で、[印付き正規化のモノドロミー](../../sections/divisor_branched_action.tex) は六文字対称群である。
 
+[貼合せの二項式](../../sections/divisor_binomial.tex) の [既約因子の軌道](../../sections/divisor_binomial_orbit.tex) は [四十五の四辺形](../../sections/divisor_binomial_cycle.tex) を与える。 [四つの積](../../sections/divisor_fourproduct.tex) と [曲線の二捩れの単射](../../sections/divisor_fourproduct_cuts.tex) により [独立な交換は百三十九](../../sections/divisor_fourproduct_rank.tex) と分かる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
