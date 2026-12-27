@@ -705,6 +705,14 @@ PY
 [共通の十二次因子の対分け](../../sections/cubic_incidence_kernel_glue.tex) から
 [正規化の交点対応に高々三圏](../../sections/cubic_incidence_kernel_class.tex) を得る。
 
+[交点対応の自己同型群](../../sections/cubic_incidence_symmetry.tex) から
+[零微分での圏の個数](../../sections/cubic_incidence_symmetry_zero.tex) と
+[特別な二曲線上の全因子](../../sections/cubic_incidence_symmetry_divisor.tex) を決定する。
+
+[順序のない三点とHodge線束](../../sections/cubic_incidence_moduli.tex) 上で
+[三圏を置換する対称群](../../sections/cubic_incidence_moduli_group.tex) は
+[重複する因子の両層](../../sections/cubic_incidence_moduli_square.tex) でも現れる。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
