@@ -4075,6 +4075,10 @@ PY
 
 [函数体の指定も復元](../../sections/octad_unlinear.tex) できる。[相対部分圏の局所化](../../sections/octad_unlinear_restrict.tex) により、[三次元の圏、底上の相対部分圏、一つの一般ファイバーの導来圏は同じ分類を与える](../../sections/octad_unlinear_theorem.tex)。
 
+[二頂点と両方の隅の曲線表示](../../sections/octad_fold.tex) に、[複数の中心元の同時持上げ](../../sections/octad_fold_lift.tex) を適用する。[中心は重複を許す全ての一次切断と可換](../../sections/octad_fold_reduction.tex) である。
+
+[三次元の中心は重み付き二重被覆](../../sections/octad_threecenter.tex) で、[一般点の可除代数の指数は位数の二倍](../../sections/octad_threecenter_division.tex) になる。[有限代数の層による表示と無標識の圏からの復元](../../sections/octad_threecenter_sheaf.tex) は二つの頂点で同じ Brauer 類を与える。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
