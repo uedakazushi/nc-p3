@@ -1549,6 +1549,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [十六枚の群はW(D5)](../../sections/ore_markforget_monodromy.tex) となる。
 [分岐値上の印は尖点](../../sections/ore_markforget_cusp.tex) を与える。
 
+[持上げによる固定点の選択](../../sections/ore_markedsix.tex) で
+[二次錐の稠密開集合と順序付き六点、生じる種数二曲線](../../sections/ore_markedsix_bijection.tex) が一対一になる。
+[三つの複比と逆公式](../../sections/ore_markedsix_ratios.tex) を得た。
+
+[二生成元の六文字表示](../../sections/ore_eventheta.tex) は
+[二つの偶シータ標数の安定群](../../sections/ore_eventheta_pairs.tex) を与える。
+[指定なしの三次曲面の族と種数二の二標数のモジュライが双有理](../../sections/ore_eventheta_cubic.tex) になる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
