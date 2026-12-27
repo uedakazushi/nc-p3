@@ -36,7 +36,7 @@
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
 | [E(3)](seventeen-geometries.md#例外成分の境界) | 0、例外稠密軌道と一母数族を含む境界 | 周期1。[有理正規曲線、平面、中央で全域](../../sections/exceptional_curves.tex) | ねじれ三次と切断、種数一・二の曲線、平面と中心的な境界。異なる成分からの退化を比較 | 中。例外軌道からの特殊化 |
-| [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | 偏極 K3 から逆構成。[三十節点の成分での孤立中心と向き](../../sections/walsh_severiclass_pair.tex)。非孤立中心への延長と成分の識別が課題 | 高。捻った導来圏と周期写像 |
+| [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | [有理二重点切断は偏極 K3 と印の Weyl 軌道](../../sections/walsh_adeinverse_class.tex)。[三十節点の成分での孤立中心と向き](../../sections/walsh_severiclass_pair.tex)。特異な切断での周期写像と非孤立中心が課題 | 高。捻った導来圏と周期写像 |
 | [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。[被約商は全五型](../../sections/octad_all.tex)。整な曲線は[一般ファイバーの導来圏](../../sections/octad_unlinear_theorem.tex)、有限位数なら[一つの Brauer 類付き Fano 三次元多様体](../../sections/octad_fanoclass_result.tex)。可約・非被約での同様の復元 | 高。[安定非有理性](../../sections/octad_unramified_simple.tex) と圏の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。中心の作用の比較 | 中。二つの交点が他の幾何を結ぶ |
@@ -416,6 +416,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### Walshと偏極K3
 
+[有理二重点だけを許す全ての正規反標準切断の分類](../../sections/walsh_adeinverse_class.tex) は、最小解消の偏極と法 4 の印の例外 Weyl 軌道を使う。[三条件](../../sections/walsh_adecut.tex) から [窓と切断を復元](../../sections/walsh_adeinverse.tex) でき、[中心の滑らかな点で接した場合](../../sections/walsh_adeinverse_point.tex) も判別する。移動は偏極の加算であり、同じ中心と Brauer 類で切断を取り替えて圏同値類を得る。
+
 孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。 局所式 xy=f では [滑らかな高々四枝と異なる四捩れの値](../../sections/walsh_suspension_colors.tex) を得る。 [例外集合の捩れで不分岐性を判定](../../sections/walsh_unramified_test.tex) でき、[リンクの二次ホモロジーに捩れがない全域](../../sections/walsh_unramified_abstract.tex) では抽象中心と不分岐生成元が圏を分類する。 [枝を同時に分解](../../sections/walsh_chain.tex) して [小解消の鎖](../../sections/walsh_chain_resolution.tex) を得る。 [四捩れが枝の巡回順序を決め、間隔が単純の次元](../../sections/walsh_flag_weights.tex) になる。 [全枝の同時分解が局所代数の持上げの必要十分条件](../../sections/walsh_flaglift_order.tex) となる。 [局所の最大節点数の閉包](../../sections/walsh_deltalocus_nodes.tex) は滑らかで余次元は節点数に等しい。
 
 孤立特異点を持つ全 Walsh 中心で [滑らかな反標準切断を指定した形式変形](../../sections/walsh_sliceperiod_smooth.tex) は偏極 K3 の十九次元の変形に一致する。[不分岐群が非零](../../sections/walsh_sliceperiod_finite.tex) なら窓の全変形が Walsh に留まる。 全点が xy=f 型なら [中心の分解変形と窓の変形](../../sections/walsh_patch_inverse.tex) は Artin 底で往復する。 [全変形からの三十条件は独立](../../sections/walsh_conductor_normal.tex) で [二重被覆を保つ変形は十四次元](../../sections/walsh_conductor_branch.tex) となる。
@@ -432,7 +434,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 特異切断では [負次数の導分](../../sections/walsh_singularsep.tex) により [二次錐を含む極限の分離](../../sections/walsh_singularsep_limit.tex) ができる。 [行列式写像](../../sections/walsh_normsep.tex) を使って [窓同型にも極限を取れる](../../sections/walsh_normsep_faithful.tex)。
 
-[反射的引戻しで全ての有理二重点を扱う](../../sections/walsh_adepull.tex) と [四頂点の局所表現が一致](../../sections/walsh_adepull_local.tex) し、[解消上に四束を移せる](../../sections/walsh_adepull_global.tex)。 [格子の三条件が必要](../../sections/walsh_adecut_necessary.tex) で、[解消上の印の一致から窓の同型](../../sections/walsh_adecut_specialize.tex) を得る。 [例外曲線の反射](../../sections/walsh_exceptional_reflect.tex) は安定な四束の基本変換になる。 [特異点での分裂の自由度](../../sections/walsh_alcove_orbit.tex) は印の Weyl 軌道で吸収できる。
+[反射的引戻しで全ての有理二重点を扱う](../../sections/walsh_adepull.tex) と [四頂点の局所表現が一致](../../sections/walsh_adepull_local.tex) し、[解消上に四束を移せる](../../sections/walsh_adepull_global.tex)。 [格子の三条件が必要](../../sections/walsh_adecut_necessary.tex) で、[解消上の印の一致から窓の同型](../../sections/walsh_adecut_specialize.tex) を得る。 [例外曲線の反射](../../sections/walsh_exceptional_reflect.tex) は安定な四束の基本変換になる。 [特異点での分裂の自由度](../../sections/walsh_alcove_orbit.tex) は印の Weyl 軌道で吸収できる。 [二つの評価](../../sections/walsh_adeeval_two.tex) は局所表現に欠けがあっても全射になる。
 
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 

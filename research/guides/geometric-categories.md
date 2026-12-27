@@ -5215,6 +5215,10 @@ PY
 
 [最高根で切り取る基本領域](../../sections/walsh_alcove.tex) が階数四の反射的加群の引戻しを記述する。[正規化](../../sections/walsh_alcove_normal.tex) と [穴あき近傍の分裂の比較](../../sections/walsh_alcove_orbit.tex) により、例外 Weyl 群の軌道を得る。
 
+[標準スタックへの降下](../../sections/walsh_adeeval.tex) では局所表現に欠けがあり得る。[補助束での分解と有限長商の検出](../../sections/walsh_adeeval_euler.tex) によって [二つの評価の全射性](../../sections/walsh_adeeval_two.tex) が戻る。
+
+[再構成の全次数の確認](../../sections/walsh_adeinverse.tex) と [有理二重点切断の分類定理](../../sections/walsh_adeinverse_class.tex) により、切断を指定すると平方四の偏極 K3 と印の例外 Weyl 軌道を得る。添字の移動と切断の取替えで無標識の圏に戻る。[接切断の判定](../../sections/walsh_adeinverse_point.tex) は収縮される曲線との交点だけを使う。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
