@@ -112,6 +112,8 @@
 
 [直交補の交点を半分にした偶格子](../../sections/divisor_half.tex) の [判別形式](../../sections/divisor_half_discriminant.tex) には二つの非零等方元がある。 [二つの拡大](../../sections/divisor_neighbors.tex) は主偏極の原始格子型になるが、[Kummer 性は判別群で排除](../../sections/divisor_neighbors_kummer.tex) できる。 [Richelot 同種写像](../../sections/divisor_richelot.tex) で結ばれる [種数二曲線の順序のない組が抽象 K3 曲面を分類](../../sections/divisor_richelot_inverse.tex) する。 [量子成分で現れた別の格子型との関係](../../sections/divisor_richelot_incidence.tex) は [三対八](../../sections/divisor_richelot_incidence_count.tex) となる。
 
+[六切断の移送](../../sections/divisor_return.tex) と [相対線型系](../../sections/divisor_return_system.tex) により、[全ての辺が一つの射影中心上で実現する](../../sections/divisor_return_graphs.tex)。 [中心の自己同型](../../sections/divisor_extend.tex) への [偏極同型の延長](../../sections/divisor_extend_hyperplane.tex) から [圏の切断と六切断の配置が対応](../../sections/divisor_extend_class.tex) する。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
