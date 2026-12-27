@@ -6517,6 +6517,14 @@ PY
 [反標準因子の Euler 数](../../sections/walsh_twinsresolution_euler.tex) により、
 [Calabi–Yau 三次元多様体と三形式への作用](../../sections/walsh_twinsresolution_cy.tex) を得る。
 
+[四因子の交叉行列](../../sections/walsh_twinshodge.tex) を計算し、
+[法束の商の安定性](../../sections/walsh_twinshodge_normal.tex) から
+[反標準系が鉛筆に等しい](../../sections/walsh_twinshodge_pencil.tex) ことを示す。
+
+[三次錐に接する変位](../../sections/walsh_twinsdeform.tex) を調べ、
+[第二の中心だけを動かす方向を排除](../../sections/walsh_twinsdeform_vertical.tex) すると、
+[二つの Hodge 数はともに 4](../../sections/walsh_twinsdeform_hodge.tex) になる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
