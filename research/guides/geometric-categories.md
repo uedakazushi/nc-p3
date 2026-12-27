@@ -5271,6 +5271,10 @@ PY
 
 [二次細分と印の法二表示](../../sections/walsh_igquadratic.tex) は例外曲線での平方根を使う。[最小移動量と Brauer 類の位数](../../sections/walsh_igquadratic_test.tex) が二となる部分を [座標部分空間](../../sections/walsh_igquadratic_loci.tex) で記述する。
 
+印のない十点と十五直線は [Petersen グラフ](../../sections/walsh_igpetersen.tex) を作る。[切断と独立な閉路](../../sections/walsh_igpetersen_persist.tex) が [変形後の特異曲線の次数](../../sections/walsh_igpetersen_degree.tex) を与える。
+
+[十五の相異なる符号](../../sections/walsh_igjet.tex) により [二次の変化](../../sections/walsh_igjet_line.tex) が各直線上に一つの四次式を与える。単純対象が四つの [三重点だけで二重に消える](../../sections/walsh_igjet_order.tex)。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
