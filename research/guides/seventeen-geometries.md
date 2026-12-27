@@ -29,7 +29,7 @@
 
 ### 余次元一の圏と直線
 
-[捩れなし対象の持上げ](../../sections/divisor_line.tex) で [全成分の直線](../../sections/divisor_line_exists.tex) を構成する。[余次元一の心](../../sections/divisor_line_order.tex) からは移動の指定なしで階数と次数差が戻る。 [点の双対](../../sections/divisor_dual.tex) から [点だけを除いた拡大の有限性](../../sections/divisor_dual_ext.tex) が従う。
+[捩れなし対象の持上げ](../../sections/divisor_line.tex) で [全成分の直線](../../sections/divisor_line_exists.tex) を構成する。[余次元一の心](../../sections/divisor_line_order.tex) からは移動の指定なしで階数と次数差が戻る。 [点の双対](../../sections/divisor_dual.tex) から [点だけを除いた拡大の有限性](../../sections/divisor_dual_ext.tex) が従う。 [関係の射影曲線](../../sections/divisor_span.tex) を動かすと [余次元一の拡大は無限次元](../../sections/divisor_span_infinite.tex) となる。 [直線の一次係数](../../sections/divisor_defect.tex) が保たれ、[二次の数値が一定](../../sections/divisor_defect_constant.tex) となる。
 
 ## 十七成分の評価
 

@@ -2289,6 +2289,12 @@ PY
 [次元零の両側の双対](../../sections/divisor_dual.tex) を三次に集中させる。
 [点だけを除いた第一拡大](../../sections/divisor_dual_ext.tex) は標的が標準対象間の核なら有限次元である。
 
+階数二の関係の軌跡にある任意の整射影曲線を使う。
+[負次数の束の切断](../../sections/divisor_span.tex) から共通の余次元二のイデアルを排除し、[対応する第一拡大が無限次元を張る](../../sections/divisor_span_infinite.tex) ことを示す。
+
+[移した列の余核の一次係数](../../sections/divisor_defect.tex) は負にならず、零なら点を除く商での有限性に反する。
+そのため階数一の核の [二次の数値は添字によらず一定](../../sections/divisor_defect_constant.tex) となり、一次係数は一に等しい。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
