@@ -428,6 +428,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [六根から求める母数](../../sections/septic_two_join_smooth.tex) により、
 [同じ偏極を持つ二圏を貼り合わせの変更で交換する](../../sections/septic_two_join_exchange.tex)。
 
+[二つの平方根の反交換子](../../sections/septic_two_angles.tex) と
+[三対の共通辺](../../sections/septic_two_angles_pairs.tex) を用いると、
+[複数の圏が一曲線に対応するための四元数環の条件](../../sections/septic_two_angles_order.tex) を得る。
+
+[四元数整環の主偏極](../../sections/septic_two_order.tex) と
+[自己準同型環の計算](../../sections/septic_two_order_end.tex) により
+[ちょうど二圏または三圏が一つの種数二曲線を共有する族](../../sections/septic_two_order_count.tex) を構成する。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
