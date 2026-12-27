@@ -1654,6 +1654,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [剛性](../../sections/ore_igrigid_hodge.tex) を示し
 [六次の第三コホモロジーを五因子に分ける](../../sections/ore_igrigid_five.tex)。
 
+[成分の差を表す六変数](../../sections/ore_igaffine.tex) と
+[四元体の倍率](../../sections/ore_igaffine_model.tex) により
+[奇置換の符号](../../sections/ore_igaffine_odd.tex) を計算する。
+
+[正八面体での四群](../../sections/ore_igvector.tex) が
+[ベクトルの原点](../../sections/ore_igvector_fixed.tex) を与え、
+[六十四成分は四軌道](../../sections/ore_igvector_orbits.tex) に分かれる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
