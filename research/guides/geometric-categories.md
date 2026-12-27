@@ -2415,6 +2415,15 @@ PY
 [対数反標準体積64なら被覆は射影三空間](../../sections/divisor_projective_space.tex) で、全分岐指数を実現する。
 [射影作用と交代形式](../../sections/divisor_projective_data.tex) から圏と標準列が戻る。
 
+逆に、射影三空間への忠実なアーベル群作用と全移動で完全な交代形式を使う。
+[部分層のHilbert多項式から一般点の指数](../../sections/divisor_action.tex) を決め、
+[連続四項](../../sections/divisor_action_helix.tex) と [全次数の実現](../../sections/divisor_action_realize.tex) を得る。
+
+[両側格子の積で元の射影作用を回復](../../sections/divisor_recover.tex) する。
+[全17成分のうち体積64のPI点と射影作用の一対一対応](../../sections/divisor_recover_class.tex) では
+起点の変更に伴う交代形式の平行移動だけを忘れる。
+[全てのアーベル圏同値](../../sections/divisor_recover_functor.tex) も射影同型、直線束、作用素の倍率で書ける。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

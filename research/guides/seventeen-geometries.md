@@ -88,7 +88,7 @@
 
 [分岐を制限した最大アーベル被覆](../../sections/divisor_cover.tex) の [対数反標準体積は64以下](../../sections/divisor_cover_volume.tex) である。 [被覆上の整環](../../sections/divisor_descent.tex) の [同変層からの復元](../../sections/divisor_descent_equivalence.tex) と [行列環の分解](../../sections/divisor_descent_global.tex) が得られる。
 
-等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。
+等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。 逆は [関数体での指数](../../sections/divisor_action.tex) と [連続四項](../../sections/divisor_action_helix.tex) から [同変層の圏の実現](../../sections/divisor_action_realize.tex) を示す。 [分岐上でも作用が戻り](../../sections/divisor_recover.tex)、[自然な全単射](../../sections/divisor_recover_class.tex) と [全アーベル圏同値](../../sections/divisor_recover_functor.tex) を得る。
 
 ## 局所環上の復元と微小変形
 
