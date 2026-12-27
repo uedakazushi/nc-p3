@@ -1598,6 +1598,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [百三十五の切断の解消と四次被覆](../../sections/ore_twocutperiods_table.tex) を分け、
 [両構成にまたがる捻った導来同値](../../sections/ore_twocutperiods_derived.tex) を排除した。
 
+[七次の最大不分岐部分](../../sections/ore_kucommon.tex) は負の被覆との交わりで、
+[三十二直線と反転の十六曲線](../../sections/ore_kucommon_lines.tex) によって
+[同時モノドロミー](../../sections/ore_kucommon_product.tex) が定まる。
+
+[対角成分による直線の交換](../../sections/ore_levelsign.tex) で
+[非分裂性](../../sections/ore_levelsign_nosplit.tex) を示し、
+[十五の隣接曲線の付番](../../sections/ore_levelsign_dual.tex) とレベル四を同定した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
