@@ -2319,6 +2319,11 @@ PY
 二つの標準列の間の射で一般点に残る部分は、[両方向で線型の誤差](../../sections/divisor_mixed.tex) により制御される。
 [二つの二次係数](../../sections/divisor_mixed_degree.tex) から移送後の捩れなし商の次数が戻る。
 
+一般点で揃えた後の [最高次数と逆の最低次数の随伴](../../sections/divisor_extremal.tex) を取る。
+ずれがあるなら [単純対象の組](../../sections/divisor_extremal_pairs.tex) があり、[双対側でも](../../sections/divisor_extremal_dual.tex) 各位置に現れる組は有限個である。
+
+片方の圏で捩れなし対象から有限長対象への正次数が左右で消えれば、[複体の分解](../../sections/divisor_split.tex) から [無標識の三角商による分類](../../sections/divisor_split_equivalence.tex) を得る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

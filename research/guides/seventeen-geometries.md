@@ -34,6 +34,8 @@
 
 [余次元一の三角商の双対](../../sections/divisor_perverse.tex) では [コホモロジーの有限長部分](../../sections/divisor_perverse_edge.tex) が一つずれる。 [サイクルの特殊化](../../sections/divisor_edge.tex) で [商の分母を含む射の正則性](../../sections/divisor_edge_regular.tex) を確保する。 [連結射の像は有限長](../../sections/divisor_triangle.tex) で、[各次数の階数が一定](../../sections/divisor_triangle_linear.tex) となり、[格子への作用](../../sections/divisor_triangle_lattice.tex) を制限する。 [単純対象の自己射](../../sections/divisor_generic.tex) と [一般点での完全性](../../sections/divisor_generic_exact.tex) により [一般点の斜体を回収](../../sections/divisor_generic_recover.tex) できる。 [二方向の切断の比較](../../sections/divisor_mixed.tex) と [二次係数](../../sections/divisor_mixed_degree.tex) で捩れなし商の次数も読める。
 
+[両端の随伴](../../sections/divisor_extremal.tex) で心のずれを調べる。[単純対象の組](../../sections/divisor_extremal_pairs.tex) が必要で、[双対側でも](../../sections/divisor_extremal_dual.tex) 有限性を満たす。 一方で [有限長対象への消滅](../../sections/divisor_split.tex) があれば [三角商による分類](../../sections/divisor_split_equivalence.tex) も従う。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
