@@ -1373,6 +1373,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [定数 j の切断群](../../sections/ore_gaussian.tex) は超楕円曲線の Jacobi 多様体からの同変な準同型と一つの二捩れからなる。[Picard 数の判定](../../sections/ore_gaussian_jump.tex) と [鉛筆からの直交補](../../sections/ore_gaussian_orthogonal.tex) は種数 2 と 3 を区別する。
 
+[順像による整格子の同型](../../sections/ore_integral.tex) と [一次の Hodge 分解の復元](../../sections/ore_integral_type.tex) を用いる。[Picard 数が最小の全域で整超越格子から曲線と四重被覆が戻る](../../sections/ore_integral_torelli.tex)。
+
+[同変な楕円商に直交する部分](../../sections/ore_core.tex) が [抽象 K3 の全域判定](../../sections/ore_core_torelli.tex) を与える。[有理 Hodge 射は同変同種](../../sections/ore_core_isogeny.tex) で判定でき、[Picard 数 20 では楕円曲線への最小次数](../../sections/ore_core_maximum.tex) が残る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
