@@ -388,6 +388,14 @@ PY
 Schur 補行列の対称部分を消して交代部分を測る。例は二次まで消え、三次に初めて非零になる。
 局所的な階数条件の計算であり、この特別な例自体を滑らかな K3 や圏の族に使う必要はない。
 
+[自己双対性の格子条件](../../sections/septic_two_real.tex) と
+[固定領域の次元](../../sections/septic_two_real_dimension.tex) により
+[二次元成分を実乗法で特徴付ける](../../sections/septic_two_real_criterion.tex)。
+
+[実乗法の符号対による枝の指定](../../sections/septic_two_realmark.tex) と
+[主偏極への移行](../../sections/septic_two_realmark_principal.tex) を用いると、
+[対数型の七点の圏と主偏極曲面の一対一対応](../../sections/septic_two_realmark_log.tex) が得られる。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
