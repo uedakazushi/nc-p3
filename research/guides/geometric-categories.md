@@ -5255,6 +5255,10 @@ PY
 
 被覆は接切断上で [二倍写像](../../sections/walsh_igdouble.tex) になる。[Weil 対とペンタッド](../../sections/walsh_igdouble_pairing.tex) が一致し、[単純対象一つを指定した井草型](../../sections/walsh_igdouble_class.tex) と十直線の反転が同じ Kummer 曲面で結ばれる。
 
+[解消への制限](../../sections/walsh_igbrauer.tex) は [交代形式を代数的な類で割る写像](../../sections/walsh_igbrauer_restrict.tex)。[三十一のうち六元](../../sections/walsh_igbrauer_six.tex) が井草型の圏から来る。
+
+[標準被覆の Brauer 類](../../sections/walsh_igenriques.tex) を [反不変格子で計算](../../sections/walsh_igenriques_kernel.tex) すると、K3 の Picard 数 17 で [三十一の Enriques 商](../../sections/walsh_igenriques_bijection.tex) の非零類の引戻しが全て異なり、井草型の六類が十直線の反転と一致する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
