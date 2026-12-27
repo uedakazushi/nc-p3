@@ -1532,6 +1532,15 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [十六本の四分割](../../sections/ore_dihedralweyl_blocks.tex) によって
 [八圏上での左右の正則作用と位数16の核](../../sections/ore_dihedralweyl_image.tex) を得る。
 
+[調和と重根でのPicard数の差](../../sections/ore_fourperiods.tex) から
+[中心の対合で有理周期が変わる](../../sections/ore_fourperiods_centre.tex) と分かる。
+[四つの超越部分の間の消滅](../../sections/ore_fourperiods_hodge.tex) により
+[支配有理写像と捻った導来同値を除外](../../sections/ore_fourperiods_twist.tex) する。
+
+[八つのスカラー交換子群](../../sections/ore_eightfields.tex) と
+[三次曲面と一般点からの復元](../../sections/ore_eightfields_detect.tex) を得た。
+[K3と一般点で作る八角形](../../sections/ore_eightfields_cycle.tex) を図示した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
