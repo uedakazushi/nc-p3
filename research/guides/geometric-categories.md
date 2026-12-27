@@ -2407,6 +2407,14 @@ PY
 [同変層からの復元](../../sections/divisor_descent_equivalence.tex) は分岐上の固定点も含む。
 [大域切断の行列環](../../sections/divisor_descent_global.tex) は根基の位数と捩れの位数の積が斜体の次元を割ることを示す。
 
+体積の等号では [被覆上の整環が行列環](../../sections/divisor_equal.tex) になる。
+[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex) を拡大の消滅から得て、
+[直線束と完全な交換子の射影表現](../../sections/divisor_equal_line.tex) に分離する。
+
+[被覆上の偏極](../../sections/divisor_projective.tex) は標準対象のHilbert多項式が決める。
+[対数反標準体積64なら被覆は射影三空間](../../sections/divisor_projective_space.tex) で、全分岐指数を実現する。
+[射影作用と交代形式](../../sections/divisor_projective_data.tex) から圏と標準列が戻る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

@@ -88,6 +88,8 @@
 
 [分岐を制限した最大アーベル被覆](../../sections/divisor_cover.tex) の [対数反標準体積は64以下](../../sections/divisor_cover_volume.tex) である。 [被覆上の整環](../../sections/divisor_descent.tex) の [同変層からの復元](../../sections/divisor_descent_equivalence.tex) と [行列環の分解](../../sections/divisor_descent_global.tex) が得られる。
 
+等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
