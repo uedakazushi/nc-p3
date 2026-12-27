@@ -4264,6 +4264,14 @@ PY
 [余次元二以上を除いた心](../../sections/octad_hartogs.tex) から二重双対を戻せる。
 さらに [一般点に残る射の次元](../../sections/octad_hartogs_growth.tex) は二つのコホモロジーの階数の積に応じて三次に増える。十七成分で使える。
 
+四移動の正冪に両立する三角同値は、[標準対象の一般階数](../../sections/octad_hartogs_inverse.tex) を保つ。
+その像の一つのコホモロジーに二重双対を取ると [三次元の無標識圏が戻る](../../sections/octad_hartogs_inverse_class.tex)。
+十七成分のどれでも次元一以下を全て除くことができる。
+
+[共通商で消える四次中心](../../sections/octad_abscenter.tex) の計算は四重直線も含む。
+[反標準切断の制限](../../sections/octad_abscenter_value.tex) に使うと [曲線外の商が全域で戻る](../../sections/octad_abscenter_open.tex)。
+反対階数八では、[底のない完全複体の圏だけで三次元の圏を分類できる](../../sections/octad_abscenter_class.tex)。非被約な曲線も同様である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
