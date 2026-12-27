@@ -4278,6 +4278,12 @@ PY
 [一点を除く商](../../sections/octad_abschart.tex) は二頂点の中心局所化で計算できる。
 [同値で運んだ正則加群上の比](../../sections/octad_abschart_ratio.tex) は底の座標を保ち、[各二次式商の曲線外](../../sections/octad_abschart_fiber.tex) で特異な場合も有界導来同値が得られる。
 
+商の標準対象間の高次の射は [移送後の余次元一で消える](../../sections/octad_absfun.tex)。
+これで [商から復元する同値の合成則](../../sections/octad_absfun_law.tex) を十七成分に共通して得る。四移動の正冪を保てばよい。
+
+[反標準切断と曲線の同型の決める底の作用](../../sections/octad_absaction.tex) は一致する。
+したがって各二次式商は非被約な場合も一斉に移る。[完全複体の自己同値群の分裂商](../../sections/octad_absaction_group.tex) から底への像も分かる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
