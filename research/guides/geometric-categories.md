@@ -1393,6 +1393,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [五点合流の K3 の三つの捻り](../../sections/ore_threepartners.tex) が二つの相反な族と Kummer 曲面を与え、[自己同型軌道](../../sections/ore_threepartners_orbits.tex) が積分変換での同値類になる。[Walsh との交叉での四圏](../../sections/ore_threepartners_category.tex) を区別する。
 
+[整超越格子からの重さ一の復元](../../sections/ore_recognize.tex) と [主偏極からの超楕円曲線](../../sections/ore_recognize_curve.tex) で [調和な開配置と合流の最小 Picard 数での像](../../sections/ore_recognize_image.tex) を特徴付ける。楕円鉛筆も偏極も条件に入らない。
+
+[型 (1,2) の偏極からの唯一の持上げ](../../sections/ore_recognizetwo.tex) により [判別式 64 の K3 と別の K3 上の一指標](../../sections/ore_recognizetwo_twist.tex) を往復する。[純平方側と負側のそれぞれで抽象曲面一つ](../../sections/ore_recognizetwo_abelian.tex) が圏を決める。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
