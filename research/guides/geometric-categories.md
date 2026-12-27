@@ -6485,6 +6485,14 @@ PY
 [二つの五元軌道](../../sections/walsh_twinsopen_diagonal.tex) だけで、
 [二つの五次式の補集合](../../sections/walsh_twinsopen_total.tex) で合流を含めて分類できる。
 
+[特異切断を埋め込む四次行列](../../sections/walsh_twinsmatrix.tex) の
+[行列式の二つの重複度](../../sections/walsh_twinsmatrix_det.tex) と
+[随伴行列の二次式の消滅](../../sections/walsh_twinsmatrix_adjugate.tex) を求める。
+
+[取替えの二乗](../../sections/walsh_twinscremona.tex) は反転である。
+[位数四の Cremona 変換](../../sections/walsh_twinscremona_degree.tex) の
+[二つの五次式の引戻し](../../sections/walsh_twinscremona_boundary.tex) を決める。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
