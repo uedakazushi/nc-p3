@@ -1377,6 +1377,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [同変な楕円商に直交する部分](../../sections/ore_core.tex) が [抽象 K3 の全域判定](../../sections/ore_core_torelli.tex) を与える。[有理 Hodge 射は同変同種](../../sections/ore_core_isogeny.tex) で判定でき、[Picard 数 20 では楕円曲線への最小次数](../../sections/ore_core_maximum.tex) が残る。
 
+[純平方と負の二圏に共通する二つの商](../../sections/ore_reciprocal.tex) を取る。[種数 2 の商からの型 (1,2) の偏極](../../sections/ore_reciprocal_prym.tex)、[二次同種な二つの楕円曲線](../../sections/ore_reciprocal_two.tex) と [Walsh でも Picard 数 18 となる理由](../../sections/ore_reciprocal_walsh.tex) を得る。
+
+[エタール二重被覆による原始閉包](../../sections/ore_oddform.tex) と [二つの Hermite 形式](../../sections/ore_oddform_gaussian.tex) から [階数 18 で判別式 16 と 64 を区別](../../sections/ore_oddform_kummer.tex) し、両方で Kummer 性を排除する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
