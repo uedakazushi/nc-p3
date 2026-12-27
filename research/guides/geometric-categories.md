@@ -4235,6 +4235,14 @@ PY
 [加法型の一般ファイバーの全逆像](../../sections/octad_galadd.tex) では、一次係数の和が零になる直線だけを反転できる。
 [二成分で一類、三重点で高々二類、四重点で高々三類](../../sections/octad_galadd_counts.tex) となり [上限は実現する](../../sections/octad_galadd_sharp.tex)。
 
+### 相対圏による貼合せの復元
+
+[全体で完全な複体の階数](../../sections/octad_totalrank.tex) は曲線の全成分で同じである。
+[相対同値の一般点の作用](../../sections/octad_totalrank_frame.tex) は相対変異と全体のシフトで八点の置換にでき、正規化上の被覆の同型を得る。
+
+[閉点の類を一つずつ追う](../../sections/octad_totalpoint.tex) ことで、例外列を保つという仮定なしで
+[全成分に共通の符号または倍率](../../sections/octad_totalpoint_group.tex) が一般化ヤコビ多様体の作用から決まる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
