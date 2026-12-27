@@ -1622,6 +1622,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [十五節点のモノドロミー](../../sections/ore_igchoice_image.tex) の交わりから
 [次数十六の六十四成分](../../sections/ore_igchoice_classes.tex) を求めた。
 
+[Segre三次の五つの平方根](../../sections/ore_igfive.tex) が
+[Weyl群の全作用](../../sections/ore_igfive_weyl.tex) と
+[六次三次元多様体](../../sections/ore_igfive_sextic.tex) を与える。
+
+[一本の直線で自己同値の前に戻る](../../sections/ore_igjoined.tex)。
+[二ペンタッドに共通な二重被覆](../../sections/ore_igjoined_pair.tex) があり、
+[任意の三ペンタッド](../../sections/ore_igjoined_three.tex) でレベル四が戻る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、

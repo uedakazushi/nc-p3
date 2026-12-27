@@ -1,0 +1,41 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{theorem}[どの三文字でもレベル四を回復する]\label{thm:ore-igjoined-three}
+異なる三ペンタッド $P,Q,R$ に対して $F_PF_QF_R=F_4$ である。
+従って圏の同値で割る前は二ペンタッド、割った後は三ペンタッドが
+必要十分である。
+\end{theorem}
+\begin{proof}
+三体を固定する $\operatorname{Gal}(F_4/F)$ の元を
+補題\ref{lem:ore-levelsign}の対称形式 $b$ で表し、
+$\lambda(x)=b(x,x)$ と置く。
+$c=b+\lambda\otimes\lambda$ は交代形式である。
+平面 $U$ の三節点での交換数の偶奇は
+命題\ref{prop:ore-igchoice-image}の計算で
+\[
+                    \epsilon_U(c)+\mathbf 1_{\lambda|_U\ne0}
+\]
+となる。これは三文字 $P,Q,R$ のいずれかに接する辺 $U$ では零である。
+実際、定理\ref{thm:ore-igfive}で五つの偶奇は一致し、
+その和も零だからである。
+
+$\lambda\ne0$ として $\lambda=\omega(v,-)$ と書く。
+$\lambda|_U=0$ となる辺は $v$ を含む三平面であり、
+六文字の完全マッチングをなす。
+従って三文字の各々に接する五辺の上では
+$\epsilon(c)$ がこのマッチングでだけ零で、他では一である。
+ところが補題\ref{lem:ore-leveligusa}の表示により、
+$S$ が $P,Q$ の外の四文字を動いても
+$\epsilon_{PS}(c)+\epsilon_{QS}(c)=u_P+u_Q$ は一定である。
+$P,Q$ がマッチングで互いの相手でなければ
+この和は二文字で一、他の二文字で零となり矛盾する。
+従って $P,Q$ が対となり、同じ理由で $P,R$ も対となってしまう。
+
+よって $b$ は交代形式であり、
+二つの文字で既に定理\ref{thm:ore-igjoined}の二つの核の交わりが自明だから結論を得る。
+最小性は前命題と定理\ref{thm:ore-ignodes-level}による。
+\end{proof}
+
+\path{computations/verify_igusa_marked_nodes.py} では
+五百十二元、六ペンタッド、十五節点の全てについて、
+交換の分布、自己同値の作用との交わり、各射影の核と
+二文字および三文字に対する核の交わりを二元体で検算できる。
