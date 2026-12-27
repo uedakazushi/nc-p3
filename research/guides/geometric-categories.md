@@ -753,6 +753,14 @@ PY
 [有限点の公式](../../sections/cubic_four_square_inverse.tex) と
 [二捩れでの復元](../../sections/cubic_four_square_infinity.tex) を与える。
 
+[射影同型の符号](../../sections/cubic_four_form.tex) と剰余を合わせ、
+[楕円曲線と一点と二次微分での圏の分類](../../sections/cubic_four_form_class.tex) と
+[二符号の合流](../../sections/cubic_four_form_count.tex) を得る。
+
+[三等分多項式と二次微分](../../sections/cubic_four_tate.tex) を結び、
+[四方向で分岐する曲線](../../sections/cubic_four_tate_curve.tex) と
+[二つの特別な底での商](../../sections/cubic_four_tate_special.tex) を求める。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
