@@ -5191,6 +5191,10 @@ PY
 
 [孤立中心の実現条件](../../sections/walsh_severiclass.tex) は指定した既約成分への所属と、Milnor 数とリンクの第二 Betti 数の総和が六十となること。[近くの三十節点から来る生成元](../../sections/walsh_severiclass_image.tex) を選ぶと [無標識の圏と有界導来圏の同値類](../../sections/walsh_severiclass_pair.tex) を分類できる。
 
+[切断上への自己同型の制限](../../sections/walsh_constcut.tex) は単射で、[表示の十五次元の自由度](../../sections/walsh_constcut_frame.tex) が [近傍での軌道の分離](../../sections/walsh_constcut_proper.tex) と両立する。
+
+[切断の変形から構成した滑らかな枝](../../sections/walsh_severibranch.tex) は [三次の位数四の巡回部分群と一対一対応](../../sections/walsh_severibranch_all.tex) する。[欠損零で正規化は滑らか](../../sections/walsh_severibranch_normal.tex) で、その上で二つの向きと八つの窓の印を比較できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
