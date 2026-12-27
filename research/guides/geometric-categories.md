@@ -5243,6 +5243,10 @@ PY
 
 捩れの位数が上限の十六に達すれば [四次行列環で束を分解](../../sections/walsh_maximal.tex) でき、[被覆は射影三空間](../../sections/walsh_maximal_space.tex) になる。[四次元の射影表現と交代形式](../../sections/walsh_maximal_form.tex) から経路と積が戻る。
 
+[位数十六の二作用](../../sections/walsh_twocovers.tex) の商は [トーリック四次と井草四次](../../sections/walsh_twocovers_image.tex)。[交代形式](../../sections/walsh_twocovers_orbit.tex) は各型で一軌道であり、井草型では四元体上の二次元空間を使う。
+
+[不変四次曲面の四束](../../sections/walsh_igusa.tex) から [Koszul 列で逆構成](../../sections/walsh_igusa_eval.tex) すると、[最大捩れの二圏](../../sections/walsh_igusa_class.tex) が得られる。井草型は量子窓と異なる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
