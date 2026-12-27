@@ -2433,6 +2433,14 @@ PY
 [全PI点での量子型の判定](../../sections/divisor_toric_class.tex) は射影中心がトーリックで分岐がその作用で不変なことである。
 トーラスを開集合として与える場合は境界の分岐付き次数で判定できる。
 
+圏とBrauer類を与えずに、トーリックな対がPI点から来るかを
+[境界の四つの付値と一つの格子](../../sections/divisor_lattice.tex) で判定する。
+[対の全自己同型](../../sections/divisor_lattice_group.tex) が指標群に誘導する作用は重みの多重集合から分かる。
+
+[中心と分岐を固定した場合の全類](../../sections/divisor_fiber.tex) は完全な交代形式を重みの対称性で割ったものとなる。
+[四つの分岐指数](../../sections/divisor_fiber_inertia.tex) は一つの関係ベクトルで決まる。
+[素数ごとの例](../../sections/divisor_fiber_example.tex) では素因子の分岐なしに同じ中心の上で導来同値類が任意に多くなる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

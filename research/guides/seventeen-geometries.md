@@ -90,7 +90,7 @@
 
 等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。 逆は [関数体での指数](../../sections/divisor_action.tex) と [連続四項](../../sections/divisor_action_helix.tex) から [同変層の圏の実現](../../sections/divisor_action_realize.tex) を示す。 [分岐上でも作用が戻り](../../sections/divisor_recover.tex)、[自然な全単射](../../sections/divisor_recover_class.tex) と [全アーベル圏同値](../../sections/divisor_recover_functor.tex) を得る。 [射影作用の二型](../../sections/divisor_alternate.tex) は [量子多項式のPI点](../../sections/divisor_alternate_quantum.tex) と [ただ一つの井草四次の圏](../../sections/divisor_alternate_class.tex) である。
 
-[四境界と極](../../sections/divisor_toric.tex) から [対角被覆](../../sections/divisor_toric_quotient.tex) を取り出すと、[量子型の判定は射影中心と分岐のトーリック性](../../sections/divisor_toric_class.tex) となる。
+[四境界と極](../../sections/divisor_toric.tex) から [対角被覆](../../sections/divisor_toric_quotient.tex) を取り出すと、[量子型の判定は射影中心と分岐のトーリック性](../../sections/divisor_toric_class.tex) となる。 [対の実現条件](../../sections/divisor_lattice.tex) と [全自己同型の作用](../../sections/divisor_lattice_group.tex) は指標格子で読める。 [固定した対の上の全類](../../sections/divisor_fiber.tex) と [各分岐指数](../../sections/divisor_fiber_inertia.tex) が決まり、[同一中心で分岐なしの圏が任意に多数](../../sections/divisor_fiber_example.tex) となる。
 
 ## 局所環上の復元と微小変形
 
