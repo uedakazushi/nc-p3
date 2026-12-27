@@ -2365,6 +2365,12 @@ PY
 対を実現する条件を [階数一格子と四項の強例外列](../../sections/divisor_helix.tex) で指定する。
 [二つの周期](../../sections/divisor_helix_step.tex) と [三次の増大](../../sections/divisor_helix_cubic.tex) から解消の重複度が 1、4、6、4、1 になる。
 
+[前向きの消滅](../../sections/divisor_realize.tex) を用いて [左右の全次数の解消](../../sections/divisor_realize_as.tex) が得られる。
+[対の実現判定と自然な一対一対応](../../sections/divisor_realize_pair.tex) では、証人となる格子も偏極も同型関係に含めない。
+
+[極値格子の二次係数](../../sections/divisor_intrinsic.tex) には各位置にちょうど一つの格子しかない。
+[内在的な判定](../../sections/divisor_intrinsic_test.tex) では極値で決まる格子に対して一周期の四項を調べる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

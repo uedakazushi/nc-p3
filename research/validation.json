@@ -1,35 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-27",
-  "mathematical_version": 3600,
+  "mathematical_version": 3601,
   "organization_revision": 7,
-  "scope": "任意の整環表示から底と関数体の類を復元した。格子の四項とその次の拡大から、重複度を指定せずに標準解消を導いた。",
+  "scope": "十七成分を通じて全PI点と偏極を指定しない射影中心と関数体のBrauer類の対の一対一対応を示し、極値で決まる格子による対の実現条件を証明した。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "任意の整環表示から底と関数体の類を復元した。格子の四項とその次の拡大から、重複度を指定せずに標準解消を導いた。",
+    "note": "十七成分を通じて全PI点と偏極を指定しない射影中心と関数体のBrauer類の対の一対一対応を示し、極値で決まる格子による対の実現条件を証明した。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/divisor_space.tex:lem:divisor-space",
-      "sections/divisor_space_sheaf.tex:prop:divisor-space-sheaf",
-      "sections/divisor_space_class.tex:cor:divisor-space-class",
-      "sections/divisor_helix.tex:lem:divisor-helix",
-      "sections/divisor_helix_step.tex:prop:divisor-helix-step",
-      "sections/divisor_helix_cubic.tex:thm:divisor-helix-cubic"
+      "sections/divisor_realize.tex:lem:divisor-realize",
+      "sections/divisor_realize_as.tex:thm:divisor-realize-as",
+      "sections/divisor_realize_pair.tex:thm:divisor-realize-pair",
+      "sections/divisor_intrinsic.tex:prop:divisor-intrinsic",
+      "sections/divisor_intrinsic_test.tex:thm:divisor-intrinsic-test"
     ],
-    "checked": "単純対象の自己射と完備化の中心、閉点の台からの位相、商の中でのグラフ、唯一の最大真Serre部分圏を点検した。右解消と双対の極小性、四頂点の順序、二次係数の加法性、Euler形式の符号、三次項のFourier成分を点検した。",
-    "limits": "中心可除代数の整環を持つ複素正規整射影多様体。標準型なら一般点の同一視も含む。指定した格子を持つ対についての幾何的解消。重複度以外のAS性は別に証明する。独立監査なし。"
+    "checked": "高次消滅の帰納の開始、左右の解消の境界の三つの場合、関係の次数、制限の有限生成性、構成後の射影中心の一致を点検した。任意の極値整環での標準対象の反射性、体積と移動量、二次係数の公差、捻りによる一周期への帰着を点検した。",
+    "limits": "複素PI点全域。幾何的な格子の存在条件であり、任意の三次元多様体についてその存在を有限計算で決める主張ではない。全PI点。極大整環と格子の最大の存在と一意性を含む内在的な条件。有限探索の保証は含まない。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Finite algebras over local rings, faithful flatness of completion, central idempotents, localization of coherent modules and the generic simple. Rank one coherent lattices on a normal threefold, periodicity up to ample line bundle twist, the stated strong exceptional and endpoint conditions, and an arithmetic progression of second Hilbert coefficients. No independent audit."
+      "The rank one lattice conditions, two sided pure resolution, coherent module Serre correspondence, categorical reconstruction of an arbitrary order model and classification of realized pairs. The maximizing order reconstruction, extension of maps into standards, ordered helices and the realization criterion. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +630,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of divisor_space, divisor_space_sheaf, divisor_space_class, divisor_helix, divisor_helix_step, divisor_helix_cubic.",
+    "scope": "Plan and integrated sectional checks of divisor_realize, divisor_realize_as, divisor_realize_pair, divisor_intrinsic, divisor_intrinsic_test.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3576 (1016b5cf7), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8517 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 10196,
-    "current_description": "既存10190件と証明資産を保持。主稿に整環表示の幾何と四つの例外格子による解消を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 10201,
+    "current_description": "既存10196件と証明資産を保持。主稿に全PI点の対の実現条件と極値格子による一対一対応を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2887,8 @@
       ]
     },
     "after": {
-      "nodes": 13351,
-      "edges": 40869,
+      "nodes": 13356,
+      "edges": 40885,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2922,18 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:divisor-space",
-        "prop:divisor-space-sheaf",
-        "cor:divisor-space-class",
-        "lem:divisor-helix",
-        "prop:divisor-helix-step",
-        "thm:divisor-helix-cubic"
+        "lem:divisor-realize",
+        "thm:divisor-realize-as",
+        "thm:divisor-realize-pair",
+        "prop:divisor-intrinsic",
+        "thm:divisor-intrinsic-test"
       ],
       "sizes": [
-        1730,
-        1733,
-        1734,
-        1735,
         1736,
-        1737
+        1739,
+        2342,
+        2338,
+        2344
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2994,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3600,
+    "version": 3601,
     "results": [
       {
-        "command": "sections/divisor_space*.tex",
+        "command": "sections/divisor_realize*.tex",
         "result": "PASS",
-        "scope": "Checked that extension blocks yield compatible central idempotents in all infinitesimal neighborhoods and that the maximal proper Serre subcategory is characterized on both sides. No independent audit."
+        "scope": "Checked all boundary indices in the two Hom complexes and their duality, the shifts in the Veronese comparison and recovery of the original geometric pair independent of the chosen witnesses. No independent audit."
       },
       {
-        "command": "sections/divisor_helix*.tex",
+        "command": "sections/divisor_intrinsic*.tex",
         "result": "PASS",
-        "scope": "Checked minimality on both sides and purity by directed paths, the two coprime periods, the common leading coefficient and the order of the root at one. No independent audit."
+        "scope": "Checked the reflexive representative of every standard, the volume formula, the coefficient increment under a line bundle twist and independence of all witnesses. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 1730, 1733, 1734, 1735, 1736, 1737 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 5 additional closures of sizes 1736, 1739, 2342, 2338, 2344 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 16 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 8 external labels and 8-page extract with 11 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

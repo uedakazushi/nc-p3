@@ -40,7 +40,7 @@
 
 [PI点の射影中心とBrauer類](../../sections/divisor_model.tex) を [整環の表示](../../sections/divisor_model_order.tex) と [台の次元](../../sections/divisor_model_support.tex) で調べる。 各素因子で格子は [射影的](../../sections/divisor_local.tex) かつ [自由](../../sections/divisor_local_free.tex) であり、[極大整環は共役](../../sections/divisor_local_maximal.tex) になる。 [整環の選択](../../sections/divisor_brauer.tex) を [余次元一で消去](../../sections/divisor_brauer_morita.tex) し、[全PI点で対の同型と無標識の圏同値が同値](../../sections/divisor_brauer_class.tex) となる。 [格子の自己射層](../../sections/divisor_optimal.tex) の [Hilbert 多項式の極値](../../sections/divisor_optimal_bound.tex) を用いて [対から圏を直接構成](../../sections/divisor_optimal_recover.tex) する。
 
-逆向きには [単純対象の拡大](../../sections/divisor_space.tex) から [射影中心の構造層](../../sections/divisor_space_sheaf.tex) と [関数体の類](../../sections/divisor_space_class.tex) が戻る。 [格子の四項](../../sections/divisor_helix.tex) から [周期三と四](../../sections/divisor_helix_step.tex)、[三次の増大](../../sections/divisor_helix_cubic.tex) で重複度が決まる。
+逆向きには [単純対象の拡大](../../sections/divisor_space.tex) から [射影中心の構造層](../../sections/divisor_space_sheaf.tex) と [関数体の類](../../sections/divisor_space_class.tex) が戻る。 [格子の四項](../../sections/divisor_helix.tex) から [周期三と四](../../sections/divisor_helix_step.tex)、[三次の増大](../../sections/divisor_helix_cubic.tex) で重複度が決まる。 [高次消滅](../../sections/divisor_realize.tex) と [左右の解消](../../sections/divisor_realize_as.tex) が [対の実現に必要十分な条件](../../sections/divisor_realize_pair.tex) を与える。 [極値格子の一意性](../../sections/divisor_intrinsic.tex) によって [格子の選択も除ける](../../sections/divisor_intrinsic_test.tex)。
 
 ## 十七成分の評価
 
