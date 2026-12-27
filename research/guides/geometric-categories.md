@@ -5259,6 +5259,10 @@ PY
 
 [標準被覆の Brauer 類](../../sections/walsh_igenriques.tex) を [反不変格子で計算](../../sections/walsh_igenriques_kernel.tex) すると、K3 の Picard 数 17 で [三十一の Enriques 商](../../sections/walsh_igenriques_bijection.tex) の非零類の引戻しが全て異なり、井草型の六類が十直線の反転と一致する。
 
+[法二の印の最小判別式](../../sections/walsh_igsplit.tex) で制限の消滅を測る。[六類の消滅](../../sections/walsh_igsplit_real.tex) は判別式が法八で五の実乗法、[三対分割の判別式四](../../sections/walsh_igsplit_even.tex) は楕円曲線への二重被覆で特徴付く。
+
+[三十一の埋込みの周期](../../sections/walsh_igwalls.tex) は判別式四と五だけが障害となる。高い Picard 数でも [標準被覆上の引戻し](../../sections/walsh_igwalls_cover.tex) が得られ、[十直線と二つの三角形](../../sections/walsh_igwalls_types.tex) で指定の印と一致する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
