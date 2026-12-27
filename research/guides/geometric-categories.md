@@ -1557,6 +1557,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [二つの偶シータ標数の安定群](../../sections/ore_eventheta_pairs.tex) を与える。
 [指定なしの三次曲面の族と種数二の二標数のモジュライが双有理](../../sections/ore_eventheta_cubic.tex) になる。
 
+[許された一致を持つ六点で二固定点の圏を分類](../../sections/ore_sixcollision.tex) した。
+[八つの二点衝突](../../sections/ore_sixcollision_table.tex) で
+[他成分への五つの交叉条件と二対の交換](../../sections/ore_sixcollision_components.tex) を表す。
+
+[安定六点の忘却](../../sections/ore_sixstable.tex) は
+[一点と四直線の吹上げ](../../sections/ore_sixstable_blowup.tex) であり、
+[負成分の安定対との比較](../../sections/ore_sixstable_segre.tex) で忘れる側を決定した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
