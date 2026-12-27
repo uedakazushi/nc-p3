@@ -1590,6 +1590,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [モノドロミー](../../sections/ore_cutneighbor_group.tex)、
 [始点を替える二価対応](../../sections/ore_cutneighbor_reverse.tex) を得た。
 
+[六点の合流の局所モノドロミー](../../sections/ore_elevenprym.tex) により
+[各曲面のシンプレクティック群](../../sections/ore_elevenprym_factor.tex) の
+[十一因子の直積](../../sections/ore_elevenprym_product.tex) を得た。
+
+[十一曲面のHodge群とHodge類](../../sections/ore_twocutperiods.tex) により
+[百三十五の切断の解消と四次被覆](../../sections/ore_twocutperiods_table.tex) を分け、
+[両構成にまたがる捻った導来同値](../../sections/ore_twocutperiods_derived.tex) を排除した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
