@@ -44,6 +44,8 @@
 
 射影中心では [Weil 因子が整数移動](../../sections/divisor_picard.tex) を与える。[因子類群の捩れ](../../sections/divisor_picard_size.tex) は有限で、[Picard 群は無限巡回](../../sections/divisor_picard_line.tex) となる。 [根基の冪](../../sections/divisor_ramify.tex) で [分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) を記述し、[指数で割った移動量](../../sections/divisor_ramify_degree.tex) も整数になる。 [跡の符号](../../sections/divisor_serre.tex) を揃えると [心の反標準環が標準四周期の中心](../../sections/divisor_serre_center.tex) となる。 [標準両側格子](../../sections/divisor_log.tex) から分岐付き反標準類の [豊富性と体積](../../sections/divisor_log_volume.tex)、[切断環](../../sections/divisor_log_ring.tex) が決まる。
 
+[跡と微分](../../sections/divisor_form.tex) を用いると、錐に [重み一の体積形式](../../sections/divisor_form_trace.tex) があり、[どの因子的付値でも極を生じない](../../sections/divisor_form_regular.tex)。 [有理因子での付値](../../sections/divisor_klt.tex) を計算すると [対数Fano性](../../sections/divisor_klt_pair.tex) と [反標準錐の標準特異点](../../sections/divisor_klt_cone.tex) が従う。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |

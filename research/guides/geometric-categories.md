@@ -2383,6 +2383,13 @@ PY
 [Serre関手を与える両側格子](../../sections/divisor_log.tex) を跡双対で計算する。
 [分岐付き反標準体積](../../sections/divisor_log_volume.tex) は斜体の次数を `s` として `64/s²` であり、[分岐付き反標準環](../../sections/divisor_log_ring.tex) は標準四周期の中心に一致する。
 
+分数環で [行列の跡を微分形式に移し](../../sections/divisor_form.tex)、[重み一の体積形式](../../sections/divisor_form_trace.tex) を得る。
+[錐上に中心を持つ全ての因子的付値で極がない](../../sections/divisor_form_regular.tex) ことは、整環で保たれる格子から分かる。
+
+[有理因子に対応する錐の付値](../../sections/divisor_klt.tex) を計算すると
+[全PI点の射影中心と分岐は対数Fano対](../../sections/divisor_klt_pair.tex) であり、
+[反標準錐は標準特異点](../../sections/divisor_klt_cone.tex) を持つ。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
