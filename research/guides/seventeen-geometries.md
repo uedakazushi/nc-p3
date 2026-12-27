@@ -33,7 +33,7 @@
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
-| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
+| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。[PI の量子多項式型は中心と分岐のトーリック性](../../sections/divisor_toric_class.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | [三切断の種数 3 の K3](../../sections/ore_quartic_class.tex)、[六直線と Gale 変換](../../sections/ore_six_criterion.tex)。[非常に一般で抽象 K3 と一般点から復元](../../sections/ore_exchange_hodge.tex)。調和と固定母線上の合流への延長 | 高。十五の楕円鉛筆と二圏の交換 |
 | R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。[正規化の吹上げと交叉の族](seventeen-geometries.md#純平方の極限と反転成分)。三枝の貼合せを越える圏の族の降下が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
@@ -88,7 +88,9 @@
 
 [分岐を制限した最大アーベル被覆](../../sections/divisor_cover.tex) の [対数反標準体積は64以下](../../sections/divisor_cover_volume.tex) である。 [被覆上の整環](../../sections/divisor_descent.tex) の [同変層からの復元](../../sections/divisor_descent_equivalence.tex) と [行列環の分解](../../sections/divisor_descent_global.tex) が得られる。
 
-等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。 逆は [関数体での指数](../../sections/divisor_action.tex) と [連続四項](../../sections/divisor_action_helix.tex) から [同変層の圏の実現](../../sections/divisor_action_realize.tex) を示す。 [分岐上でも作用が戻り](../../sections/divisor_recover.tex)、[自然な全単射](../../sections/divisor_recover_class.tex) と [全アーベル圏同値](../../sections/divisor_recover_functor.tex) を得る。
+等号では [行列環の分裂](../../sections/divisor_equal.tex)、[標準対象の局所自由性](../../sections/divisor_equal_bundle.tex)、[直線束と射影表現の分離](../../sections/divisor_equal_line.tex) が従う。 [偏極の次数](../../sections/divisor_projective.tex) から [被覆は射影三空間](../../sections/divisor_projective_space.tex) と分かり、[全頂点の交代形式](../../sections/divisor_projective_data.tex) が決まる。 逆は [関数体での指数](../../sections/divisor_action.tex) と [連続四項](../../sections/divisor_action_helix.tex) から [同変層の圏の実現](../../sections/divisor_action_realize.tex) を示す。 [分岐上でも作用が戻り](../../sections/divisor_recover.tex)、[自然な全単射](../../sections/divisor_recover_class.tex) と [全アーベル圏同値](../../sections/divisor_recover_functor.tex) を得る。 [射影作用の二型](../../sections/divisor_alternate.tex) は [量子多項式のPI点](../../sections/divisor_alternate_quantum.tex) と [ただ一つの井草四次の圏](../../sections/divisor_alternate_class.tex) である。
+
+[四境界と極](../../sections/divisor_toric.tex) から [対角被覆](../../sections/divisor_toric_quotient.tex) を取り出すと、[量子型の判定は射影中心と分岐のトーリック性](../../sections/divisor_toric_class.tex) となる。
 
 ## 局所環上の復元と微小変形
 

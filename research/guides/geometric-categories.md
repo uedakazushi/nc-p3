@@ -2424,6 +2424,15 @@ PY
 起点の変更に伴う交代形式の平行移動だけを忘れる。
 [全てのアーベル圏同値](../../sections/divisor_recover_functor.tex) も射影同型、直線束、作用素の倍率で書ける。
 
+[四次元の射影表現](../../sections/divisor_alternate.tex) を分類すると
+[対角作用は全ての量子多項式のPI点](../../sections/divisor_alternate_quantum.tex) であり、
+[唯一の非対角型はWalsh成分の井草四次](../../sections/divisor_alternate_class.tex) となる。
+
+[四境界の次数と対数形式の極](../../sections/divisor_toric.tex) から
+[射影三空間の対角被覆](../../sections/divisor_toric_quotient.tex) が戻る。
+[全PI点での量子型の判定](../../sections/divisor_toric_class.tex) は射影中心がトーリックで分岐がその作用で不変なことである。
+トーラスを開集合として与える場合は境界の分岐付き次数で判定できる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
