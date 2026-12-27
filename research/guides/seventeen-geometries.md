@@ -106,6 +106,8 @@
 
 中心は [二平面と四元群](../../sections/divisor_bellbase.tex) または [三成分と対合、四成分の分岐](../../sections/divisor_bellbase_odd.tex) を持つ重み付き射影空間から得られる。 この成分内では [通常の反標準体積が中心と分岐の同型類を決める](../../sections/divisor_bellvolume.tex)。
 
+体積32の [位数16での二群と倍率](../../sections/divisor_exception.tex) から、[線型化できない商は分岐因子を持たない一つ](../../sections/divisor_exception_unique.tex) と分かる。 [六関係](../../sections/divisor_noflip.tex) は [反転とWalshの二成分が通る閉軌道](../../sections/divisor_noflip_member.tex) を与える。[反標準写像は四超平面で分岐する二重被覆](../../sections/divisor_noflip_ring.tex) であり、[体積32で射影三空間被覆を持つ圏の分類](../../sections/divisor_noflip_result.tex) が閉じる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

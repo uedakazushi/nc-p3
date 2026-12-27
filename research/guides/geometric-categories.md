@@ -2513,6 +2513,16 @@ PY
 この成分内では [通常の反標準体積だけで射影中心と分岐付き中心の同型類が戻る](../../sections/divisor_bellvolume.tex)。
 各自己同型が分岐を保つとは限らない。
 
+[位数16で許される二群と非退化な倍率](../../sections/divisor_exception.tex) を決めると、
+[一次式の作用が線型化できない商は一つ](../../sections/divisor_exception_unique.tex) となる。
+分岐因子は零で、圏の最小周期は一である。
+
+[射影表現による一辺の六関係](../../sections/divisor_noflip.tex) は
+[反転とWalshの共通閉軌道](../../sections/divisor_noflip_member.tex) のものである。
+[反標準環と二重被覆](../../sections/divisor_noflip_ring.tex) を求めた。
+[体積32で射影三空間被覆を持つ圏](../../sections/divisor_noflip_result.tex) は
+この一類とBell片側反転のPI点で尽きる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
