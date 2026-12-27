@@ -4183,6 +4183,10 @@ PY
 
 [単純の曲線への二つの逆転](../../sections/octad_axispair.tex) を使って、[一軸の二方向を二つの次数四の束で標識](../../sections/octad_axispair_zero.tex) する。[二次関係の因子の二枝と二節点が合流する四枝](../../sections/octad_axispair_quadric.tex) は接線が全て異なる。
 
+[二節点上の単純を区別する被覆](../../sections/octad_nodegerm.tex) は [Klein の四元群のモノドロミー](../../sections/octad_nodegerm_pair.tex) を持つ。横断切片に [次数二と四の単純楕円特異点](../../sections/octad_nodegerm_stein.tex) が現れる。
+
+[二対に分けた四つの合流方向から一軸方向を復元](../../sections/octad_germrecover.tex) できる。[四枚の被覆の芽と二束](../../sections/octad_germrecover_elliptic.tex) は互いに決まり、[射影化接錐上の捻った鉛筆を加えると圏を分類](../../sections/octad_germrecover_pencil.tex) できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
