@@ -6533,6 +6533,14 @@ PY
 [種数 2 の平面四次の正規化](../../sections/walsh_twinsfixed_plane.tex) と
 [五本の有理曲線](../../sections/walsh_twinsfixed_locus.tex) が解消の固定部分になる。
 
+[反転商のクレパント解消](../../sections/walsh_twinsordered.tex) は
+[単連結](../../sections/walsh_twinsordered_group.tex) で、
+[特異曲線の順序だけを残した分類空間](../../sections/walsh_twinsordered_moduli.tex) の射影双有理モデルとなる。
+
+[二つの境界の収縮先](../../sections/walsh_twinsfactor.tex) から
+[第一段の割線変換](../../sections/walsh_twinsfactor_quadric.tex) を復元する。
+[二組の二次式の合成](../../sections/walsh_twinsfactor_canonical.tex) が圏の取替えを与える。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
