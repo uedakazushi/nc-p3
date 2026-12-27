@@ -120,6 +120,8 @@
 
 [有限列の畳込み](../../sections/divisor_kernelproof.tex) と [振幅の一様な評価](../../sections/divisor_kernelproof_bound.tex) から [零次元の層の像を保つ核](../../sections/divisor_kernelproof_point.tex) が得られる。 [非分裂拡大での検査](../../sections/divisor_pointtest.tex) で [この核は同値を与える](../../sections/divisor_pointtest_equivalence.tex)。従って [捻ったアーベル圏と三角圏の分類はともに印を忘れた辺](../../sections/divisor_pointtest_richelot.tex) になる。
 
+四次被覆では [整数二次サイクルの指数](../../sections/divisor_transfer.tex) を [二つの倍率](../../sections/divisor_transfer_mark.tex) で決定し、[印を検出する核](../../sections/divisor_transfer_image.tex) を得る。 [不変格子と像の双対](../../sections/divisor_above.tex) から [引戻しの四分の一による整数等長](../../sections/divisor_above_unimodular.tex) が従い、[同じ解消の三軌道を四次被覆が区別する](../../sections/divisor_above_distinct.tex)。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

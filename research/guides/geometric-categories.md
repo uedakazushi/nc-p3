@@ -2590,6 +2590,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [積分変換による同値の存在](../../sections/divisor_pointtest_equivalence.tex) を示す。
 [捻ったアーベル圏も三角圏も印を忘れた辺をちょうど区別する](../../sections/divisor_pointtest_richelot.tex)。
 
+[二次サイクルの指数の上界](../../sections/divisor_transfer.tex) と
+[印を検出する倍率](../../sections/divisor_transfer_mark.tex) により
+[被覆からの像と二種類の核](../../sections/divisor_transfer_image.tex) を決定する。
+
+[不変部分の整数構造](../../sections/divisor_above.tex) から
+[四次被覆の超越周期](../../sections/divisor_above_unimodular.tex) を求める。
+[同じ解消に対応する三被覆は抽象曲面として相異なる](../../sections/divisor_above_distinct.tex)。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
