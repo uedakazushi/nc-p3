@@ -98,6 +98,8 @@
 
 射影三空間の有限群商では [非退化な倍率](../../sections/divisor_finitegroup.tex) から [逆構成](../../sections/divisor_finitegroup_realize.tex) を行い、[全分岐と行列環](../../sections/divisor_finitegroup_inertia.tex) を回復する。 [全有限被覆での最大性](../../sections/divisor_uniform.tex) により [作用と倍率の剰余類による全単射](../../sections/divisor_uniform_class.tex) と [各同値](../../sections/divisor_uniform_functor.tex) が決まる。
 
+体積32の有限群商では [指数二の可換部分群](../../sections/divisor_commutator.tex) と [固定二直線](../../sections/divisor_commutator_plane.tex) があり、[位数16を超える場合の線型化](../../sections/divisor_commutator_dichotomy.tex) が従う。 [倍率の延長](../../sections/divisor_indextwo.tex) と [誘導表現](../../sections/divisor_indextwo_action.tex) を使い、[二平面で分岐する非可換な無限族](../../sections/divisor_indextwo_family.tex) が得られる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

@@ -2483,6 +2483,14 @@ PY
 [非可換群も含む自然な一対一対応](../../sections/divisor_uniform_class.tex) のデータは射影作用と倍率の剰余類であり、
 [個々のアーベル圏同値の差](../../sections/divisor_uniform_functor.tex) は一次元指標である。
 
+体積32で射影三空間の有限群商なら、[非退化な倍率が指数二の可換部分群を選ぶ](../../sections/divisor_commutator.tex)。
+[中心対合の固定部分は二本の交わらない直線](../../sections/divisor_commutator_plane.tex) である。
+[群の位数が16を超えれば一次式の作用が線型化し最小周期は一](../../sections/divisor_commutator_dichotomy.tex) になる。
+
+[指数二の拡大への倍率の延長](../../sections/divisor_indextwo.tex) は一つの指標で判定できる。
+[二指標と誘導表現による構成](../../sections/divisor_indextwo_action.tex) から
+[任意の四の倍数で二平面に分岐する無限族](../../sections/divisor_indextwo_family.tex) を得る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
