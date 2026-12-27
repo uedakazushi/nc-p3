@@ -6397,6 +6397,14 @@ PY
 [全自己同型群](../../sections/walsh_gaussian_center_group.tex) が選ぶ次数五の商から
 [中心と圏を同時に復元](../../sections/walsh_gaussian_center_inverse.tex) できる。
 
+[法方向の核の次数](../../sections/walsh_gaussian_chord.tex) により
+[割線の二端を結ぶ二次同種写像](../../sections/walsh_gaussian_chord_end.tex) と
+[スクロール上の二重切断](../../sections/walsh_gaussian_chord_double.tex) が決まる。
+
+[接錐の二直線のエタール被覆](../../sections/walsh_gaussian_quadric.tex) を求め、
+[全特異点と滑らかな二次超曲面](../../sections/walsh_gaussian_quadric_smooth.tex) を決定する。
+[割線から直接四次を作る](../../sections/walsh_gaussian_quadric_unique.tex) こともできる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
