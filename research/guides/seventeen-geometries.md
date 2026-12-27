@@ -36,7 +36,7 @@
 
 [両端の随伴](../../sections/divisor_extremal.tex) で心のずれを調べる。[単純対象の組](../../sections/divisor_extremal_pairs.tex) が必要で、[双対側でも](../../sections/divisor_extremal_dual.tex) 有限性を満たす。 一方で [有限長対象への消滅](../../sections/divisor_split.tex) があれば [三角商による分類](../../sections/divisor_split_equivalence.tex) も従う。 [分母ごとの上界](../../sections/divisor_growth.tex) と [自己射の増大](../../sections/divisor_growth_simple.tex) で消滅を検査できる。 特に [中心上有限な表示](../../sections/divisor_finite.tex) が一方にあれば [復元が成立](../../sections/divisor_finite_class.tex) する。
 
-[斉次分数環](../../sections/divisor_fraction.tex) に [四次の基本類](../../sections/divisor_fraction_cycle.tex) が残る。 [異なる中心作用での消滅](../../sections/divisor_central.tex) と合わせ [四移動は一般点の中心を固定](../../sections/divisor_central_fix.tex) し、[超越次数三なら中心上有限](../../sections/divisor_central_size.tex) となる。
+[斉次分数環](../../sections/divisor_fraction.tex) に [四次の基本類](../../sections/divisor_fraction_cycle.tex) が残る。 [異なる中心作用での消滅](../../sections/divisor_central.tex) と合わせ [四移動は一般点の中心を固定](../../sections/divisor_central_fix.tex) し、[超越次数三なら中心上有限](../../sections/divisor_central_size.tex) となる。 独立な二元がある場合も [一次の上界](../../sections/divisor_linear.tex)、[左右乗法](../../sections/divisor_linear_rank.tex)、[超越元の排除](../../sections/divisor_linear_transcendence.tex) を使える。 [直交冪等元の数](../../sections/divisor_orthogonal.tex) を抑えて [有限性](../../sections/divisor_orthogonal_finite.tex) を得る。 従って [中心の超越次数は 0、1、3](../../sections/divisor_pi.tex) であり、3 の場合は [三角商だけから復元](../../sections/divisor_pi_recover.tex) できる。
 
 ## 十七成分の評価
 

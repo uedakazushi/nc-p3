@@ -2334,6 +2334,16 @@ PY
 [斜Laurent環のHochschild類の消滅](../../sections/divisor_central.tex) と比較すると [四移動は斜体の中心を固定](../../sections/divisor_central_fix.tex) する。
 [中心の超越次数は高々三](../../sections/divisor_central_size.tex) であり、三なら独立な三元の生成体上で斜体は有限次元である。
 
+独立な二つの中心関数があれば [経路の中心上の次元は高々一次](../../sections/divisor_linear.tex) である。
+[左右乗法](../../sections/divisor_linear_rank.tex) と [部分空間の境界の評価](../../sections/divisor_linear_transcendence.tex) により全ての元が中心上代数的となる。
+
+代数性から先は [直交冪等元の一様上界](../../sections/divisor_orthogonal.tex) を使う。
+[独立な二つの中心関数による有限性](../../sections/divisor_orthogonal_finite.tex) は任意の点で成り立つ。
+
+[一般点の中心の超越次数は 0、1、3](../../sections/divisor_pi.tex) に限る。
+3 は標準折り畳みの PI 性とも、何らかの周期での中心上の有限性とも同値である。
+[独立な二つの中心関数がある圏では三角商だけで分類](../../sections/divisor_pi_recover.tex) できる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
