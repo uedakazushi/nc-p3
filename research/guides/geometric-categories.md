@@ -4187,6 +4187,10 @@ PY
 
 [二対に分けた四つの合流方向から一軸方向を復元](../../sections/octad_germrecover.tex) できる。[四枚の被覆の芽と二束](../../sections/octad_germrecover_elliptic.tex) は互いに決まり、[射影化接錐上の捻った鉛筆を加えると圏を分類](../../sections/octad_germrecover_pencil.tex) できる。
 
+[反転二捩れへの半安定退化](../../sections/octad_semistable.tex) は特異曲線と節点を順に吹き上げて作れる。[交換される二罫線](../../sections/octad_semistable_quadric.tex) が単純を分ける二重被覆を与える。[二つの成分の正規束](../../sections/octad_semistable_components.tex) は互いに逆となる。
+
+[剰余と単純の指標](../../sections/octad_sides.tex) が一致するため [三次自由格子の二つの交代形式](../../sections/octad_sides_lattices.tex) は同じ楕円曲線上で逆符号になる。[補集合の三次群](../../sections/octad_sides_complements.tex) は位数四と二の巡回群で、四捩れの非分裂性には反転側の不分岐 Brauer 類を使う。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
