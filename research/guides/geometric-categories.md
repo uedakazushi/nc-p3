@@ -665,6 +665,14 @@ PY
 [分岐二点の積が二倍となる条件](../../sections/cubic_normal_inverse_double.tex) により、
 [整な接触曲線を点付き正規化から復元](../../sections/cubic_normal_inverse_curve.tex) する。
 
+[二成分の貼り合わせの因子](../../sections/cubic_normal_split.tex) と
+[その重みと変曲点](../../sections/cubic_normal_split_weights.tex) から
+[全被約曲線の復元と非被約の場合](../../sections/cubic_normal_split_all.tex) を得る。
+
+[有理成分の内在的な縮約](../../sections/cubic_direction.tex) と
+[長さ二での射影直線の付加](../../sections/cubic_direction_attach.tex) により
+[接触方向の曲線が区別する圏](../../sections/cubic_direction_category.tex) を求める。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
