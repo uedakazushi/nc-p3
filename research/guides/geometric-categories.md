@@ -1565,6 +1565,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [一点と四直線の吹上げ](../../sections/ore_sixstable_blowup.tex) であり、
 [負成分の安定対との比較](../../sections/ore_sixstable_segre.tex) で忘れる側を決定した。
 
+[二次錐の八圏と反転・Walshの切断](../../sections/ore_thetaorbit.tex) から
+[負の直線と七次の四圏](../../sections/ore_thetaorbit_counts.tex) に移り、
+[七次の二重被覆](../../sections/ore_thetaorbit_septic.tex) は付番後も残る。
+
+[負の商の分岐値と二次錐の倍率](../../sections/ore_multiplierbridge.tex) を同定し、
+[七次側の障害](../../sections/ore_multiplierbridge_special.tex) と
+[三つの独立な二択](../../sections/ore_multiplierbridge_descent.tex) を得た。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
