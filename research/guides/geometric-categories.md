@@ -5329,6 +5329,11 @@ PY
 [二重切断の一次の群](../../sections/walsh_biprym.tex) と [Prym 部分の交叉形式](../../sections/walsh_biprym_form.tex) は四次の三次交叉形式の階数を正規化の分岐数として与える。
 [全中心の像](../../sections/walsh_biprym_image.tex) には分岐がなく、吹上げ後に残る二分枝の接触次数の和は五である。
 
+[反対窓の五反射](../../sections/walsh_bifix.tex) の [十次元の固定部分](../../sections/walsh_bifix_ten.tex) では、[楕円正規五次曲線そのもの](../../sections/walsh_bifix_curve.tex) が残る。
+
+[各実現から五節点型へ動かし](../../sections/walsh_bifull.tex)、[小ループ上の留数](../../sections/walsh_bifull_residue.tex) をトーラスで測る。
+[一般横断 A₁ 型の全圏の一対一対応](../../sections/walsh_bifull_class.tex) では、孤立点と特別な横断型に条件はない。全中心で正規化の二重被覆の類だけが実現する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
