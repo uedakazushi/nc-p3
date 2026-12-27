@@ -136,6 +136,8 @@
 
 [三つの符号を替える自由対合](../../sections/divisor_switch.tex) の [十六の差の格子](../../sections/divisor_switch_roots.tex) から [位数四の印](../../sections/divisor_switch_glue.tex) を得る。 [二捩れの座標](../../sections/divisor_switchmark.tex) と [一行の指示関数](../../sections/divisor_switchmark_row.tex) によって [十の三点分割の商を一つのKummer曲面上で実現](../../sections/divisor_switchmark_quotient.tex) する。
 
+[三二次式の網の同時対角化](../../sections/divisor_recnet.tex) と [判別直線と分岐直線のGale双対](../../sections/divisor_recnet_gale.tex) により、[一本でも直線があれば六接線と三十二直線が戻る](../../sections/divisor_recnet_line.tex)。 [十の自由対合と十五の積](../../sections/divisor_signpair.tex) のうち [一対合で反転の二三角形、二対合と商の一点で負の滑らかな六点の圏](../../sections/divisor_signpair_abelian.tex) を復元し、[二対合から切断の軌道](../../sections/divisor_signpair_cut.tex) も得る。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

@@ -2669,6 +2669,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [一行の指示関数](../../sections/divisor_switchmark_row.tex) で元の三点分割が戻り、
 [十の二三角形の商を一つの対角模型で実現](../../sections/divisor_switchmark_quotient.tex) できる。
 
+[網の判別六直線から対角化](../../sections/divisor_recnet.tex) して
+[符号商とのGale双対](../../sections/divisor_recnet_gale.tex) を得る。
+[一本の直線の存在](../../sections/divisor_recnet_line.tex) は六接線条件と同値である。
+
+[十の自由対合と十五の積](../../sections/divisor_signpair.tex) を区別する。
+[対合付き偏極から反転と負の圏](../../sections/divisor_signpair_abelian.tex) が戻り、
+[二つの対合から切断の軌道](../../sections/divisor_signpair_cut.tex) も戻る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
