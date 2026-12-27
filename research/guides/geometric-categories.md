@@ -2621,6 +2621,13 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [四次被覆の格子の偶部分](../../sections/divisor_evenpart.tex) が偏極曲面の超越格子である。
 [抽象Kummer曲面も同じ双対の組を区別する](../../sections/divisor_evenpart_kummer.tex)。
 
+[二組の三点と二つの偏極核](../../sections/divisor_spin.tex) によって
+[種数二曲線と順序付きの二つの偶シータ標数](../../sections/divisor_spin_two.tex) が切断を決める。
+[第一の標数は反転の二三角形の圏を与える](../../sections/divisor_spin_triangles.tex)。
+
+[負成分の楕円域からのファイバー](../../sections/divisor_negativeline.tex) は二点を除く射影直線である。
+[二つの標数の交換と商直線の二点](../../sections/divisor_negativeline_swap.tex) もこの表示で読める。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

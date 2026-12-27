@@ -126,6 +126,8 @@
 
 [二段の同種写像](../../sections/divisor_twoform.tex) で [二つの三元集合](../../sections/divisor_twoform_quotients.tex) が生じ、[型 (1,2) の偏極曲面を双対化で割ると四次被覆が戻る](../../sections/divisor_twoform_sides.tex)。 [超越格子の偶部分](../../sections/divisor_evenpart.tex) により [Kummer曲面からも同じ双対の組を復元できる](../../sections/divisor_evenpart_kummer.tex)。
 
+七次で現れた [二組の三点](../../sections/divisor_spin.tex) から [二つの偶シータ標数を持つ種数二曲線](../../sections/divisor_spin_two.tex) が得られ、[第一標数が反転の二三角形の圏](../../sections/divisor_spin_triangles.tex) を与える。 [負成分の楕円域の圏は切断の上の二点を除いた直線](../../sections/divisor_negativeline.tex) を動き、[二標数の交換](../../sections/divisor_negativeline_swap.tex) はその商直線を保つ。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
