@@ -713,6 +713,14 @@ PY
 [三圏を置換する対称群](../../sections/cubic_incidence_moduli_group.tex) は
 [重複する因子の両層](../../sections/cubic_incidence_moduli_square.tex) でも現れる。
 
+[推移的な部分群の有理既約性](../../sections/cubic_incidence_forget.tex) により、
+[一つの微分で隣接行列](../../sections/cubic_incidence_forget_form.tex) が戻り
+[連結な正規化の写像の圏](../../sections/cubic_incidence_forget_curve.tex) を区別できる。
+
+[鏡映の張る二つの根系](../../sections/cubic_incidence_root.tex) と
+[三平面の置換による分岐の下限](../../sections/cubic_incidence_root_rank.tex) により
+[一つの鏡映から全 Weyl 群](../../sections/cubic_incidence_root_full.tex) を得る。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
