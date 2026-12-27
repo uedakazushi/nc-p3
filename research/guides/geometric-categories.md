@@ -657,6 +657,14 @@ PY
 [跡の線束](../../sections/cubic_normal_four_trace.tex) を決め、
 [反転の平方根への作用](../../sections/cubic_normal_four_square.tex) が重みの偶奇で分かる。
 
+[Weierstrass形の接触条件](../../sections/cubic_normal_swap.tex) から
+[偏極を交換する反転の六次式](../../sections/cubic_normal_swap_line.tex) と
+[重みの総和が二以下となる障害](../../sections/cubic_normal_swap_bound.tex) を得る。
+
+[重み三の点の位置](../../sections/cubic_normal_inverse.tex) と
+[分岐二点の積が二倍となる条件](../../sections/cubic_normal_inverse_double.tex) により、
+[整な接触曲線を点付き正規化から復元](../../sections/cubic_normal_inverse_curve.tex) する。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
