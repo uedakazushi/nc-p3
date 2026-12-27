@@ -6437,6 +6437,14 @@ PY
 [窓の族](../../sections/walsh_gaussian_cover_family.tex) を作り、
 [共通部分での留数](../../sections/walsh_gaussian_cover_residue.tex) で二つの Brauer 類を区別する。
 
+[二本目の楕円五次の偏極](../../sections/walsh_twins.tex) を法束から求める。
+[二曲線の一致条件](../../sections/walsh_twins_curve.tex) が
+[曲線の指定を替える対合](../../sections/walsh_twins_swap.tex) の固定条件となる。
+
+[二つの二重根](../../sections/walsh_twins_contact.tex) を
+[指定の交換の負固有空間](../../sections/walsh_twins_contact_normal.tex) で開くと、
+[五点の完全線型系](../../sections/walsh_twins_contact_linear.tex) が現れる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
