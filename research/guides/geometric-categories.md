@@ -4111,6 +4111,10 @@ PY
 
 [五十六本の例外曲線は種数 21 の曲線の二組](../../sections/octad_jac.tex) になり、[その対応は二点の和](../../sections/octad_jac_cylinder.tex) である。[解消の主偏極付き中間 Jacobi 多様体はもとの楕円曲線](../../sections/octad_jac_hodge.tex) で、[例外因子への制限が巡回同種写像](../../sections/octad_jac_boundary.tex) になる。
 
+[任意の八枚被覆の二点の曲線](../../sections/octad_paircurve.tex) から [和の射の縮約成分を除いて相対標準写像を取る](../../sections/octad_paircurve_horizontal.tex)。[正値性が失われる四成分の場合は位数八の商で復元](../../sections/octad_paircurve_recover.tex) でき、分岐の仮定は要らない。
+
+[算術種数 21 の曲線からの二つの次数 12 の射](../../sections/octad_twomaps.tex) に[曲面上の許容条件](../../sections/octad_twomaps_range.tex) を課す。[楕円四次の反転の全域で圏を分類](../../sections/octad_twomaps_class.tex) し、二対合の積から位数が戻る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
