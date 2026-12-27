@@ -2539,6 +2539,12 @@ PY
 [二つの真の偶拡大](../../sections/divisor_neighbors.tex) は主偏極の原始格子型である。
 [Picard数十七の切断はKummer曲面ではない](../../sections/divisor_neighbors_kummer.tex)。
 
+[二つの拡大の種数二曲線はRichelot同種写像で結ばれる](../../sections/divisor_richelot.tex)。
+[このPicard格子型の抽象K3曲面と二曲線の順序のない組](../../sections/divisor_richelot_inverse.tex) が自然に一対一に対応する。
+
+[量子成分の判別曲面で得た格子型との関係](../../sections/divisor_richelot_incidence.tex) は
+Richelot辺の包含と同値で、[両方のファイバーは三類と八類](../../sections/divisor_richelot_incidence_count.tex) である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
