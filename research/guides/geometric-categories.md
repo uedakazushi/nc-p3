@@ -1385,6 +1385,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二圏の交換とは別に、二捩れの標識を忘れると共通の次数二の像](../../sections/ore_starbase.tex) を得る。[K3 となる三つの基底変換](../../sections/ore_starbase_triple.tex) と [判別式と引戻し指数](../../sections/ore_starbase_lattices.tex) で四曲面を比較する。
 
+[五点合流の像で位数四に固定される三つの Brauer 類](../../sections/ore_threebrauer.tex) の核を [二つの Weierstrass 点対](../../sections/ore_threebrauer_pair.tex) と [第三の二重基底変換からの順像](../../sections/ore_threebrauer_even.tex) で記述する。
+
+[種数二の二つの楕円商の交わり](../../sections/ore_glued.tex) を [積への指数四の埋込み](../../sections/ore_glued_product.tex) に読み替えると、[二捩れ点で貼ったアーベル曲面の Kummer 曲面](../../sections/ore_glued_kummer.tex) が第三の核を与える。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
