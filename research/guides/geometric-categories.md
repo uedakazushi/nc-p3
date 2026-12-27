@@ -1449,6 +1449,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [全次数の比較](../../sections/ore_spinext_pair.tex) と
 [偶符号の同変導来圏からGale双対への同値](../../sections/ore_spinext_equivalence.tex) を得る。
 
+[百二十点の吹上げ](../../sections/ore_spinblow.tex) で
+[半スピン空間を初等変換してAzumaya代数を作り](../../sections/ore_spinblow_azumaya.tex)、
+[例外曲線上の点を長さ二の層に移す](../../sections/ore_spinblow_kernel.tex)。
+
+[例外曲線の接方向と法方向](../../sections/ore_spinmckay.tex) を比較して
+[解消のねじれた圏と完全交叉の導来同値](../../sections/ore_spinmckay_equivalence.tex) を得る。
+[例外曲線の像は非分裂拡大の全体](../../sections/ore_spinmckay_curve.tex) である。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
