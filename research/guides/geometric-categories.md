@@ -1678,6 +1678,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [四群商の飯高写像](../../sections/ore_igkodaira_klein.tex) と
 [小平次元零の交代群商とClebsch三次](../../sections/ore_igkodaira_clebsch.tex) を得る。
 
+[六直線の内在性](../../sections/ore_igtriangles.tex) と
+[十二節点の四つの三角形](../../sections/ore_igtriangles_ratio.tex) により
+[準偏極K3曲面から母数の平方を復元する](../../sections/ore_igtriangles_class.tex)。
+
+[点と三方向を持つK3曲面](../../sections/ore_igfivek.tex) と
+[次数十五の写像](../../sections/ore_igfivek_transfer.tex) により
+[向き付きの五つのK3曲面](../../sections/ore_igfivek_small.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
