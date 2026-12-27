@@ -416,6 +416,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### Walshと偏極K3
 
+孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。
+
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 
 [分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。

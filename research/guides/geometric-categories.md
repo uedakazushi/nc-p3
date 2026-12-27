@@ -5157,6 +5157,12 @@ PY
 
 格子の出力は正定値Gram行列の三成分、判別群の位数、図式と射影の置換群の位数、判別群への像の位数、向きを保つ等長群の位数、グラフの対の自己同型群の位数である。最後の例では合成の固定点を切る式が $8X^9Z$ と $-8X^5Z^5$ になり、二直線の交換と $i$ 倍を組み合わせた変換でグラフが移る。
 
+## Walshの孤立特異点に集まる節点とBrauer群
+
+[正則部分の二次整数格子](../../sections/walsh_milnor.tex) により、どの孤立特異点の組でも [Milnor 格子の直和は階数六十の交代格子に入る](../../sections/walsh_milnor_vanishing.tex)。[各点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) は Milnor 数とリンクの第二 Betti 数の和の半分で、変形に依存しない。
+
+[リンク上での大域の像](../../sections/walsh_link.tex) と [三十節点の消滅球面](../../sections/walsh_link_nodal.tex) から [二つの Lagrange 部分群の交わり](../../sections/walsh_link_intersection.tex) が決まる。[Brauer 群の位数公式](../../sections/walsh_link_order.tex) はリンクの捩れと生成元の局所位数で書ける。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
