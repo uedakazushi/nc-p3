@@ -8679,6 +8679,14 @@ PY
 [三点の二乗と射影の一致](../../sections/plane_node_cuspsquare_map.tex) を得る。
 [一般の二次曲線対に負の二十四圏、尖点の七十二圏](../../sections/plane_node_cuspsquare_degree.tex) が対応する。
 
+[Humbert曲線の二文字の積](../../sections/plane_node_cusphumbert.tex) と
+[八点を二組に分ける四元群](../../sections/plane_node_cusphumbert_inverse.tex) が
+[楕円二因子の直積と二捩れの貼合せ](../../sections/plane_node_cusphumbert_prym.tex) を与える。
+
+二乗の四逆像について [互いに非同種な六つの楕円曲線](../../sections/plane_node_cusptetra.tex) が
+[四面体の辺ごとの準同型](../../sections/plane_node_cusptetra_hom.tex) と
+[一般Jacobi多様体間の準同型の向き](../../sections/plane_node_cusptetra_group.tex) を決める。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
