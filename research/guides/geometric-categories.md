@@ -1349,6 +1349,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [K3 の二条件と二つの差の輸送](../../sections/ore_quartic.tex) から錐上の自己同型を決定する。[非調和での圏と束付き K3 の往復](../../sections/ore_quartic_class.tex) は重根も含む。[母線の楕円曲面](../../sections/ore_quartic_fibres.tex) には一般に二つの I₀* と六つの I₂ がある。
 
+[星型のファイバーと j 函数](../../sections/ore_jpencil.tex) により、次数 12 なら [切断を指定しない楕円鉛筆で圏を復元](../../sections/ore_jpencil_class.tex) する。次数 6 なら [共通根を選ぶ三候補](../../sections/ore_jpencil_star.tex) に対し [一、二、三圏の全て](../../sections/ore_jpencil_three.tex) が実現する。
+
+[標数五での六次多項式](../../sections/ore_picard.tex) を `python3 computations/verify_ore_picard.py` で検算する。[非常に一般の Picard 数 16](../../sections/ore_picard_rank.tex) と [判別式 64 の格子の貼合せ](../../sections/ore_picard_glue.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
