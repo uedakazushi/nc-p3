@@ -42,6 +42,8 @@
 
 逆向きには [単純対象の拡大](../../sections/divisor_space.tex) から [射影中心の構造層](../../sections/divisor_space_sheaf.tex) と [関数体の類](../../sections/divisor_space_class.tex) が戻る。 [格子の四項](../../sections/divisor_helix.tex) から [周期三と四](../../sections/divisor_helix_step.tex)、[三次の増大](../../sections/divisor_helix_cubic.tex) で重複度が決まる。 [高次消滅](../../sections/divisor_realize.tex) と [左右の解消](../../sections/divisor_realize_as.tex) が [対の実現に必要十分な条件](../../sections/divisor_realize_pair.tex) を与える。 [極値格子の一意性](../../sections/divisor_intrinsic.tex) によって [格子の選択も除ける](../../sections/divisor_intrinsic_test.tex)。
 
+射影中心では [Weil 因子が整数移動](../../sections/divisor_picard.tex) を与える。[因子類群の捩れ](../../sections/divisor_picard_size.tex) は有限で、[Picard 群は無限巡回](../../sections/divisor_picard_line.tex) となる。 [根基の冪](../../sections/divisor_ramify.tex) で [分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) を記述し、[指数で割った移動量](../../sections/divisor_ramify_degree.tex) も整数になる。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |

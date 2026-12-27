@@ -2371,6 +2371,13 @@ PY
 [極値格子の二次係数](../../sections/divisor_intrinsic.tex) には各位置にちょうど一つの格子しかない。
 [内在的な判定](../../sections/divisor_intrinsic_test.tex) では極値で決まる格子に対して一周期の四項を調べる。
 
+[Weil 因子の整数移動](../../sections/divisor_picard.tex) によって
+[因子類群の捩れの位数](../../sections/divisor_picard_size.tex) は斜体の中心上の次元以下となる。
+[Picard 群は無限巡回](../../sections/divisor_picard_line.tex) である。
+
+各素因子で [両側分数イデアル](../../sections/divisor_ramify.tex) は根基の冪に限る。
+[分岐指数と跡双対](../../sections/divisor_ramify_trace.tex) から [指数で分母を許す因子の整数移動](../../sections/divisor_ramify_degree.tex) が得られる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
