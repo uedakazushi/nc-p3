@@ -5267,6 +5267,10 @@ PY
 
 [特異直線の留数](../../sections/walsh_iglines.tex) が [十五本全てで非零](../../sections/walsh_iglines_total.tex) であることが六圏の実現条件である。各直線上の [単純対象の二重被覆](../../sections/walsh_iglines_simple.tex) は、選んだ文字を含まない二対の三重点で分岐する。
 
+[超平面を変える四方向](../../sections/walsh_igslice.tex) を除くと [井草型の十五変数](../../sections/walsh_igslice_period.tex) を得る。[変形後の捩れ](../../sections/walsh_igslice_torsion.tex) は非零座標の添字を全て消す指標群となる。
+
+[二次細分と印の法二表示](../../sections/walsh_igquadratic.tex) は例外曲線での平方根を使う。[最小移動量と Brauer 類の位数](../../sections/walsh_igquadratic_test.tex) が二となる部分を [座標部分空間](../../sections/walsh_igquadratic_loci.tex) で記述する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
