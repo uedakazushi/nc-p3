@@ -5207,6 +5207,10 @@ PY
 
 [各矢の行列式が定める有限射](../../sections/walsh_normsep.tex) が [窓の射影枠の退化を排除](../../sections/walsh_normsep_limit.tex) し、[切断を固定した窓同型の極限](../../sections/walsh_normsep_faithful.tex) を与える。
 
+有理二重点の [反射的引戻し](../../sections/walsh_adepull.tex) と [全ての局所表現の頂点間の一致](../../sections/walsh_adepull_local.tex) により、[任意の有理二重点を許す切断の四束](../../sections/walsh_adepull_global.tex) を解消上に移せる。
+
+[解消上の Koszul 列](../../sections/walsh_adecut.tex) を動かして [格子の必要条件](../../sections/walsh_adecut_necessary.tex) を得る。[同じ印を持つ二つの実現](../../sections/walsh_adecut_specialize.tex) は切断の同型を窓に延ばせる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
