@@ -1490,6 +1490,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [合流の根系を八候補に制限](../../sections/ore_rootwall_blocks.tex) する。
 [滑らかな三次曲面の十五本の直線上のEckardt点](../../sections/ore_rootwall_cubic.tex) に対応する。
 
+[四つの最大配置](../../sections/ore_rootexamples.tex) を厳密計算し、
+[接円錐曲線の有無も含めた全十四型と最小Picard数](../../sections/ore_rootexamples_realize.tex) を実現した。
+[二本の指定に伴う重根の個数](../../sections/ore_rootexamples_marks.tex) を型ごとに求めた。
+
+[重根を許した四直線の復元](../../sections/ore_pairfold.tex)、
+[楕円鉛筆の同型と重根に対応するI4](../../sections/ore_pairfold_pencil.tex) により、
+[六方向の相異性を周期による分類から外した](../../sections/ore_pairfold_category.tex)。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、

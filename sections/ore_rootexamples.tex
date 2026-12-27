@@ -1,0 +1,41 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{二つの三角形と正多面体から得る全ての合流型}
+\label{sec:ore-rootexamples}
+
+\begin{lemma}[階数四の四配置]\label{lem:ore-rootexamples}
+六直線の根として、非特性部分 $A_4,2A_2$ で特性元の根がないもの、
+および非特性部分 $A_3,A_2+A_1$ に特性元の根が加わるものが実現する。
+\end{lemma}
+\begin{proof}
+$\varphi=(1+\sqrt5)/2,\ \zeta=(-1+\mathrm i\sqrt3)/2$ とする。
+六直線の双対点に次の四組を使う。
+\begin{enumerate}
+\item 正二十面体の六軸
+$(0,1,\pm\varphi),(1,\pm\varphi,0),(\pm\varphi,0,1)$。
+\item 座標三点と $(1,1,1),(1,\zeta,\zeta^2),(1,\zeta^2,\zeta)$。
+\item 二次曲線 $(1,x,x^2)$ 上の $0,1,-1,\mathrm i,-\mathrm i,\infty$。
+\item 同じ二次曲線上の $1,-1,\zeta,-\zeta,\zeta^2,-\zeta^2$。
+\end{enumerate}
+各列を $p_i=(a,b,c)$ とし、二次曲線判定の列を
+$(a^2,b^2,c^2,ab,ac,bc)$ とする。
+どの例でも三列の行列式が零の組はなく、
+二次曲線判定の行列式は順に $-320-144\sqrt5,-3\mathrm i\sqrt3,0,0$ である。
+共線性の検査は各分割 $ij,kl,rs$ につき
+\[
+                \det(p_i\times p_j,p_k\times p_l,p_r\times p_s)=0
+\]
+とする。該当する分割数と、それらの一つを取って
+一対も共有しないほかの該当分割を数えた次数列は次の通りである。
+上付きは反復回数とする。
+\[
+  (10;\ 6^{10}),\qquad(6;\ 2^6),\qquad
+                  (6;\ 4^6),\qquad(4;\ 0,2^3).
+\]
+これらの行列式の全展開は \path{computations/verify_ore_roots.py} にある。
+定理\ref{thm:ore-rootwall-blocks}の候補で、
+$A_j$ の各辺には同じ頂点を一つだけ持つ辺が $2(j-1)$ 本ある。
+これで六本ずつの二例も区別され、主張の根系を得る。
+\end{proof}
+
+\input{../sections/ore_rootexamples_realize}
+\input{../sections/ore_rootexamples_marks}
