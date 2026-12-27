@@ -1541,6 +1541,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [三次曲面と一般点からの復元](../../sections/ore_eightfields_detect.tex) を得た。
 [K3と一般点で作る八角形](../../sections/ore_eightfields_cycle.tex) を図示した。
 
+[一本の直線上の一点は節点四次とWeierstrass点](../../sections/ore_markbridge.tex) に対応する。
+[反転の三角形と三重点の全ての判別型](../../sections/ore_markbridge_reflection.tex) を三次曲面で表し、
+[判別五点が相異なるときの種数二による分類](../../sections/ore_markbridge_genus.tex) を得た。
+
+[交わらない直線を忘れると反転の三角形](../../sections/ore_markforget.tex) になり、
+[十六枚の群はW(D5)](../../sections/ore_markforget_monodromy.tex) となる。
+[分岐値上の印は尖点](../../sections/ore_markforget_cusp.tex) を与える。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
