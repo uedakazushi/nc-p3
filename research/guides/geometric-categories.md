@@ -4179,6 +4179,10 @@ PY
 
 [二移動の局所持上げ](../../sections/octad_normaltwist.tex) と [局所コホモロジーでの大域化](../../sections/octad_normaltwist_lift.tex) により [Walsh 内の法空間の射影化が特異楕円曲線のもう一つの鉛筆](../../sections/octad_normaltwist_normal.tex) になる。
 
+[交代部分の平方を含む相対局所式](../../sections/octad_twonew.tex) から [交叉の吹上げ上の有限平坦二重被覆](../../sections/octad_twonew_blowup.tex) を構成した。一般の [二十八節点から三十節点への移行](../../sections/octad_twonew_thirty.tex) で追加の二点の極限を重複度込みで与える。
+
+[単純の曲線への二つの逆転](../../sections/octad_axispair.tex) を使って、[一軸の二方向を二つの次数四の束で標識](../../sections/octad_axispair_zero.tex) する。[二次関係の因子の二枝と二節点が合流する四枝](../../sections/octad_axispair_quadric.tex) は接線が全て異なる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
