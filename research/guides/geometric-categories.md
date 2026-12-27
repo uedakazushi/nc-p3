@@ -2352,6 +2352,14 @@ PY
 各素因子で [格子の射影性](../../sections/divisor_local.tex) と [全階数での自由性](../../sections/divisor_local_free.tex) を示す。
 [極大整環の共役](../../sections/divisor_local_maximal.tex) はこの自由性から直接従う。
 
+関数体の類から [素因子で極大な整環](../../sections/divisor_brauer.tex) を選び、
+[余次元一の心を逆構成](../../sections/divisor_brauer_morita.tex) する。
+[全PI点の分類定理](../../sections/divisor_brauer_class.tex) は偏極なしの射影中心と一つの一般点のBrauer類だけを使う。対の同型も持ち上がる。
+
+[階数一格子の自己射層](../../sections/divisor_optimal.tex) を比べ、
+[任意の豊富な直線束での極値](../../sections/divisor_optimal_bound.tex) を取る。
+[逆構成](../../sections/divisor_optimal_recover.tex) は Hilbert 多項式の一次係数が最大の極大整環を一つ選び、その連接右加群圏を取るだけである。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
