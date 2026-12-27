@@ -5296,6 +5296,11 @@ PY
 
 [自己積での因子の跡](../../sections/walsh_nl.tex) から [固定した三次元多様体の切断の代数類](../../sections/walsh_nl_general.tex) を制限できる。この四次では [非常に一般の切断の Picard 群](../../sections/walsh_nl_quintic.tex) は超平面と五本の例外曲線で整数上生成される。
 
+[射影によるサイクルの移動](../../sections/walsh_residue.tex) から [楕円曲線への積分が消える鎖](../../sections/walsh_residue_chain.tex) を作ると、[留数と曲線の対](../../sections/walsh_residue_eval.tex) を二等分後の二捩れ点で計算できる。
+
+超平面の二乗を [Chow 群で二等分](../../sections/walsh_parity.tex) し、[例外曲面上でノルムを取る](../../sections/walsh_parity_norm.tex)。
+[Walsh に必要な解](../../sections/walsh_parity_choice.tex) では正規化上の超平面束が底の行列式束の引戻しと異なる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
