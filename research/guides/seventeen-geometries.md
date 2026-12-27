@@ -787,6 +787,10 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 [二次式の直交基底](../../sections/septic_two_frame.tex) と [三つの比](../../sections/septic_two_frame_values.tex) を使うと、順序付きの空間は [射影平面の四直線の補集合](../../sections/septic_two_frame_moduli.tex) となる。
 
+[七点からの三つの比](../../sections/septic_two_labels.tex) と [二捩れによる番号の対応](../../sections/septic_two_labels_map.tex) を使い、[種数二曲線を直接復元できる](../../sections/septic_two_labels_rigid.tex)。
+
+[分岐に直線を含む場合](../../sections/septic_two_four.tex) のうち三点が商で相異なるものは [位数四の自己同型を持つ種数二曲線](../../sections/septic_two_four_group.tex) と対応し、[四直線ではBolza曲線](../../sections/septic_two_four_bolza.tex) を得る。
+
 [八点と十二点の鉛筆](../../sections/interpolation_even.tex) の基底から特異点をたどり、[七次と中央の楕円曲線を復元](../../sections/interpolation_branch.tex) する。十二点では三次偏極の二乗を四つの錐で指定する。[配置空間上の大域Poisson構造](../../sections/pointed_elliptic.tex) は滑らかな範囲で有標楕円曲線と非零正則微分を記録する。[零スキーム、Casimir関数と一次項](../../sections/pointed_casimir.tex) から [両成分での圏の復元](../../sections/pointed_categories.tex) ができる。中央では [五次の楕円曲線のChow形式と六次元のPoisson多様体](../../sections/pencil_central.tex) でも分類できる。
 
 ## 全域の比較と逆構成
