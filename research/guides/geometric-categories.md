@@ -4099,6 +4099,10 @@ PY
 
 [次数の上界で基点を排除](../../sections/octad_weighted.tex) し、[長さ八の全因子の中心を E7 周期で求める](../../sections/octad_weighted_limits.tex)。[境界を保つ一般ファイバーの同型は全域に延びる](../../sections/octad_weighted_extension.tex)。
 
+[関数体上の格子同型を置換に戻し](../../sections/octad_bare.tex)、[八枚被覆と巡回部分群、四次の束の剰余を得る](../../sections/octad_bare_recover.tex)。[抽象的な中心の同型判定](../../sections/octad_bare_converse.tex) は滑らかな楕円曲線で全対称群の場合に成立する。
+
+[同じ中心を持つ圏の数](../../sections/octad_baremult.tex) と [被覆対合による符号](../../sections/octad_baremult_deck.tex) から、[巡回群の全生成元が実現される](../../sections/octad_baremult_generator.tex)。[全ての被約商で見えなかった差](../../sections/octad_baremult_example.tex) は不分岐な非零二捩れである。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
