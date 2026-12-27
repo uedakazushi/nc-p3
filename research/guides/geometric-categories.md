@@ -5251,6 +5251,10 @@ PY
 
 [捻った商スタックの心](../../sections/walsh_igstar.tex) で [三重点](../../sections/walsh_igstar_pairs.tex) の単純対象を数えると、四つある五点が [一つの井草座標](../../sections/walsh_igstar_mark.tex) を選ぶ。これが中心を同定した六圏の内在的な印となる。
 
+井草四次の [十六節点の接切断](../../sections/walsh_igtangent.tex) を [六点配置の余接平面](../../sections/walsh_igtangent_plane.tex) に射影し、[六接線の分岐と Kummer 四次](../../sections/walsh_igtangent_branch.tex) を復元する。
+
+被覆は接切断上で [二倍写像](../../sections/walsh_igdouble.tex) になる。[Weil 対とペンタッド](../../sections/walsh_igdouble_pairing.tex) が一致し、[単純対象一つを指定した井草型](../../sections/walsh_igdouble_class.tex) と十直線の反転が同じ Kummer 曲面で結ばれる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
