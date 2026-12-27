@@ -4209,6 +4209,12 @@ PY
 [曲面の導来圏から曲線への制限を復元](../../sections/octad_perfect.tex) する。
 [多重次数零の周期](../../sections/octad_perfect_period.tex) と代数群が残り、五つの根格子の型が導来同値で分離する。
 
+[完全複体から有界連接複体への延長](../../sections/octad_singularity.tex) により
+[節点の二つの枝](../../sections/octad_singularity_branches.tex) を特異圏の冪等完備化で比較できる。
+
+[一方の枝だけを定数倍する自己同型の境界](../../sections/octad_orient.tex) は、出る側なら逆数、入る側ならその定数になる。
+この差から [節点の置換とヤコビ多様体の符号](../../sections/octad_orient_degree.tex) が多重次数への作用を決める。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
