@@ -1417,6 +1417,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [Gale双対で抽象曲面は変わらず](../../sections/ore_quarterpull_gale.tex)、
 [Picard数十六なら二曲面を相互に復元](../../sections/ore_quarterpull_recover.tex) できる。
 
+[半スピン表現での符号の持上げ](../../sections/ore_signclass.tex) が
+[網のClifford類を解消へ延ばす](../../sections/ore_signclass_clifford.tex)。
+[その値は超越格子の平方の半分の偶奇](../../sections/ore_signclass_parity.tex) である。
+
+[代数的な特性元](../../sections/ore_oddcurve.tex) による消滅は
+[完全交叉上の奇数次数](../../sections/ore_oddcurve_up.tex) と
+[十五点を奇数重複度で通る奇数次の分裂曲線](../../sections/ore_oddcurve_plane.tex) の両方で判定できる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
