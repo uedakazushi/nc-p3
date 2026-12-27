@@ -1361,6 +1361,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二根の比の負号付きの値と繊維倍率の交換](../../sections/ore_exchange.tex) が [非常に一般で抽象 K3 が一致する二圏](../../sections/ore_exchange_count.tex) を与える。[一般点と整超越格子による復元](../../sections/ore_exchange_hodge.tex) では相手に一般性を課さない。
 
+[二つの差が比例すると積の Kummer](../../sections/ore_special.tex) となる。[正則二形式の付値による特殊化](../../sections/ore_special_volume.tex) で [交換を重根と調和の場合にも延長](../../sections/ore_special_swap.tex) し、反転との交叉では負号が変わった Legendre 曲線を得る。
+
+[調和での五点配置](../../sections/ore_harmonic.tex) に [一点と二つの持上げ](../../sections/ore_harmonic_six.tex) を加えると圏になる。[純平方と負の共通の K3 と Walsh](../../sections/ore_harmonic_intersection.tex) を比較し、[複比が定数なら非零二捩れで復元](../../sections/ore_harmonic_product.tex) する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
