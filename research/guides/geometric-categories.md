@@ -1710,6 +1710,18 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [II型Kulikov模型](../../sections/ore_kulikov_model.tex) では
 [面の選択が二重被覆の符号](../../sections/ore_kulikov_choice.tex) を与える。
 
+[二捩れの同時比較](../../sections/ore_endselect.tex) によって
+[一方を指定した抽象曲面だけから復元](../../sections/ore_endselect_intrinsic.tex) し、
+[二面が交換できる場合](../../sections/ore_endselect_unordered.tex) も決まる。
+
+負成分との交叉では [底の二次変更](../../sections/ore_third.tex) から
+[四枚の有理曲面のIII型模型](../../sections/ore_third_model.tex) を作る。
+[双対複体は球面](../../sections/ore_third_dual.tex) となる。
+
+[端の特異四ファイバー](../../sections/ore_outer.tex) から
+[III型では印なしに圏を復元](../../sections/ore_outer_recovery.tex) でき、
+[調和条件でWalshも検出](../../sections/ore_outer_walsh.tex) できる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
