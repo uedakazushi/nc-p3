@@ -2506,6 +2506,13 @@ PY
 [分岐付き中心だけで片側反転への所属が判定できる](../../sections/divisor_sixlines_class.tex)。
 [同じ対の上の圏の個数](../../sections/divisor_sixlines_count.tex) は上に有界ではない。
 
+中心は [偶数位数では二平面と四元群](../../sections/divisor_bellbase.tex)、
+[奇数位数では三成分と対合または四成分と重み付き射影空間](../../sections/divisor_bellbase_odd.tex)
+で記述できる。
+
+この成分内では [通常の反標準体積だけで射影中心と分岐付き中心の同型類が戻る](../../sections/divisor_bellvolume.tex)。
+各自己同型が分岐を保つとは限らない。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

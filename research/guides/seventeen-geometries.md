@@ -42,7 +42,7 @@
 | [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | [有理二重点切断は偏極 K3 と印の Weyl 軌道](../../sections/walsh_adeinverse_class.tex)。[三十節点の成分での孤立中心と向き](../../sections/walsh_severiclass_pair.tex)。[楕円正規五次の一般横断 A₁ は合流を含め二次対称積の二重切断](../../sections/walsh_bifull_class.tex)。複数の特異曲線の同時復元 | 高。捻った導来圏と周期写像 |
 | [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。[被約商は全五型](../../sections/octad_all.tex)で[導来同値も同じ分類](../../sections/octad_entire.tex)。[底を忘れた完全複体で非被約まで](../../sections/octad_abscenter_class.tex)、[一般点だけなら高々三類](../../sections/octad_galadd_counts.tex)。整な有限位数なら[一つの Brauer 類付き Fano 三次元多様体](../../sections/octad_fanoclass_result.tex)。[各同値による全二次式商の一斉移送](../../sections/octad_absaction.tex)。余次元一で消える自己同値の群 | 高。[安定非有理性](../../sections/octad_unramified_simple.tex) と圏の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
-| Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。中心の作用の比較 | 中。二つの交点が他の幾何を結ぶ |
+| Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。[PI 域の分岐付き中心からの認識](../../sections/divisor_sixlines_class.tex) と [体積だけで決まる中心](../../sections/divisor_bellvolume.tex)。PI 点から無限位数への変化 | 中。二つの交点が他の幾何を結ぶ |
 | Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
 | 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較。[等調和曲線の二鉛筆からも復元](../../sections/isolated_grid_pencils.tex) | 後続。被約化の限界と復元を証明 |
 | [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。特異Prymでの標識の復元 | 高。純平方と反転の共通部分への全射、Bell 片側反転との交叉 |
@@ -103,6 +103,8 @@
 [捩れ群環で六関係を計算](../../sections/divisor_mixedcover.tex) すると、この無限族は [Bell片側反転の偶数位数の点](../../sections/divisor_mixedcover_even.tex) になる。 [両交点](../../sections/divisor_mixedcover_odd.tex) と奇数部分の積で [片側反転の全PI点](../../sections/divisor_mixedcover_all.tex) を覆う。
 
 線型化できる作用は [半直積](../../sections/divisor_twolinear.tex) と [二交点](../../sections/divisor_twolinear_small.tex) および [その奇数部分との積](../../sections/divisor_twolinear_product.tex) に限る。 [半直積](../../sections/divisor_sixlines.tex) と [二交点](../../sections/divisor_sixlines_small.tex) の倍率を決めると、[片側反転への所属は分岐付き中心で判定](../../sections/divisor_sixlines_class.tex) でき、[各対上の圏の個数](../../sections/divisor_sixlines_count.tex) も決まる。
+
+中心は [二平面と四元群](../../sections/divisor_bellbase.tex) または [三成分と対合、四成分の分岐](../../sections/divisor_bellbase_odd.tex) を持つ重み付き射影空間から得られる。 この成分内では [通常の反標準体積が中心と分岐の同型類を決める](../../sections/divisor_bellvolume.tex)。
 
 ## 局所環上の復元と微小変形
 
