@@ -5292,6 +5292,10 @@ PY
 [割線の端点からの Gysin 写像](../../sections/walsh_chordbrauer.tex) を経由すると、[Brauer 群の唯一の非零類](../../sections/walsh_chordbrauer_group.tex) の留数がこの被覆に一致する。
 [Walsh 成分に現れる二重切断の同型](../../sections/walsh_chordbrauer_class.tex) は無標識のアーベル圏の同値と有界導来同値の両方を判定する。実現範囲は別問題である。
 
+[ノルムの二解](../../sections/walsh_bisection.tex) に対し、[階数二の束の二切断](../../sections/walsh_bisection_sections.tex) の外積で五節点が決まる。二解のそれぞれが [十次元の候補](../../sections/walsh_bisection_family.tex) を与える。
+
+[自己積での因子の跡](../../sections/walsh_nl.tex) から [固定した三次元多様体の切断の代数類](../../sections/walsh_nl_general.tex) を制限できる。この四次では [非常に一般の切断の Picard 群](../../sections/walsh_nl_quintic.tex) は超平面と五本の例外曲線で整数上生成される。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
