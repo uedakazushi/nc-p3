@@ -1516,6 +1516,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [別の辺上の五点の対称性](../../sections/ore_cubictriangle_shift.tex) を検出し、
 [反転の四直線の圏との関係](../../sections/ore_cubictriangle_classes.tex) を得た。
 
+[一辺を収縮した次数四のdel Pezzo曲面の判別五点](../../sections/ore_quintets.tex) を求め、
+[対合の一般性](../../sections/ore_quintets_symmetry.tex) と
+[他の二十六本での非対称性](../../sections/ore_quintets_unique.tex) を証明した。
+
+[Eckardt点のない曲面だけの判定](../../sections/ore_eightclasses.tex) と
+[三次元の族の一般点での八圏](../../sections/ore_eightclasses_count.tex)、
+[反転の四角形との次数八の関係](../../sections/ore_eightclasses_reflection.tex) を得た。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
