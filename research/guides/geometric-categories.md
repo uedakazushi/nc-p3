@@ -681,6 +681,14 @@ PY
 [負の固有空間の次元](../../sections/cubic_direction_norm_euler.tex) を使うと
 [正規化でのノルム公式](../../sections/cubic_direction_norm_trace.tex) は全ての特異化で成り立つ。
 
+[正規化の交点対応と一枚の曲面](../../sections/cubic_incidence.tex) に対し
+[楕円部分の偏極の次数](../../sections/cubic_incidence_dual.tex) と
+[有理成分の個数](../../sections/cubic_incidence_vertical.tex) を判定する。
+
+[九変曲点のアフィン平面](../../sections/cubic_incidence_affine.tex) による
+[平行移動の剛性](../../sections/cubic_incidence_affine_constants.tex) から、
+[正規化が分岐または分裂するとき圏は一つ](../../sections/cubic_incidence_affine_category.tex) と分かる。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
