@@ -1581,6 +1581,15 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [最大の不分岐な初等二被覆](../../sections/ore_levelcover_ordered.tex) となり、
 [種数二のレベル四の被覆](../../sections/ore_levelcover_jacobian.tex) に一致する。
 
+[反対端の奇な細分](../../sections/ore_oddneighbor.tex) は
+[双対の一対の一点](../../sections/ore_oddneighbor_mark.tex) になり、
+[負の圏の相互復元](../../sections/ore_oddneighbor_categories.tex) を与える。
+
+[Richelot辺に付く負の八圏](../../sections/ore_cutneighbor.tex) から
+[切断の四対一の対応](../../sections/ore_cutneighbor_four.tex) と
+[モノドロミー](../../sections/ore_cutneighbor_group.tex)、
+[始点を替える二価対応](../../sections/ore_cutneighbor_reverse.tex) を得た。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
