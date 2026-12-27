@@ -531,6 +531,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [Humbert曲線の二文字を替えた商](../../sections/plane_node_cusphumbert.tex) と [八点の分割](../../sections/plane_node_cusphumbert_inverse.tex) によって [被覆のPrymの楕円二因子と四節点の極限Prym](../../sections/plane_node_cusphumbert_prym.tex) が結び付く。 非常に一般の二乗の四逆像で [非同種な六曲線](../../sections/plane_node_cusptetra.tex) が [Jacobi多様体間の準同型](../../sections/plane_node_cusptetra_hom.tex) と [拡大への持上げ](../../sections/plane_node_cusptetra_group.tex) を決める。
 
+[自由な四元群](../../sections/plane_node_cuspforget.tex) により [無標識の種数三の全逆像](../../sections/plane_node_cuspforget_log.tex) は一つか二つで、[第二の分割はFricke対合](../../sections/plane_node_cuspforget_exchange.tex) で得られる。 [種数二の交換](../../sections/plane_node_cusptorelli.tex) と比べると [種数二、三、五の曲線を全て共有するのは一組だけ](../../sections/plane_node_cusptorelli_pair.tex) で、[楕円曲線で区別](../../sections/plane_node_cusptorelli_resolve.tex) できる。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。

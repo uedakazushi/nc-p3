@@ -8687,6 +8687,14 @@ PY
 [四面体の辺ごとの準同型](../../sections/plane_node_cusptetra_hom.tex) と
 [一般Jacobi多様体間の準同型の向き](../../sections/plane_node_cusptetra_group.tex) を決める。
 
+[八点上で自由な四元群](../../sections/plane_node_cuspforget.tex) を数え、
+[種数三だけでの全候補](../../sections/plane_node_cuspforget_log.tex) と
+[二候補の交換](../../sections/plane_node_cuspforget_exchange.tex) を求める。
+
+[種数二側の交換](../../sections/plane_node_cusptorelli.tex) と比較すると、
+[種数二、三、五が全て一致する二圏は一組](../../sections/plane_node_cusptorelli_pair.tex) だけで、
+[その一組も楕円曲線で区別](../../sections/plane_node_cusptorelli_resolve.tex) できる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
