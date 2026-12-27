@@ -110,6 +110,8 @@
 
 この交点の [反標準切断](../../sections/divisor_ruling.tex) を解消すると [楕円 K3 曲面](../../sections/divisor_ruling_kthree.tex) と [四次偏極に直交する根](../../sections/divisor_ruling_sections.tex) が得られる。 [無限遠の高さ一の切断](../../sections/divisor_height.tex) と [階数十七の原始格子](../../sections/divisor_height_lattice.tex) により [三次元の周期像と非常に一般の切断群](../../sections/divisor_height_period.tex) が分かる。
 
+[直交補の交点を半分にした偶格子](../../sections/divisor_half.tex) の [判別形式](../../sections/divisor_half_discriminant.tex) には二つの非零等方元がある。 [二つの拡大](../../sections/divisor_neighbors.tex) は主偏極の原始格子型になるが、[Kummer 性は判別群で排除](../../sections/divisor_neighbors_kummer.tex) できる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。

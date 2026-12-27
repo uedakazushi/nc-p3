@@ -2533,6 +2533,12 @@ PY
 [判別式の絶対値256の原始格子](../../sections/divisor_height_lattice.tex) を得る。
 [三次元の周期像](../../sections/divisor_height_period.tex) により、非常に一般の切断でこれがPicard格子となる。
 
+[交点を二で割っても偶格子になる](../../sections/divisor_half.tex)。
+[この格子の判別群の非零等方元](../../sections/divisor_half_discriminant.tex) は二つである。
+
+[二つの真の偶拡大](../../sections/divisor_neighbors.tex) は主偏極の原始格子型である。
+[Picard数十七の切断はKummer曲面ではない](../../sections/divisor_neighbors_kummer.tex)。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
