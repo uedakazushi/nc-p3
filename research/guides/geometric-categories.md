@@ -649,6 +649,14 @@ PY
 [半分の分岐因子の重複](../../sections/cubic_four_etalezero_divisor.tex) を示し、
 [エタール正規化での圏の一意性](../../sections/cubic_four_etalezero_class.tex) を得る。
 
+[正規化と一元・二元の重み付き集合](../../sections/cubic_normal.tex) から
+[微分または一枝での決定](../../sections/cubic_normal_unique.tex) と
+[二つの商の可換な場合への帰着](../../sections/cubic_normal_commute.tex) を得る。
+
+[二組の分岐四点](../../sections/cubic_normal_four.tex) の共通部分が
+[跡の線束](../../sections/cubic_normal_four_trace.tex) を決め、
+[反転の平方根への作用](../../sections/cubic_normal_four_square.tex) が重みの偶奇で分かる。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
