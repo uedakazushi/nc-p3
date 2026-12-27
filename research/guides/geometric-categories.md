@@ -6525,6 +6525,14 @@ PY
 [第二の中心だけを動かす方向を排除](../../sections/walsh_twinsdeform_vertical.tex) すると、
 [二つの Hodge 数はともに 4](../../sections/walsh_twinsdeform_hodge.tex) になる。
 
+[平行移動で固定される六軌道](../../sections/walsh_twinsfree.tex) を除く一般値で、
+[解消の単連結性](../../sections/walsh_twinsfree_pi.tex) から
+[位数 25 の普遍被覆](../../sections/walsh_twinsfree_cover.tex) が得られる。
+
+反転の [四固定点の符号](../../sections/walsh_twinsfixed.tex) を決めると、
+[種数 2 の平面四次の正規化](../../sections/walsh_twinsfixed_plane.tex) と
+[五本の有理曲線](../../sections/walsh_twinsfixed_locus.tex) が解消の固定部分になる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
