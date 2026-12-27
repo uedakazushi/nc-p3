@@ -4229,6 +4229,12 @@ PY
 [一般ファイバーの導来同値は関数体上の二束付き曲線と八点の同型](../../sections/octad_galcurve.tex) に等しい。
 [定数でない平行移動](../../sections/octad_galcurve_degree.tex) は二枚の直線成分だけに現れ、二根の積または和で表せる。
 
+[節点の像の交換](../../sections/octad_galcycle.tex) は二値が交互に並ぶ四角形に限られる。
+[全辺の二根の積の逆数](../../sections/octad_galcycle_inverse.tex) が第二の候補を与え、[分岐値八つの例](../../sections/octad_galcycle_sharp.tex) で二類を実現する。
+
+[加法型の一般ファイバーの全逆像](../../sections/octad_galadd.tex) では、一次係数の和が零になる直線だけを反転できる。
+[二成分で一類、三重点で高々二類、四重点で高々三類](../../sections/octad_galadd_counts.tex) となり [上限は実現する](../../sections/octad_galadd_sharp.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
