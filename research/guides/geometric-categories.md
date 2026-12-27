@@ -6477,6 +6477,14 @@ PY
 [楕円四次を通る二つの錐](../../sections/walsh_twinscones_vertex.tex) の
 [頂点を結ぶ直線](../../sections/walsh_twinscones_line.tex) で退化を判定できる。
 
+[安定拡大が残る平面](../../sections/walsh_twinsdisc.tex) は
+[二次同種写像の上の平面束](../../sections/walsh_twinsdisc_bundle.tex) となり、
+[第二の五次式の平方](../../sections/walsh_twinsdisc_square.tex) が二次式の行列式である。
+
+[第二曲線が一致する場合](../../sections/walsh_twinsopen.tex) は
+[二つの五元軌道](../../sections/walsh_twinsopen_diagonal.tex) だけで、
+[二つの五次式の補集合](../../sections/walsh_twinsopen_total.tex) で合流を含めて分類できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
