@@ -8630,6 +8630,14 @@ PY
 
 [算術種数五の抽象曲線と二点から戻る節点付き圏の全ファイバー](../../sections/plane_node_discriminant.tex)。[正規化の楕円因子](../../sections/plane_node_discriminant_jacobian.tex) から[各層での準同型の消滅](../../sections/plane_node_discriminant_hom.tex) が従う。
 
+[一尖点の四次と種数二](../../sections/plane_node_cusp.tex) から
+[六本の収縮](../../sections/plane_node_cusp_basis.tex) を行うと、
+[二つの交点型](../../sections/plane_node_cusp_vectors.tex) が九十の選択を与える。
+
+[二捩れの対と偶奇](../../sections/plane_node_cuspmark.tex) から
+[一尖点の圏と印を持つ種数二曲線](../../sections/plane_node_cuspmark_class.tex) の対応が得られる。
+[二つの四次元空間](../../sections/plane_node_cuspmark_spaces.tex) は有理である。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
