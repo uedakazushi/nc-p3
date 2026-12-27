@@ -8663,6 +8663,14 @@ PY
 [モジュラー曲線のFricke対合](../../sections/plane_node_cuspfricke_modular.tex) を与え、
 [負成分の周期一の部分族](../../sections/plane_node_cuspfricke_negative.tex) と対応する。
 
+[二つのPrymと第三の楕円商](../../sections/plane_node_cusptriple.tex) が
+[八次同種写像と二捩れ](../../sections/plane_node_cusptriple_kernel.tex) を定め、
+[加法拡大の分裂](../../sections/plane_node_cusptriple_split.tex) で第三の商を区別できる。
+
+[二捩れのある楕円曲線の座標](../../sections/plane_node_cuspcayley.tex) が
+[Cayley三次曲面](../../sections/plane_node_cuspcayley_class.tex) を与え、
+[非同種のときは偏極も復元](../../sections/plane_node_cuspcayley_bare.tex) できる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
