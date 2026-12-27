@@ -2399,6 +2399,14 @@ PY
 その位数が一般点の斜体の次元に達すると
 [交換子の形式が完全で整環は階数一の固有層の直和](../../sections/divisor_torsion_form.tex) となる。
 
+[最大アーベル被覆](../../sections/divisor_cover.tex) は各素因子で分岐指数が整環の指数を割る被覆を全て支配する。
+[残る分岐を付けた被覆の対数反標準体積](../../sections/divisor_cover_volume.tex) は64以下であり、
+捩れの位数が斜体の次元に達する場合に等号となる。
+
+被覆上では [指標ごとに整環の両側格子を加える](../../sections/divisor_descent.tex)。
+[同変層からの復元](../../sections/divisor_descent_equivalence.tex) は分岐上の固定点も含む。
+[大域切断の行列環](../../sections/divisor_descent_global.tex) は根基の位数と捩れの位数の積が斜体の次元を割ることを示す。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

@@ -86,6 +86,8 @@
 
 [中心を保つ自己同値](../../sections/divisor_kernel.tex) は [可逆両側格子](../../sections/divisor_kernel_invertible.tex) で表せる。[分岐付き因子類群の完全列](../../sections/divisor_kernel_exact.tex) を得る。 [中心と整数移動](../../sections/divisor_torsion.tex) を固定した [有限群](../../sections/divisor_torsion_size.tex) が上界に達すると [整環は固有層に分解](../../sections/divisor_torsion_form.tex) する。
 
+[分岐を制限した最大アーベル被覆](../../sections/divisor_cover.tex) の [対数反標準体積は64以下](../../sections/divisor_cover_volume.tex) である。 [被覆上の整環](../../sections/divisor_descent.tex) の [同変層からの復元](../../sections/divisor_descent_equivalence.tex) と [行列環の分解](../../sections/divisor_descent_global.tex) が得られる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
