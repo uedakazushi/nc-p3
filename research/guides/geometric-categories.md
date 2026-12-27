@@ -761,6 +761,14 @@ PY
 [四方向で分岐する曲線](../../sections/cubic_four_tate_curve.tex) と
 [二つの特別な底での商](../../sections/cubic_four_tate_special.tex) を求める。
 
+[全衝突での鉛筆の同型](../../sections/cubic_four_collision.tex) を確認し、
+[二つの判別因子](../../sections/cubic_four_collision_factors.tex) と
+[重複の型](../../sections/cubic_four_collision_types.tex) を決める。
+
+[節点の二枝](../../sections/cubic_four_node.tex) を無限遠と組にして
+[四点の複比](../../sections/cubic_four_node_cross.tex) を得る。
+[種数四で圏を分類](../../sections/cubic_four_node_category.tex) する第二の数は二重極の係数である。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
