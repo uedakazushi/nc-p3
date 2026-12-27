@@ -1686,6 +1686,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [次数十五の写像](../../sections/ore_igfivek_transfer.tex) により
 [向き付きの五つのK3曲面](../../sections/ore_igfivek_small.tex) を得る。
 
+[五次の判別式](../../sections/ore_igdecic.tex) は
+[標準特異点を持つ十次三次元多様体](../../sections/ore_igdecic_model.tex) を与え
+[Clebsch三次を一点に縮める](../../sections/ore_igdecic_collapse.tex)。
+
+[新しい二次元の種数二の族](../../sections/ore_ighurwitz.tex) に
+[分岐一点の交代群被覆](../../sections/ore_ighurwitz_cover.tex) と
+[K3曲面の鉛筆を結ぶ塔](../../sections/ore_ighurwitz_bridge.tex) が現れる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
