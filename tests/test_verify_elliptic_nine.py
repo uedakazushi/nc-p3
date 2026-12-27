@@ -15,6 +15,9 @@ class EllipticNineTests(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             _ = e.ONE / e.ZERO
 
+    def test_eisenstein_multiplier(self):
+        e.check_multiplier()
+
     def test_graph(self):
         for relation in e.RELATIONS:
             self.assertFalse(e.graph(relation))

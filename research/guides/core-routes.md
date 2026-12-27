@@ -174,7 +174,7 @@
 
 [可換零ファイバーの五次打切り](poisson-null-truncation.md)で初期形と高次の指標ブロックを検査する。
 
-[例外成分の明示三次同型](exceptional-cubic-transport.md)で三次の補正項と次数の最小性を検算する。
+[例外型の明示三次同型](exceptional-cubic-transport.md)で三次の補正項と次数の最小性を検算する。
 
 [六族の同時次数の下界](poisson-simultaneous-degree.md)で全置換縮約と五次の合成を検査する。
 

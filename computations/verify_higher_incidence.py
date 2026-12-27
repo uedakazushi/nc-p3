@@ -458,13 +458,17 @@ def compare_names(root, families):
     entries = [line.split("|")[1].strip() for line in guide.splitlines()
                if line.startswith(r"| $\mathrm{")]
     # b,c and d,e are the two unordered pairs in the dimension table.
-    symbols = [sym for sym, codes in families.items() if len(codes) == 1] + [
-        r"\mathrm{G}_{-i}", r"\mathrm{G}_{i}",
-        r"\mathrm{Ei}_{\omega^2}", r"\mathrm{Ei}_{\omega}",
-    ]
-    assert len(set(symbols)) == len(intro) == len(geometry) == len(entries) == 17
-    for sym, row, geo, entry in zip(symbols, intro, geometry, entries, strict=True):
-        code = families.get(sym, "b" if sym.startswith(r"\mathrm{G}") else "d")
+    pairs = {
+        r"\mathrm{G}_{\pm i}": (r"\mathrm{G}_{-i}", r"\mathrm{G}_{i}"),
+        r"\mathrm{Ei}_{\omega^{\pm1}}": (r"\mathrm{Ei}_{\omega^2}", r"\mathrm{Ei}_{\omega}"),
+    }
+    symbols = {}
+    for group, codes in families.items():
+        assert len({components[c] for c in codes}) == 1, group
+        symbols.update(zip(pairs.get(group, (group,)), codes, strict=True))
+    assert set(symbols.values()) == set(components)
+    assert len(symbols) == len(intro) == len(geometry) == len(entries) == 17
+    for (sym, code), row, geo, entry in zip(symbols.items(), intro, geometry, entries, strict=True):
         _, m, period = components[code]
         assert row[0] == geo[0] == "$" + sym + "$", sym
         assert int(geo[1]) == m and int(row[4]) == period and row[4] in geo[3].split(","), sym

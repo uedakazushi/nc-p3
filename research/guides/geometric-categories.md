@@ -935,7 +935,7 @@ PY
 また56本の交点数から互いに交わらない七本の集合を直接数え、鏡映の軌道と照合する。
 二番目は固有値が三重のときの三通りの部分因子である。最後の一つだけが三次曲面鉛筆型にも入る。
 
-## 複比六直線型、等調和五直線型、楕円例外の曲線
+## 複比六直線型、等調和五直線型、Gaussian型とEisenstein型の曲線
 
 [複比六直線型](../../sections/extra_category.tex) は二直線の上の四点ずつを四本で結んだ抽象曲線から戻る。
 交点の順序は付けない。四本のうちどの二本を同符号にするかは起点に依存する。
@@ -1097,7 +1097,7 @@ PY
 
 ### 等調和曲線の二鉛筆
 
-[二色で作る (2,2) 曲線](../../sections/isolated_grid.tex) は滑らかで、[二つの回転](../../sections/isolated_grid_rotations.tex) の積は三捩れ平行移動である。[二つの鉛筆の積](../../sections/isolated_grid_pencils.tex) で五直線に対応する圏が戻り、[片方の鉛筆に他方の中心を加えた三次偏極](../../sections/isolated_grid_three.tex) で二つの楕円例外が戻る。`python3 computations/verify_isolated_grid.py` で二つの判別式と移動の式を再現できる。
+[二色で作る (2,2) 曲線](../../sections/isolated_grid.tex) は滑らかで、[二つの回転](../../sections/isolated_grid_rotations.tex) の積は三捩れ平行移動である。[二つの鉛筆の積](../../sections/isolated_grid_pencils.tex) で五直線に対応する圏が戻り、[片方の鉛筆に他方の中心を加えた三次偏極](../../sections/isolated_grid_three.tex) でEisenstein型の二成分が戻る。`python3 computations/verify_isolated_grid.py` で二つの判別式と移動の式を再現できる。
 
 ### 対角環の曲面
 
@@ -1130,7 +1130,7 @@ PY
 [等調和五直線型](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
-[楕円例外](../../sections/elliptic_fixed_curves.tex) では位数3で三本の結線、
+[Gaussian型とEisenstein型](../../sections/elliptic_fixed_curves.tex) では位数3で三本の結線、
 位数4で二本の鎖または滑らかな二次曲線が現れる。後者の頂点は取付点での二接線の交点である。
 二番目の計算は位数4で分裂・非分裂を同時に扱い、頂点を使った三関係と中心の三交換子を確認する。
 
@@ -1315,7 +1315,7 @@ PY
 
 [次数方向の巡回積](../../sections/elliptic_nine_field.tex) を取ると [三成分の一般点は同じ可除環](../../sections/elliptic_nine_field_identity.tex) になる。内在的な二付値で [一次の最小部分の次元](../../sections/elliptic_nine_field_centers.tex) を測り、1を超える付値を選ぶと [三つの圏が二点の非空部分集合に対応](../../sections/elliptic_nine_field_classes.tex) する。二点から五直線、一点から楕円曲線と三直線が復元される。一般点だけからの五直線の復元には等調和五直線型という所属を使う。
 
-## 例外成分のねじれ三次曲線と種数二
+## 例外型のねじれ三次曲線と種数二
 
 [例外型の圏](../../sections/exceptional_curves.tex) の全域では、まず三次曲面鉛筆型と平面七点型の所属を調べる。
 両方の外では、曲線の共通のアフィン座標の微分を使う。ブロックの長さは

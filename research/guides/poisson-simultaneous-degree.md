@@ -1,6 +1,6 @@
 # 六族の同時次数の下界
 
-[主原稿](../../sections/poisson_simultaneous_degree.tex)。[例外成分での三次式](exceptional-cubic-transport.md)と[中央の滑らかな点](poisson-null-truncation.md)を使う。次数四以下の候補は例外点で三次項の二座標が決まり、この二座標から中央の点 U と方向 V での値と微分が決まる。
+[主原稿](../../sections/poisson_simultaneous_degree.tex)。[例外型での三次式](exceptional-cubic-transport.md)と[中央の滑らかな点](poisson-null-truncation.md)を使う。次数四以下の候補は例外点で三次項の二座標が決まり、この二座標から中央の点 U と方向 V での値と微分が決まる。
 
 次の Python 3、SymPy、NumPy の検算は第一基本定理による全置換を列挙する。入力の自己縮約を捨て、各文字対の順序と重複する有向辺の組を整理する。これらの操作の正当性は原稿に示す。配列 B,V,Z は本文の 2B,2V,4Z、U はそのまま。全成分は整数で、計算途中も絶対値 14 以下の入力と単位行列の積を各縮約で高々 4⁸ 個足し、交代化と対称化、微分、係数比較をしても符号付き 64 ビットに収まる。最後の値は有理数上の値である。
 

@@ -202,7 +202,31 @@ def normality():
     return True
 
 
+def check_multiplier():
+    """Check the cyclic matrix in sections/ternary_direct_cover.tex over Q(q)."""
+    A = ((0, 0, q-1), (1-q, 0, q*q-1), (1+2*q, 2+q, 3))
+    D = ((-1, q, -q*q), (-1, 0, q), (q, 1, 1))
+    indices = range(3)
+
+    def det(rows):
+        (a, b, c), (d, e, f), (g, h, i) = rows
+        return a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g)
+
+    assert det(A) == 3*(q-1)
+    # The characteristic polynomial is X^3 - q.
+    assert not sum(D[i][i] for i in indices)
+    assert not sum(D[i][j]*D[j][i] for i, j in product(indices, repeat=2))
+    assert det(D) == q
+    for i, j, k in product(indices, repeat=3):
+        x, y, z = LETTERS[i], LETTERS[j], LETTERS[k]
+        left = sum(r.get(x+y, 0)*row[k] for r, row in zip(RELATIONS, A))
+        right = sum(r.get(y+z, 0)*sum(d*a for d, a in zip(D[i], row))
+                    for r, row in zip(RELATIONS, A))
+        assert not left-right, x+y+z
+
+
 def main():
+    check_multiplier()
     assert all(not graph(p) for p in (*RELATIONS, G))
     assert multiply(G) and normality()
     assert tuple(quotient(n) for n in range(8)) == QUOTIENT_BASIS

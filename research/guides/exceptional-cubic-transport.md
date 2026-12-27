@@ -1,4 +1,4 @@
-# 例外成分の明示三次同型
+# 例外型の明示三次同型
 
 [主原稿](../../sections/exceptional_cubic_transport.tex)。[例外軌道と旗](../../sections/exceptional_boundary.tex)および[被約零ファイバー](../../sections/polynomial_null_poisson.tex)の対応を使う。線型群の第一基本定理は同じ本数の上下添字を持つ不変式が置換縮約で張られるという形だけ使う。
 
