@@ -1630,6 +1630,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [二ペンタッドに共通な二重被覆](../../sections/ore_igjoined_pair.tex) があり、
 [任意の三ペンタッド](../../sections/ore_igjoined_three.tex) でレベル四が戻る。
 
+六次上の [六十直線と二種類の交点](../../sections/ore_igsextic.tex) を
+[四直線で分岐する二重平面](../../sections/ore_igsextic_points.tex) を経て
+[標準類を保って解消する](../../sections/ore_igsextic_resolution.tex)。
+
+[標準模型](../../sections/ore_igcanonical.tex) の配置から
+[全双有理群](../../sections/ore_igcanonical_group.tex) と
+[種数二の被覆](../../sections/ore_igcanonical_field.tex) が戻る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
