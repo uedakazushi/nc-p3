@@ -5321,6 +5321,14 @@ PY
 [単純退化への変形](../../sections/walsh_binorm.tex) で [留数の持上げを移送](../../sections/walsh_binorm_transport.tex) できる。
 従って [分岐のない留数に対する一対一対応](../../sections/walsh_binorm_class.tex) は孤立点と円錐曲線の退化点の合流を全て許す。
 
+### 全 Walsh 中心の三次コホモロジー
+
+[任意の小近傍での三十消滅球面](../../sections/walsh_isotropic.tex) は [全中心の三次の交叉積](../../sections/walsh_isotropic_product.tex) を零にする。
+正則部分で同型な [射影的解消の三次の群](../../sections/walsh_isotropic_exceptional.tex) は例外集合への制限で検出できる。
+
+[二重切断の一次の群](../../sections/walsh_biprym.tex) と [Prym 部分の交叉形式](../../sections/walsh_biprym_form.tex) は四次の三次交叉形式の階数を正規化の分岐数として与える。
+[全中心の像](../../sections/walsh_biprym_image.tex) には分岐がなく、吹上げ後に残る二分枝の接触次数の和は五である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
