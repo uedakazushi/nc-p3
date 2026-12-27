@@ -1482,6 +1482,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [Picard数十六で抽象K3曲面と一平面だけ](../../sections/ore_lagmark_surface.tex) で分類できる。
 [同じ印を移すねじれた積分変換](../../sections/ore_lagmark_twisted.tex) でも同じである。
 
+[三交点の共線性と一組の根](../../sections/ore_matchroot.tex) を対応させる。
+[全ての平方負の二の根](../../sections/ore_matchroot_sign.tex) のうち
+[印の平面に入る非零の像が重根](../../sections/ore_matchroot_fibre.tex) を検出する。
+
+[六文字対称群の外部自己同型](../../sections/ore_rootwall.tex) で
+[合流の根系を八候補に制限](../../sections/ore_rootwall_blocks.tex) する。
+[滑らかな三次曲面の十五本の直線上のEckardt点](../../sections/ore_rootwall_cubic.tex) に対応する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
