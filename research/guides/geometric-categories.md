@@ -1345,6 +1345,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [積の定数因子](../../sections/ore_monomial_product.tex) は線束の貼合せに整合する。[合成は代数的な全射](../../sections/ore_monomial_product_bundle.tex) であり、[中間の圏が与える半アーベル多様体の主束](../../sections/ore_monomial_product_kernel.tex) となる。全埋込みについては単項式に移した後の分解を扱う。
 
+[二次錐の三つの切断と二本の固定母線](../../sections/ore_cover.tex) から、[平方四の束を持つ K3 曲面](../../sections/ore_cover_polar.tex) を作る。[複比で中央の切断を検出](../../sections/ore_cover_image.tex) できる。分岐の二次接触と三重点も扱う。
+
+[K3 の二条件と二つの差の輸送](../../sections/ore_quartic.tex) から錐上の自己同型を決定する。[非調和での圏と束付き K3 の往復](../../sections/ore_quartic_class.tex) は重根も含む。[母線の楕円曲面](../../sections/ore_quartic_fibres.tex) には一般に二つの I₀* と六つの I₂ がある。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
