@@ -2465,6 +2465,15 @@ PY
 [不変な捩れの平行移動](../../sections/divisor_invariant_translate.tex) が各組で自由に作用する。
 [体積32では各組の差が全て同じ二捩れか、全て無限位数](../../sections/divisor_invariant_two.tex) である。
 
+不変な捩れが各組に推移的に作用すると、[二段目の被覆で全分岐を解消](../../sections/divisor_tower.tex) できる。
+[各組の切断が一つの線型系にまとまり](../../sections/divisor_tower_paths.tex)、
+[二段目は射影三空間](../../sections/divisor_tower_space.tex) となる。合成被覆では非可換な群も許す。
+
+任意の有限Galois被覆で全ての分岐指数を実現すれば、
+[根基を用いた整環の拡大](../../sections/divisor_saturate.tex) は
+[余次元一でAzumaya](../../sections/divisor_saturate_azumaya.tex) となる。
+[射影三空間なら分裂束と群作用の倍率を得る](../../sections/divisor_saturate_split.tex)。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
