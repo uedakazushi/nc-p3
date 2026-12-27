@@ -1614,6 +1614,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [三十一のEnriques商と反転の十六圏](../../sections/ore_levelenriques_bijection.tex)、
 [井草型の圏と単純対象の個数](../../sections/ore_levelenriques_walsh.tex) を復元した。
 
+[節点と四点の忘却](../../sections/ore_ignodes.tex) により
+[単純対象の二重被覆](../../sections/ore_ignodes_cover.tex) を負の最小周期一と比較し、
+[レベル四の指数二の部分体](../../sections/ore_ignodes_level.tex) を得た。
+
+[中心を動かさない自己同値](../../sections/ore_igchoice.tex) と
+[十五節点のモノドロミー](../../sections/ore_igchoice_image.tex) の交わりから
+[次数十六の六十四成分](../../sections/ore_igchoice_classes.tex) を求めた。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
