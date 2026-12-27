@@ -2449,6 +2449,14 @@ PY
 [被約跡と体の跡の比較](../../sections/divisor_residue_trace.tex) により、残る分岐が被覆上の整環の跡双対を決める。
 [各標準対象の自己射](../../sections/divisor_residue_end.tex) にも同じ長さの式がある。
 
+一般点で分裂した被覆上の整環は [等間隔な格子列の安定化環](../../sections/divisor_chain.tex) となる。
+[単純な行格子の整数位置](../../sections/divisor_chain_rows.tex) で射が書ける。
+体積の比が平方因子を持たない場合、[残る分母がこの比を割る](../../sections/divisor_chain_degree.tex)。
+
+[一般点が単純な反射的格子](../../sections/divisor_row.tex) を分岐付き因子で表す。
+体積の比が平方因子を持たないとき、[各例外列の全ての射](../../sections/divisor_row_paths.tex) は線型系の切断、
+積は通常の積になる。[四組後の移動は被覆の分岐付き反標準類](../../sections/divisor_row_serre.tex) である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

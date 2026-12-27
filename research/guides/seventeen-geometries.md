@@ -92,7 +92,7 @@
 
 [四境界と極](../../sections/divisor_toric.tex) から [対角被覆](../../sections/divisor_toric_quotient.tex) を取り出すと、[量子型の判定は射影中心と分岐のトーリック性](../../sections/divisor_toric_class.tex) となる。 [対の実現条件](../../sections/divisor_lattice.tex) と [全自己同型の作用](../../sections/divisor_lattice_group.tex) は指標格子で読める。 [固定した対の上の全類](../../sections/divisor_fiber.tex) と [各分岐指数](../../sections/divisor_fiber_inertia.tex) が決まり、[同一中心で分岐なしの圏が任意に多数](../../sections/divisor_fiber_example.tex) となる。
 
-[最大被覆上の拡大](../../sections/divisor_blocks.tex) と [各項の重複度](../../sections/divisor_blocks_volume.tex) は [四組の充満強例外列と一般点の指数](../../sections/divisor_blocks_exceptional.tex) を与える。 [被覆に移した根基](../../sections/divisor_residue.tex) と [相対跡](../../sections/divisor_residue_trace.tex) で [全頂点での跡双対の長さ](../../sections/divisor_residue_end.tex) が分かる。
+[最大被覆上の拡大](../../sections/divisor_blocks.tex) と [各項の重複度](../../sections/divisor_blocks_volume.tex) は [四組の充満強例外列と一般点の指数](../../sections/divisor_blocks_exceptional.tex) を与える。 [被覆に移した根基](../../sections/divisor_residue.tex) と [相対跡](../../sections/divisor_residue_trace.tex) で [全頂点での跡双対の長さ](../../sections/divisor_residue_end.tex) が分かる。 分裂時には [格子列の安定化環](../../sections/divisor_chain.tex) と [行格子](../../sections/divisor_chain_rows.tex) で [残る分母](../../sections/divisor_chain_degree.tex) を制限できる。 [因子類の主等質空間](../../sections/divisor_row.tex) と [線型系の全ての積](../../sections/divisor_row_paths.tex)、[反標準類の移動](../../sections/divisor_row_serre.tex) が得られる。
 
 ## 局所環上の復元と微小変形
 
