@@ -6549,6 +6549,15 @@ PY
 [四次曲線の方程式](../../sections/walsh_twinsplane_ratio.tex) を得る。
 [曲線の取替えは超楕円対合](../../sections/walsh_twinsplane_exchange.tex) である。
 
+[固定三次は常に j = 1728](../../sections/walsh_twinsgauss.tex) で、
+[六つの内点で分岐](../../sections/walsh_twinsgauss_map.tex) する。
+[特異曲線を交換できる圏](../../sections/walsh_twinsgauss_classes.tex) はこの楕円曲線の開部分に対応する。
+
+[鉛筆の正規化](../../sections/walsh_twinslevel.tex) と
+[内部の分岐因子](../../sections/walsh_twinslevel_sextic.tex) は
+[モジュラー曲線の座標](../../sections/walsh_twinslevel_modular.tex) を与える。
+[二次式・判別式の検算](../../computations/verify_twins_exchange.py) では特殊化前に結果式を計算する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
