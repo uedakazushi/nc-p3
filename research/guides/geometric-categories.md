@@ -1353,6 +1353,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [標数五での六次多項式](../../sections/ore_picard.tex) を `python3 computations/verify_ore_picard.py` で検算する。[非常に一般の Picard 数 16](../../sections/ore_picard_rank.tex) と [判別式 64 の格子の貼合せ](../../sections/ore_picard_glue.tex) を得る。
 
+[二本を指定した六直線に分岐する二重平面](../../sections/ore_six.tex) に写す。[六方向から四本を戻す二候補](../../sections/ore_six_inverse.tex) を [相補な対への同時交換](../../sections/ore_six_criterion.tex) で同一視する。これは [Gale 変換と三点での二次変換](../../sections/ore_six_gale.tex) である。
+
+[二対の交換と共役な二方向を持つ二次曲線](../../sections/ore_conjugate.tex) で圏に対応する六点配置を記述した。[十五の射影中心の比較](../../sections/ore_conjugate_open.tex) は `python3 computations/verify_ore_six.py` で再現できる。[同じ二重平面が二つの圏を与える](../../sections/ore_conjugate_partner.tex)。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
