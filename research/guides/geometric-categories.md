@@ -2360,6 +2360,11 @@ PY
 [任意の豊富な直線束での極値](../../sections/divisor_optimal_bound.tex) を取る。
 [逆構成](../../sections/divisor_optimal_recover.tex) は Hilbert 多項式の一次係数が最大の極大整環を一つ選び、その連接右加群圏を取るだけである。
 
+任意の整環表示でも [単純対象の拡大による閉点](../../sections/divisor_space.tex)、[台と構造層](../../sections/divisor_space_sheaf.tex)、[一般点の類](../../sections/divisor_space_class.tex) が戻る。
+
+対を実現する条件を [階数一格子と四項の強例外列](../../sections/divisor_helix.tex) で指定する。
+[二つの周期](../../sections/divisor_helix_step.tex) と [三次の増大](../../sections/divisor_helix_cubic.tex) から解消の重複度が 1、4、6、4、1 になる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
