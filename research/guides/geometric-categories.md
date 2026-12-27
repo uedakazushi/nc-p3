@@ -4115,6 +4115,10 @@ PY
 
 [算術種数 21 の曲線からの二つの次数 12 の射](../../sections/octad_twomaps.tex) に[曲面上の許容条件](../../sections/octad_twomaps_range.tex) を課す。[楕円四次の反転の全域で圏を分類](../../sections/octad_twomaps_class.tex) し、二対合の積から位数が戻る。
 
+[二面体群による共通商](../../sections/octad_join.tex) は有限位数と単純分岐で [二十八本の双接線の交点写像](../../sections/octad_join_bitangent.tex) となる。[底への射も添えて中心の抽象同型類を分類](../../sections/octad_join_recover.tex) し、一般には一射で足りる。
+
+[五次元のサイクルのノルム](../../sections/octad_prym.tex) は二束の差の負の三倍である。[一般の鉛筆で中間 Jacobi 多様体上の一点を巡回部分群に替えると中心が残る](../../sections/octad_prym_cyclic.tex)。[二倍と Brauer 剰余の二つの完全列](../../sections/octad_prym_residue.tex) で偶数位数の曖昧さを比較する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
