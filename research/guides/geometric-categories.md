@@ -673,6 +673,14 @@ PY
 [長さ二での射影直線の付加](../../sections/cubic_direction_attach.tex) により
 [接触方向の曲線が区別する圏](../../sections/cubic_direction_category.tex) を求める。
 
+[九つの長さ三の点](../../sections/cubic_direction_map.tex) から
+[三重平面の値を指定しない直線の写像](../../sections/cubic_direction_map_inverse.tex) で圏を分類する。
+[交点対応の三角形](../../sections/cubic_direction_map_graph.tex) からも偏極が戻る。
+
+[六次元局所系の分岐](../../sections/cubic_direction_norm.tex) と
+[負の固有空間の次元](../../sections/cubic_direction_norm_euler.tex) を使うと
+[正規化でのノルム公式](../../sections/cubic_direction_norm_trace.tex) は全ての特異化で成り立つ。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
