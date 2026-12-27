@@ -1670,6 +1670,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [指定を保つ置換](../../sections/ore_igspecial_counts.tex) により
 [対称な六点での同一視](../../sections/ore_igspecial_all.tex) を得る。
 
+[四群の商にある鉛筆](../../sections/ore_igpencil.tex) は
+[十二節点と六直線](../../sections/ore_igpencil_nodes.tex) を持ち
+[次数六の準偏極K3曲面](../../sections/ore_igpencil_kthree.tex) を与える。
+
+[標準形式の降下](../../sections/ore_igkodaira.tex) により
+[四群商の飯高写像](../../sections/ore_igkodaira_klein.tex) と
+[小平次元零の交代群商とClebsch三次](../../sections/ore_igkodaira_clebsch.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
