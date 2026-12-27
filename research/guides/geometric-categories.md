@@ -1457,6 +1457,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [解消のねじれた圏と完全交叉の導来同値](../../sections/ore_spinmckay_equivalence.tex) を得る。
 [例外曲線の像は非分裂拡大の全体](../../sections/ore_spinmckay_curve.tex) である。
 
+[ねじれた導来圏が決める抽象曲面](../../sections/ore_spinhodge.tex) と
+[偶部分からの一意な整数拡大](../../sections/ore_spinhodge_lattice.tex) を使う。
+[Picard数が跳ぶ場合の原始埋込み](../../sections/ore_spinhodge_period.tex) を区別する。
+
+[六本の星の貼合せ](../../sections/ore_sixperiod.tex) で
+[平方負の一の壁を検出](../../sections/ore_sixperiod_roots.tex) する。
+[壁の外の全ての正の周期から六直線を復元](../../sections/ore_sixperiod_plane.tex) できる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
