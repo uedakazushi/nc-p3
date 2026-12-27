@@ -4031,6 +4031,10 @@ PY
 
 [曲線の両側の変異を球面捻りで比較](../../sections/octad_spherical.tex) すると、[共通商の心には対角イデアルの変換による起点の移動](../../sections/octad_spherical_diagonal.tex)、[三次元の圏には全標準対象の一歩の移動](../../sections/octad_spherical_helix.tex) を得る。
 
+[曲線への左随伴の二項](../../sections/octad_joining.tex) と [四項上の全ての矢と積](../../sections/octad_joining_arrows.tex) を求めると、[共通商への導来制限で三次元の圏と曲線の圏を貼る](../../sections/octad_joining_derived.tex) ことが分かる。
+
+[七関係の片側の剛性](../../sections/octad_specialize.tex) と [中心元の直線](../../sections/octad_specialize_relation.tex) を使い、[四つの標準対象を比較](../../sections/octad_specialize_objects.tex) する。[吹き上げのファイバーへの制限は一つの二次式商への導来制限](../../sections/octad_specialize_functor.tex) に一致する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
