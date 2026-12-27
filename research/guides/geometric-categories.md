@@ -6445,6 +6445,14 @@ PY
 [指定の交換の負固有空間](../../sections/walsh_twins_contact_normal.tex) で開くと、
 [五点の完全線型系](../../sections/walsh_twins_contact_linear.tex) が現れる。
 
+[二つの例外因子の底](../../sections/walsh_twins_brauer.tex) の一次の群から
+[Gysin 行列](../../sections/walsh_twins_brauer_matrix.tex) を求め、
+[Brauer 群を対角の二捩れと同定](../../sections/walsh_twins_brauer_group.tex) する。
+
+[偏極の半分の局所類](../../sections/walsh_twins_parity.tex) により
+[奇数条件](../../sections/walsh_twins_parity_test.tex) が成り立ち、
+[実現する二つの類](../../sections/walsh_twins_parity_pair.tex) が決まる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
