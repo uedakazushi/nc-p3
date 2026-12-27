@@ -641,6 +641,14 @@ PY
 [二乗がマイナス二倍の自己準同型](../../sections/cubic_four_splitmark_fricke.tex) で決まる。
 [二圏を与える可約曲線は一つ](../../sections/cubic_four_splitmark_class.tex) である。
 
+[平行移動のグラフ上の切断](../../sections/cubic_four_etale.tex) と
+[四つの変曲点での符号変更](../../sections/cubic_four_etale_sign.tex) から
+[エタール正規化での Veronese 曲面と二十七点](../../sections/cubic_four_etale_extra.tex) を得る。
+
+[孤立点での平方根の一意性](../../sections/cubic_four_etalezero.tex) と
+[半分の分岐因子の重複](../../sections/cubic_four_etalezero_divisor.tex) を示し、
+[エタール正規化での圏の一意性](../../sections/cubic_four_etalezero_class.tex) を得る。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
