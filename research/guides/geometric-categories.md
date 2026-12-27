@@ -4103,6 +4103,10 @@ PY
 
 [同じ中心を持つ圏の数](../../sections/octad_baremult.tex) と [被覆対合による符号](../../sections/octad_baremult_deck.tex) から、[巡回群の全生成元が実現される](../../sections/octad_baremult_generator.tex)。[全ての被約商で見えなかった差](../../sections/octad_baremult_example.tex) は不分岐な非零二捩れである。
 
+[全 Picard 格子での周期を取った同種写像](../../sections/octad_abelian.tex) により [境界上での恒等を指定](../../sections/octad_abelian_mark.tex) できる。[始域の置換群と終域の Weyl 群で割る図式](../../sections/octad_abelian_quotient.tex) が中心の有限射になる。
+
+[三つの根の条件の次数](../../sections/octad_nodalcount.tex) と[判別因子の重複度](../../sections/octad_nodalcount_discriminant.tex) より、[一般の鉛筆の全空間には `18m−8` 個の節点](../../sections/octad_nodalcount_threefold.tex) がある。八点の衝突での特異ファイバー十六個では全空間は滑らかである。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
