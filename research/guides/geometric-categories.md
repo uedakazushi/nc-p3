@@ -1498,6 +1498,15 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [楕円鉛筆の同型と重根に対応するI4](../../sections/ore_pairfold_pencil.tex) により、
 [六方向の相異性を周期による分類から外した](../../sections/ore_pairfold_category.tex)。
 
+[直線に沿って滑らかな三次曲面を分岐二点と判別五点から復元](../../sections/ore_tritangent.tex) し、
+[鉛筆を固定する自己同型](../../sections/ore_tritangent_kernel.tex) と
+[重複度による特異点の分類](../../sections/ore_tritangent_singular.tex) を与えた。
+
+[直線上の二点を同時反転まで指定](../../sections/ore_cubicmark.tex) し、
+[三組を交換する対合](../../sections/ore_cubicmark_exchange.tex) によって
+[次数十二の圏を三次曲面で分類](../../sections/ore_cubicmark_category.tex) する。
+[調和の場合の追加の印](../../sections/ore_cubicmark_harmonic.tex) も記した。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
