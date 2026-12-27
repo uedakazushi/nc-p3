@@ -5310,6 +5310,11 @@ PY
 二重切断から四次を作り、非零の Brauer 類を持ち上げて [K3 切断の印](../../sections/walsh_bimark_formula.tex) を得る。そこから四束の Hom を取る。
 三つの非零二捩れの二つは切断の捻り、残る一つは留数になる。
 
+[割線の錐](../../sections/walsh_bireg.tex) を類群で排除し、[二つの原始な因子類](../../sections/walsh_bireg_primitive.tex) を使うと、[一般横断型だけを指定した四次の逆構成](../../sections/walsh_bireg_inverse.tex) では特異点の個数を仮定する必要がない。
+
+[退化ファイバーでの境界](../../sections/walsh_bitrace.tex) と [二端点のトレース](../../sections/walsh_bitrace_kernel.tex) により Brauer 群を計算する。
+[分岐のない指標](../../sections/walsh_bitrace_unramified.tex) の外に出るには二重直線が少なくとも二か所必要である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
