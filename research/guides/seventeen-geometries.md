@@ -779,6 +779,10 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 [実乗法の符号対](../../sections/septic_two_realmark.tex) が正規化の点を定める。[主偏極への変換](../../sections/septic_two_realmark_principal.tex) で [相異なる七点の対数型の圏](../../sections/septic_two_realmark_log.tex) を分類できる。
 
+[実乗法格子](../../sections/septic_two_realbase.tex) を使うと [対角線の像](../../sections/septic_two_realbase_model.tex) を除いた [対称Hilbertモジュラー曲面](../../sections/septic_two_realbase_period.tex) が現れる。
+
+[積主偏極は二次同種写像](../../sections/septic_two_realcurve.tex) で尽くされる。[三点組の対合による像](../../sections/septic_two_realcurve_orbit.tex) により、[実乗法を持つ種数二曲線と楕円曲線の場合](../../sections/septic_two_realcurve_theta.tex) を区別できる。
+
 [八点と十二点の鉛筆](../../sections/interpolation_even.tex) の基底から特異点をたどり、[七次と中央の楕円曲線を復元](../../sections/interpolation_branch.tex) する。十二点では三次偏極の二乗を四つの錐で指定する。[配置空間上の大域Poisson構造](../../sections/pointed_elliptic.tex) は滑らかな範囲で有標楕円曲線と非零正則微分を記録する。[零スキーム、Casimir関数と一次項](../../sections/pointed_casimir.tex) から [両成分での圏の復元](../../sections/pointed_categories.tex) ができる。中央では [五次の楕円曲線のChow形式と六次元のPoisson多様体](../../sections/pencil_central.tex) でも分類できる。
 
 ## 全域の比較と逆構成

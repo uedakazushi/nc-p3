@@ -396,6 +396,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [主偏極への移行](../../sections/septic_two_realmark_principal.tex) を用いると、
 [対数型の七点の圏と主偏極曲面の一対一対応](../../sections/septic_two_realmark_log.tex) が得られる。
 
+[実二次体の整格子](../../sections/septic_two_realbase.tex) を用い、
+[積偏極に当たる対角線](../../sections/septic_two_realbase_model.tex) を除いて
+[二つの上半平面の商](../../sections/septic_two_realbase_period.tex) を得る。
+
+[次数二の同種写像と積主偏極](../../sections/septic_two_realcurve.tex) は
+[対合の二点軌道](../../sections/septic_two_realcurve_orbit.tex) で検出できる。
+[残りは実乗法付き種数二曲線](../../sections/septic_two_realcurve_theta.tex) が分類する。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
