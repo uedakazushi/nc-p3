@@ -4249,6 +4249,15 @@ PY
 [一般点と全体での点差](../../sections/octad_relclass.tex) を比較する。二つの符号が一致しないときは各直線の二枚被覆の自己同型で束を合わせられる。
 [底上の相対圏は全ての被約型で三次元の圏を分類](../../sections/octad_relclass_theorem.tex) する。一般点だけで残った二類や三類の例も分離できる。
 
+### 底の作用を忘れた相対圏
+
+[四移動の矢への作用](../../sections/octad_serre.tex) を Koszul 解消で確かめる。
+[完全複体の貼合せと逆 Serre 関手](../../sections/octad_serre_glue.tex) を使えば、底上の作用を入れずに反標準切断を調べられる。
+
+[曲線部分での反標準切断](../../sections/octad_abszero.tex) は二本の係数を持つ。
+[特異点を含む Cartier 因子](../../sections/octad_abszero_reduced.tex) によって被約な場合の消滅を完全複体で証明し、
+[冪零に作用する厚い部分](../../sections/octad_abszero_thick.tex) に曲線上の有界連接複体を含める。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
