@@ -5263,6 +5263,10 @@ PY
 
 [三十一の埋込みの周期](../../sections/walsh_igwalls.tex) は判別式四と五だけが障害となる。高い Picard 数でも [標準被覆上の引戻し](../../sections/walsh_igwalls_cover.tex) が得られ、[十直線と二つの三角形](../../sections/walsh_igwalls_types.tex) で指定の印と一致する。
 
+[最小判別式](../../sections/walsh_igrealize.tex) と [全ての消滅部分空間](../../sections/walsh_igrealize_period.tex) を実現し、[六類の一致の五通り](../../sections/walsh_igrealize_table.tex) を分類する。[有限部分の全列挙](../../computations/verify_walsh_igusa.py) も参照。
+
+[特異直線の留数](../../sections/walsh_iglines.tex) が [十五本全てで非零](../../sections/walsh_iglines_total.tex) であることが六圏の実現条件である。各直線上の [単純対象の二重被覆](../../sections/walsh_iglines_simple.tex) は、選んだ文字を含まない二対の三重点で分岐する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
