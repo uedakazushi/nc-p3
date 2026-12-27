@@ -6469,6 +6469,14 @@ PY
 [楕円曲線の切断と二捩れの基底で圏を分類](../../sections/walsh_twins_class_pair.tex) する。
 [抽象中心を共有する二圏](../../sections/walsh_twins_class_degree.tex) は一般には導来同値でも異なる。
 
+[零点を持つ切断の五次式](../../sections/walsh_twinsext.tex) の補集合は
+[安定拡大の空間](../../sections/walsh_twinsext_open.tex) で、
+[三次と二次の逆変換](../../sections/walsh_twinsext_cubic.tex) が両者を結ぶ。
+
+[特異二次超曲面の頂点](../../sections/walsh_twinscones.tex) は切断上にあり、
+[楕円四次を通る二つの錐](../../sections/walsh_twinscones_vertex.tex) の
+[頂点を結ぶ直線](../../sections/walsh_twinscones_line.tex) で退化を判定できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
