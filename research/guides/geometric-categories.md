@@ -5301,6 +5301,15 @@ PY
 超平面の二乗を [Chow 群で二等分](../../sections/walsh_parity.tex) し、[例外曲面上でノルムを取る](../../sections/walsh_parity_norm.tex)。
 [Walsh に必要な解](../../sections/walsh_parity_choice.tex) では正規化上の超平面束が底の行列式束の引戻しと異なる。
 
+[井草型からの稠密性](../../sections/walsh_bispread.tex) の後、[五本の例外曲線を保つ印の極限](../../sections/walsh_bispread_cut.tex) と切断を固定した同型の極限から [第二の解の全点](../../sections/walsh_bispread_all.tex) が Walsh に実現する。
+
+### 楕円正規五次の五節点型での幾何的な逆写像
+
+[圏同値と二重切断の一対一対応](../../sections/walsh_bimark_class.tex) では、曲線上に十退化点、曲線外に五節点を持つ Walsh 中心を扱う。
+[類群の仮定は自動的](../../sections/walsh_bimark.tex) である。
+二重切断から四次を作り、非零の Brauer 類を持ち上げて [K3 切断の印](../../sections/walsh_bimark_formula.tex) を得る。そこから四束の Hom を取る。
+三つの非零二捩れの二つは切断の捻り、残る一つは留数になる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
