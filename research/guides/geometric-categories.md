@@ -4051,6 +4051,10 @@ PY
 
 [拡大を捻り複体で移す](../../sections/octad_localmodel.tex) と [球面単純の各ブロックは前射影代数、孤立する等方単純の各ブロックは滑らかな曲面の一点](../../sections/octad_localmodel_blocks.tex) である。[周囲の曲面の中で生成する導来圏](../../sections/octad_localmodel_derived.tex) も決まる。
 
+[必要な McKay 図形](../../sections/octad_mckay.tex) から、[位数が有限なら同変な曲面の原点、無限なら不変部分が零の部分圏](../../sections/octad_mckay_equivalence.tex) を得る。
+
+[反標準環の局所化](../../sections/octad_open.tex) の [随伴次数環は曲線の束で記述できる](../../sections/octad_open_grade.tex)。有限位数で中心上有限なら [中心の特異点は周期零の根系の各因子と一致する](../../sections/octad_open_complete.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
