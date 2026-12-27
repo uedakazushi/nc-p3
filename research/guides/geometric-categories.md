@@ -5167,6 +5167,10 @@ PY
 
 [例外集合上の三次ホモロジー](../../sections/walsh_unramified.tex) を使い [正則部分からの不分岐判定](../../sections/walsh_unramified_test.tex) と [指数の公式](../../sections/walsh_unramified_local.tex) を得た。[全リンクに捩れがなければ抽象中心と不分岐生成元で圏を分類](../../sections/walsh_unramified_abstract.tex) し、二重被覆では向きを忘れられる。
 
+[枝の同時分解](../../sections/walsh_chain.tex) は被約Walsh近傍全体で底変更なしに可能である。[各順序の小解消の例外鎖](../../sections/walsh_chain_resolution.tex) で [連続する積のイデアルの次数](../../sections/walsh_chain_degrees.tex) が各成分を区別する。
+
+[巡回商曲面での分裂](../../sections/walsh_flag.tex) と [二行二列表示](../../sections/walsh_flag_matrix.tex) から、[完備代数は枝の完全旗](../../sections/walsh_flag_order.tex) で書ける。[法四の巡回順序と間隔](../../sections/walsh_flag_weights.tex) が旗と単純の各頂点次元を復元する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
