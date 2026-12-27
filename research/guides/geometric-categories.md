@@ -2301,6 +2301,12 @@ PY
 [高次消滅と生成の一様性](../../sections/divisor_class.tex) を使えば、標準列の像が四移動で揃うことを仮定せず [射の次元を比較](../../sections/divisor_class_growth.tex) できる。
 [余次元一の心だけで全十七成分を復元](../../sections/divisor_class_equivalence.tex) する。アーベル圏同値の間の自然同型も一意に持ち上がる。
 
+さらに [二段の非負準同型](../../sections/divisor_open.tex) により、除かれた部分が次元一以下かどうかを判定できる。
+[どの曲線や点を除いても同値は一意に延長](../../sections/divisor_open_extend.tex) し、除いた部分も対応させる。
+
+[左右の反変同値](../../sections/divisor_perverse.tex) は余次元一の三角商に降りる。
+各コホモロジーの [捩れなし部分と有限長部分](../../sections/divisor_perverse_edge.tex) が双対の二つの次数に分かれる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
