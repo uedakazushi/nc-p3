@@ -4043,6 +4043,10 @@ PY
 
 [曲線外の単純](../../sections/octad_exact.tex) と [余分なコホモロジーの剛性](../../sections/octad_exact_rigid.tex) を調べ、[周期零の根から共面四点を作る](../../sections/octad_exact_wall.tex)。[全ての導来同値が全体シフトを除いて心を保つ条件](../../sections/octad_exact_criterion.tex) は周期零の根がないことである。
 
+[零周期の正根を有限型とアフィン型に整理し](../../sections/octad_radical.tex)、[各変換でその符号が保たれる](../../sections/octad_radical_sign.tex) ことを使って、[指定した単純根を高さ二以下へ下げる](../../sections/octad_radical_descent.tex)。
+
+[平面と二次曲線から全ての球面単純を実現](../../sections/octad_dynkin.tex) すると、[拡大グラフは無限位数なら有限型、有限位数ならアフィン型](../../sections/octad_dynkin_graph.tex) となる。[周期を固定する実根の鏡映は全て球面捻りで実現できる](../../sections/octad_dynkin_action.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
