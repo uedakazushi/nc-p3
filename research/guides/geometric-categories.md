@@ -1662,6 +1662,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [ベクトルの原点](../../sections/ore_igvector_fixed.tex) を与え、
 [六十四成分は四軌道](../../sections/ore_igvector_orbits.tex) に分かれる。
 
+[安定群と整合する符号](../../sections/ore_igforget.tex) を選ぶと
+[四つの分類空間](../../sections/ore_igforget_quotient.tex) が
+[被覆自己同型](../../sections/ore_igforget_unique.tex) まで分かる。
+
+[安定群の全型](../../sections/ore_igspecial.tex) と
+[指定を保つ置換](../../sections/ore_igspecial_counts.tex) により
+[対称な六点での同一視](../../sections/ore_igspecial_all.tex) を得る。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
