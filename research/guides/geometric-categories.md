@@ -2491,6 +2491,12 @@ PY
 [二指標と誘導表現による構成](../../sections/divisor_indextwo_action.tex) から
 [任意の四の倍数で二平面に分岐する無限族](../../sections/divisor_indextwo_family.tex) を得る。
 
+[六直線の母数を読む六関係](../../sections/divisor_mixedcover.tex) を不変部分で構成すると、
+[四乗の位数が偶数の全点](../../sections/divisor_mixedcover_even.tex) はこの無限族に一致する。
+
+[二交点の位数16の群](../../sections/divisor_mixedcover_odd.tex) から奇数位数の場合も作れる。
+従って [Bell片側反転の全PI点](../../sections/divisor_mixedcover_all.tex) がこの体積を持つ。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

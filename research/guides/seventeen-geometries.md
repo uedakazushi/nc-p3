@@ -100,6 +100,8 @@
 
 体積32の有限群商では [指数二の可換部分群](../../sections/divisor_commutator.tex) と [固定二直線](../../sections/divisor_commutator_plane.tex) があり、[位数16を超える場合の線型化](../../sections/divisor_commutator_dichotomy.tex) が従う。 [倍率の延長](../../sections/divisor_indextwo.tex) と [誘導表現](../../sections/divisor_indextwo_action.tex) を使い、[二平面で分岐する非可換な無限族](../../sections/divisor_indextwo_family.tex) が得られる。
 
+[捩れ群環で六関係を計算](../../sections/divisor_mixedcover.tex) すると、この無限族は [Bell片側反転の偶数位数の点](../../sections/divisor_mixedcover_even.tex) になる。 [両交点](../../sections/divisor_mixedcover_odd.tex) と奇数部分の積で [片側反転の全PI点](../../sections/divisor_mixedcover_all.tex) を覆う。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
