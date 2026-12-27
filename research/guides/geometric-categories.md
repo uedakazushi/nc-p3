@@ -2390,6 +2390,15 @@ PY
 [全PI点の射影中心と分岐は対数Fano対](../../sections/divisor_klt_pair.tex) であり、
 [反標準錐は標準特異点](../../sections/divisor_klt_cone.tex) を持つ。
 
+中心を保つ自己同値は [両側格子](../../sections/divisor_kernel.tex) で表せる。
+[分岐の根基の全ての冪が大域的に可逆](../../sections/divisor_kernel_invertible.tex) となる点に余次元一の復元を使う。
+[自己同値群の完全列](../../sections/divisor_kernel_exact.tex) の核は分岐指数を分母に許す因子類群である。
+
+[中心と整数移動をともに指定](../../sections/divisor_torsion.tex) したときの核は
+[分岐付き因子類群の捩れ](../../sections/divisor_torsion_size.tex) である。
+その位数が一般点の斜体の次元に達すると
+[交換子の形式が完全で整環は階数一の固有層の直和](../../sections/divisor_torsion_form.tex) となる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
