@@ -5235,6 +5235,10 @@ PY
 
 一般横断切断で [偏極の四乗根と射影移動](../../sections/walsh_classcut.tex) を照合すると [中心の因子類群](../../sections/walsh_classcut_group.tex) が偏極と例外格子の飽和から戻る。[反対窓の固定条件](../../sections/walsh_classcut_sign.tex) で零番の Brauer 類の位数が決まる。
 
+[特異曲線との交点での積構造](../../sections/walsh_tube.tex) により [相対ホモロジーの完全列](../../sections/walsh_tube_exact.tex) を使える。[三次元の正則部分の整数二次](../../sections/walsh_tube_second.tex) は因子類群に等しい。
+
+[切断の補集合の管状サイクル](../../sections/walsh_torsiontube.tex) の飽和商が正則部分の Brauer 群になる。[有限係数の延長](../../sections/walsh_torsiontube_residue.tex) と [実現する印の比較](../../sections/walsh_torsiontube_marks.tex) では中心からの制限の像で割る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
