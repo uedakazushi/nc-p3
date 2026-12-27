@@ -4191,6 +4191,10 @@ PY
 
 [剰余と単純の指標](../../sections/octad_sides.tex) が一致するため [三次自由格子の二つの交代形式](../../sections/octad_sides_lattices.tex) は同じ楕円曲線上で逆符号になる。[補集合の三次群](../../sections/octad_sides_complements.tex) は位数四と二の巡回群で、四捩れの非分裂性には反転側の不分岐 Brauer 類を使う。
 
+[境界の円周束](../../sections/octad_plumbing.tex) での比較から [近傍ファイバーの三次群](../../sections/octad_plumbing_fiber.tex) は反転側の補集合への制限で戻る。[生成元の極限](../../sections/octad_plumbing_class.tex) は反転側でも位数四で、偶数倍だけが解消全体に延びる。
+
+[二節点から A3 への同時小解消](../../sections/octad_collision.tex) を作り、[合流四枝でも位数四の不分岐群](../../sections/octad_collision_order.tex) を得た。[抽象中心を固定した圏の分類](../../sections/octad_collision_classes.tex) では交叉の外で生成元を選び、交叉上では印を要しない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
