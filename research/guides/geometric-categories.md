@@ -6541,6 +6541,14 @@ PY
 [第一段の割線変換](../../sections/walsh_twinsfactor_quadric.tex) を復元する。
 [二組の二次式の合成](../../sections/walsh_twinsfactor_canonical.tex) が圏の取替えを与える。
 
+二次同種の [双対側の切断空間](../../sections/walsh_twinsdual.tex) では
+[鉛筆の値が逆数に移る](../../sections/walsh_twinsdual_pencil.tex)。
+[分類集合の間の対応](../../sections/walsh_twinsdual_categories.tex) には両側の第二の二捩れを指定する。
+
+[平面上での二次変換](../../sections/walsh_twinsplane.tex) で
+[四次曲線の方程式](../../sections/walsh_twinsplane_ratio.tex) を得る。
+[曲線の取替えは超楕円対合](../../sections/walsh_twinsplane_exchange.tex) である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
