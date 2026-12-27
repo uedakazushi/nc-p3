@@ -1365,6 +1365,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [調和での五点配置](../../sections/ore_harmonic.tex) に [一点と二つの持上げ](../../sections/ore_harmonic_six.tex) を加えると圏になる。[純平方と負の共通の K3 と Walsh](../../sections/ore_harmonic_intersection.tex) を比較し、[複比が定数なら非零二捩れで復元](../../sections/ore_harmonic_product.tex) する。
 
+[六直線の標識格子と十五軌道](../../sections/ore_rootsix.tex) は Picard 数 16 で一定である。[判別群からの六文字の作用](../../sections/ore_rootsix_action.tex) に対し [調和の位数四の変換](../../sections/ore_rootsix_quarter.tex) は十五軌道を非自明に交換する。
+
+[調和の族でも非常に一般の階数は 16](../../sections/ore_twelve.tex) で、[十一の鉛筆のうち七つ](../../sections/ore_twelve_orbits.tex) から [調和六圏と非調和六圏](../../sections/ore_twelve_count.tex) を得る。跡と交点からの射影の検算は `python3 computations/verify_ore_harmonic.py`。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
