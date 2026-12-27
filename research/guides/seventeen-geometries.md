@@ -665,6 +665,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [二直線の被覆](../../sections/walsh_gaussian_quadric.tex) と [全点での横断型](../../sections/walsh_gaussian_quadric_smooth.tex) により [割線から四次を構成](../../sections/walsh_gaussian_quadric_unique.tex) する。
 
+[二回の吹上げ](../../sections/walsh_gaussian_resolution.tex)、[三曲面の交わり](../../sections/walsh_gaussian_resolution_ends.tex)、[三次の整数格子](../../sections/walsh_gaussian_resolution_matrix.tex) を求める。
+
+[両留数](../../sections/walsh_gaussian_brauer.tex) は [同じ二捩れ](../../sections/walsh_gaussian_brauer_pair.tex) で、[中間Jacobianに付ける第三の曲面](../../sections/walsh_gaussian_brauer_mark.tex) が二圏を分ける。
+
 [有理二重点だけを許す全ての正規反標準切断の分類](../../sections/walsh_adeinverse_class.tex) は、最小解消の偏極と法 4 の印の例外 Weyl 軌道を使う。[三条件](../../sections/walsh_adecut.tex) から [窓と切断を復元](../../sections/walsh_adeinverse.tex) でき、[中心の滑らかな点で接した場合](../../sections/walsh_adeinverse_point.tex) も判別する。 横断切断での [積と順序付き根](../../sections/walsh_skewlift_root.tex) が切断の変形を与える。移動は偏極の加算であり、同じ中心と Brauer 類で切断を取り替えて圏同値類を得る。
 
 孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。 局所式 xy=f では [滑らかな高々四枝と異なる四捩れの値](../../sections/walsh_suspension_colors.tex) を得る。 [例外集合の捩れで不分岐性を判定](../../sections/walsh_unramified_test.tex) でき、[リンクの二次ホモロジーに捩れがない全域](../../sections/walsh_unramified_abstract.tex) では抽象中心と不分岐生成元が圏を分類する。 [枝を同時に分解](../../sections/walsh_chain.tex) して [小解消の鎖](../../sections/walsh_chain_resolution.tex) を得る。 [四捩れが枝の巡回順序を決め、間隔が単純の次元](../../sections/walsh_flag_weights.tex) になる。 [全枝の同時分解が局所代数の持上げの必要十分条件](../../sections/walsh_flaglift_order.tex) となる。 [局所の最大節点数の閉包](../../sections/walsh_deltalocus_nodes.tex) は滑らかで余次元は節点数に等しい。

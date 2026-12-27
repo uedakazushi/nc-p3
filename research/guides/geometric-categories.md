@@ -6405,6 +6405,14 @@ PY
 [全特異点と滑らかな二次超曲面](../../sections/walsh_gaussian_quadric_smooth.tex) を決定する。
 [割線から直接四次を作る](../../sections/walsh_gaussian_quadric_unique.tex) こともできる。
 
+[二回の吹上げ](../../sections/walsh_gaussian_resolution.tex) で解消し、
+[例外因子と割線の端](../../sections/walsh_gaussian_resolution_ends.tex) から
+[整数Gysin写像](../../sections/walsh_gaussian_resolution_matrix.tex) を決定する。
+
+[例外因子での留数の対](../../sections/walsh_gaussian_brauer.tex) は
+[同じ二捩れ](../../sections/walsh_gaussian_brauer_pair.tex) である。
+[中間Jacobianの三つの印](../../sections/walsh_gaussian_brauer_mark.tex) が二圏を分ける。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
