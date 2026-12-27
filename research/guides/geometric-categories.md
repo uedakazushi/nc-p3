@@ -5247,6 +5247,10 @@ PY
 
 [不変四次曲面の四束](../../sections/walsh_igusa.tex) から [Koszul 列で逆構成](../../sections/walsh_igusa_eval.tex) すると、[最大捩れの二圏](../../sections/walsh_igusa_class.tex) が得られる。井草型は量子窓と異なる。
 
+商の [正則部分の Brauer 群](../../sections/walsh_igmark.tex) と [全自己同型](../../sections/walsh_igmark_group.tex) を求めると、[中心上の圏](../../sections/walsh_igmark_fixed.tex) は対角型で二つ、井草型で六つとなる。
+
+[捻った商スタックの心](../../sections/walsh_igstar.tex) で [三重点](../../sections/walsh_igstar_pairs.tex) の単純対象を数えると、四つある五点が [一つの井草座標](../../sections/walsh_igstar_mark.tex) を選ぶ。これが中心を同定した六圏の内在的な印となる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
