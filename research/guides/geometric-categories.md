@@ -2324,6 +2324,11 @@ PY
 
 片方の圏で捩れなし対象から有限長対象への正次数が左右で消えれば、[複体の分解](../../sections/divisor_split.tex) から [無標識の三角商による分類](../../sections/divisor_split_equivalence.tex) を得る。
 
+[分母を固定した一次の上界](../../sections/divisor_growth.tex) と [単純対象の自己射の増大](../../sections/divisor_growth_simple.tex) を比較すると、三角商内の消滅を直接検査できる。
+
+一方に中心上有限な折り畳みがあれば [中心から二次の下界](../../sections/divisor_finite.tex) が出る。
+[三角商による復元](../../sections/divisor_finite_class.tex) はWalsh全域と七次の異なる二中心で、他の全成分を比較相手に使える。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
