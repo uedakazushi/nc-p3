@@ -5231,6 +5231,10 @@ PY
 
 滑らかな切断の [有限被覆の正規化](../../sections/walsh_adecover.tex) を取り、[表示付き窓の写像](../../sections/walsh_adecover_frame.tex) の像を求める。[全有理二重点域での幾何学的商](../../sections/walsh_adecover_quotient.tex) は三条件の開部分である。
 
+一般の切断上での中心の自己同型の忠実性を [通常の四次型の極式](../../sections/walsh_generalfix.tex) と [二重被覆の反射](../../sections/walsh_generalfix_double.tex) で調べる。[特別な切断での核](../../sections/walsh_generalfix_special.tex) は位数四以下の巡回群である。
+
+一般横断切断で [偏極の四乗根と射影移動](../../sections/walsh_classcut.tex) を照合すると [中心の因子類群](../../sections/walsh_classcut_group.tex) が偏極と例外格子の飽和から戻る。[反対窓の固定条件](../../sections/walsh_classcut_sign.tex) で零番の Brauer 類の位数が決まる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
