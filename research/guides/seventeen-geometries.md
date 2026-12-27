@@ -432,7 +432,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 特異切断では [負次数の導分](../../sections/walsh_singularsep.tex) により [二次錐を含む極限の分離](../../sections/walsh_singularsep_limit.tex) ができる。 [行列式写像](../../sections/walsh_normsep.tex) を使って [窓同型にも極限を取れる](../../sections/walsh_normsep_faithful.tex)。
 
-[反射的引戻しで全ての有理二重点を扱う](../../sections/walsh_adepull.tex) と [四頂点の局所表現が一致](../../sections/walsh_adepull_local.tex) し、[解消上に四束を移せる](../../sections/walsh_adepull_global.tex)。 [格子の三条件が必要](../../sections/walsh_adecut_necessary.tex) で、[解消上の印の一致から窓の同型](../../sections/walsh_adecut_specialize.tex) を得る。
+[反射的引戻しで全ての有理二重点を扱う](../../sections/walsh_adepull.tex) と [四頂点の局所表現が一致](../../sections/walsh_adepull_local.tex) し、[解消上に四束を移せる](../../sections/walsh_adepull_global.tex)。 [格子の三条件が必要](../../sections/walsh_adecut_necessary.tex) で、[解消上の印の一致から窓の同型](../../sections/walsh_adecut_specialize.tex) を得る。 [例外曲線の反射](../../sections/walsh_exceptional_reflect.tex) は安定な四束の基本変換になる。 [特異点での分裂の自由度](../../sections/walsh_alcove_orbit.tex) は印の Weyl 軌道で吸収できる。
 
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 

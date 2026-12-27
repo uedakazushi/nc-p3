@@ -5211,6 +5211,10 @@ PY
 
 [解消上の Koszul 列](../../sections/walsh_adecut.tex) を動かして [格子の必要条件](../../sections/walsh_adecut_necessary.tex) を得る。[同じ印を持つ二つの実現](../../sections/walsh_adecut_specialize.tex) は切断の同型を窓に延ばせる。
 
+三条件から [安定な四束と全例外サイクルでの剛性](../../sections/walsh_exceptional.tex) が従う。[多重次数による一意性](../../sections/walsh_exceptional_local.tex) と [基本変換による単純反射](../../sections/walsh_exceptional_reflect.tex) は局所表現の重複度を仮定しない。
+
+[最高根で切り取る基本領域](../../sections/walsh_alcove.tex) が階数四の反射的加群の引戻しを記述する。[正規化](../../sections/walsh_alcove_normal.tex) と [穴あき近傍の分裂の比較](../../sections/walsh_alcove_orbit.tex) により、例外 Weyl 群の軌道を得る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
