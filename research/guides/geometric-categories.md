@@ -6461,6 +6461,14 @@ PY
 [二つの窓の極限](../../sections/walsh_twins_all_limit.tex) を取って
 [各点での二類の実現](../../sections/walsh_twins_all_pair.tex) を得る。
 
+楕円正規五次に加えて [正種数の曲線がもう一本ある](../../sections/walsh_twins_inverse.tex) と
+[法平面の包含を排除](../../sections/walsh_twins_inverse_plane.tex) でき、
+[特異集合は二本の楕円正規五次だけ](../../sections/walsh_twins_inverse_square.tex) になる。
+
+[二つの Abel 同型の積](../../sections/walsh_twins_class.tex) を求め、
+[楕円曲線の切断と二捩れの基底で圏を分類](../../sections/walsh_twins_class_pair.tex) する。
+[抽象中心を共有する二圏](../../sections/walsh_twins_class_degree.tex) は一般には導来同値でも異なる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
