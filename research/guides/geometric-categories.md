@@ -6501,6 +6501,14 @@ PY
 [次元の制約](../../sections/walsh_twinsexception_dimension.tex) を使うと
 [二本を交換して圏が同定される曲面](../../sections/walsh_twinsexception_surface.tex) が得られる。
 
+[零点二つのスクロール](../../sections/walsh_twinsisogeny.tex) に
+[二次同種な楕円五次](../../sections/walsh_twinsisogeny_curve.tex) があり、
+[境界の二枝](../../sections/walsh_twinsisogeny_double.tex) が同種写像を復元する。
+
+[二捩れが固定する二直線](../../sections/walsh_twinssecant.tex) と
+[二組の弦に会う直線](../../sections/walsh_twinssecant_chord.tex) を用いて
+[第二の境界を割線多様体と同定](../../sections/walsh_twinssecant_variety.tex) する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
