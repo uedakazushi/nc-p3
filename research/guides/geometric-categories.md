@@ -1474,6 +1474,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [付番の復元と同一視](../../sections/ore_galelift_labels.tex) に使う。
 [十五辺での検算](../../computations/verify_ore_lagrangian.py) がある。
 
+[周期線と極大等方平面](../../sections/ore_periodpair.tex) を
+[抽象K3曲面と原始埋込み](../../sections/ore_periodpair_surface.tex) に移し、
+[六方向の二次錐の圏を双方向に構成](../../sections/ore_periodpair_category.tex) する。
+
+[偶部分だけからの交代空間](../../sections/ore_lagmark.tex) により
+[Picard数十六で抽象K3曲面と一平面だけ](../../sections/ore_lagmark_surface.tex) で分類できる。
+[同じ印を移すねじれた積分変換](../../sections/ore_lagmark_twisted.tex) でも同じである。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
