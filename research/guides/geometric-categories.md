@@ -2329,6 +2329,11 @@ PY
 一方に中心上有限な折り畳みがあれば [中心から二次の下界](../../sections/divisor_finite.tex) が出る。
 [三角商による復元](../../sections/divisor_finite_class.tex) はWalsh全域と七次の異なる二中心で、他の全成分を比較相手に使える。
 
+[全ての斉次経路元を逆にした環](../../sections/divisor_fraction.tex) では [四次のHochschild類](../../sections/divisor_fraction_cycle.tex) が非零である。巡回回転と四頂点の交代符号を用いる。
+
+[斜Laurent環のHochschild類の消滅](../../sections/divisor_central.tex) と比較すると [四移動は斜体の中心を固定](../../sections/divisor_central_fix.tex) する。
+[中心の超越次数は高々三](../../sections/divisor_central_size.tex) であり、三なら独立な三元の生成体上で斜体は有限次元である。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
