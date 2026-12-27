@@ -1507,6 +1507,15 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [次数十二の圏を三次曲面で分類](../../sections/ore_cubicmark_category.tex) する。
 [調和の場合の追加の印](../../sections/ore_cubicmark_harmonic.tex) も記した。
 
+[十六本の直線の交点表](../../sections/ore_doublesix.tex) から
+[二十組の二重六直線](../../sections/ore_doublesix_rows.tex) を復元した。
+[双対六点の吹上げ](../../sections/ore_doublesix_plane.tex) により
+[二点の同時反転を二列の交換で実現](../../sections/ore_doublesix_category.tex) する。
+
+[四次式の反転条件の因数分解](../../sections/ore_cubictriangle.tex) で
+[別の辺上の五点の対称性](../../sections/ore_cubictriangle_shift.tex) を検出し、
+[反転の四直線の圏との関係](../../sections/ore_cubictriangle_classes.tex) を得た。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
