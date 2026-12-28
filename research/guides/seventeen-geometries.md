@@ -951,6 +951,9 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 双楕円七次曲線型と二次同種写像
 
+三方向の分岐の像の交わりは [Atiyah 束の射影化で正規化される曲面](../../sections/septic_branch_atiyah.tex) である。
+[平方の切断の楕円曲線](../../sections/septic_branch_squares.tex) を分けると、他の分岐が合流しても二方向の単純な印から三角形が戻る。
+
 [許容点](../../sections/septic_polar_locus.tex) を持つ安定な部分は滑らかな五次元のスタック。
 滑らかな楕円商で二捩れを固定した [分岐切断の閉包](../../sections/septic_branch_join.tex) は次数 8 の四次元多様体である。
 

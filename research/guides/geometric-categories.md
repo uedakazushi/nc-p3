@@ -459,6 +459,13 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
+### 三つの二捩れの比較
+
+[反不変切断の零因子](../../sections/septic_branch_directions.tex) から、
+[三つの印の共通曲面と Atiyah 束](../../sections/septic_branch_atiyah.tex) を得る。
+[二方向に固有の楕円曲線](../../sections/septic_branch_squares.tex) は平方の切断であり、単純な印は与えない。
+[四頂点の符号と非分裂性の検算](../../computations/verify_septic_atiyah.py) を参照。
+
 ### 許容点と分岐切断の像
 
 [普遍曲面の中の許容点](../../sections/septic_polar_locus.tex) は、接線の交点と極で余次元 6、二捩れと切断の条件でさらに余次元 3。
