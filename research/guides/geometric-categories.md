@@ -459,6 +459,32 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
+### 分岐の合流と一点付き曲面
+
+[正規化の Albanese 多様体](../../sections/septic_singular.tex) で
+[被覆変換の四元群](../../sections/septic_singular_deck.tex) が内在的に決まる。
+[商の特異集合からの復元](../../sections/septic_singular_curve.tex) は曲線同型も決める。
+
+[同じ二捩れが許す直交する二商](../../sections/septic_torsion.tex) は
+[特異点の二枝の符号](../../sections/septic_torsion_sign.tex) で区別できる。
+[抽象曲面の Torelli 性](../../sections/septic_torsion_surface.tex) が合流点にも延びる。
+
+[長さ 2 の Hilbert スキーム](../../sections/septic_hilbert.tex) は
+[割線の Plücker 束が双対化束](../../sections/septic_hilbert_canonical.tex) となる。
+[正準次数 1 の曲線だけを縮める](../../sections/septic_hilbert_lines.tex) と対称積の被覆に戻る。
+
+[平坦な曲面族と安定性](../../sections/septic_marked.tex) は重複度二までを安定境界に含む。
+[曲面上の許容点](../../sections/septic_marked_point.tex) を一つ指定すれば
+[滑らかな楕円商上の圏](../../sections/septic_marked_category.tex) を全て復元できる。
+
+可約な節曲線では [正規化成分と自己交叉数](../../sections/septic_nodal.tex) を使う。
+[動く端ごとの双対グラフ](../../sections/septic_nodal_graph.tex) により
+[三点と四点の有理成分](../../sections/septic_nodal_rational.tex) の余分な射影同型を排除する。
+
+[対称積成分の全同型](../../sections/septic_symmetry.tex) を貼り合わせると
+[節曲線の第二対称積の全同型](../../sections/septic_symmetry_full.tex) が分かる。
+[標準曲線が安定なら抽象対称積と一点](../../sections/septic_symmetry_category.tex) が圏を決める。
+
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
 [成分の全域](../../sections/septic_complete_chart.tex) と [八係数の証明](../../sections/septic_linear_syzygy.tex) と合わせて読む。
 
