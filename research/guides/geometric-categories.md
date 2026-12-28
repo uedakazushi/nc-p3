@@ -459,6 +459,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
+### 安定曲面のモジュライ
+
+[収縮点の六角形](../../sections/septic_hexagon.tex) では [局所検算](../../computations/verify_septic_hexagon.py) と
+[節点の平滑化](../../sections/septic_secant_smoothing.tex) を参照。
+[導手の二つの持上げ](../../sections/septic_secant_log.tex) と
+[対称積上の対数変形](../../sections/septic_secant_diagonal.tex) による次元評価から、
+[安定割線曲面の全変形](../../sections/septic_secant_moduli.tex) が曲線で記述できる。
+
 ### 正準割線曲面
 
 [直線成分を含む割線曲面](../../sections/septic_secant.tex) の正準次数は 44、構造層の Euler 数は 6。

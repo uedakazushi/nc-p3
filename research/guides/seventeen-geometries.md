@@ -951,6 +951,9 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 双楕円七次曲線型と二次同種写像
 
+種数五の標準完全交叉をなす安定曲線のモジュライは、
+[安定曲面のモジュライの開部分](../../sections/septic_secant_moduli.tex) になる。直線成分があっても全ての微小変形が対応する。
+
 直線成分と非被約な曲線を含む全域で、[正準割線曲面と一点](../../sections/septic_secant_category.tex) で分類できる。
 [曲線を族でも復元](../../sections/septic_secant_recovery.tex) でき、安定曲面を与える範囲は節点までである。
 
