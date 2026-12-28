@@ -951,6 +951,9 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 双楕円七次曲線型と二次同種写像
 
+[許容点](../../sections/septic_polar_locus.tex) を持つ安定な部分は滑らかな五次元のスタック。
+滑らかな楕円商で二捩れを固定した [分岐切断の閉包](../../sections/septic_branch_join.tex) は次数 8 の四次元多様体である。
+
 種数五の標準完全交叉をなす安定曲線のモジュライは、
 [安定曲面のモジュライの開部分](../../sections/septic_secant_moduli.tex) になる。直線成分があっても全ての微小変形が対応する。
 

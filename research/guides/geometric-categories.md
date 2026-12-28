@@ -459,6 +459,13 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
+### 許容点と分岐切断の像
+
+[普遍曲面の中の許容点](../../sections/septic_polar_locus.tex) は、接線の交点と極で余次元 6、二捩れと切断の条件でさらに余次元 3。
+[特異な商の上の分岐](../../sections/septic_stable.tex) を除くには、接空間が二次元となる場合の接錐も使う。
+滑らかな商では [二次曲面の接平面](../../sections/septic_tangent_quadric.tex) が一つの印を決める。
+[閉包の正規化・導手・極小自由分解](../../sections/septic_branch_join.tex) と [分裂した二次曲面での検算](../../computations/verify_septic_branch_join.py) を参照。
+
 ### 安定曲面のモジュライ
 
 [収縮点の六角形](../../sections/septic_hexagon.tex) では [局所検算](../../computations/verify_septic_hexagon.py) と

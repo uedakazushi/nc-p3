@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "date": "2026-12-28",
-  "mathematical_version": 3743,
+  "mathematical_version": 3744,
   "organization_revision": 7,
   "nomenclature": {
     "date": "2026-12-28",
@@ -10,39 +10,36 @@
     "checks": ["python3 computations/verify_higher_incidence.py --tables", "python3 computations/verify_elliptic_nine.py"],
     "scope": "序論・幾何辞書・案内の17成分の対応と交叉表を照合。Eisenstein型の巡回行列について27係数と特性多項式を検算。主稿は主要節の抜粋と変更した分割原稿を分けて組版。独立稿5本・研究方針・ノートも組版。主稿全体の一括組版と全証明の再監査は含まない。"
   },
-  "scope": "種数五の安定な標準完全交叉から正準次数44の安定割線曲面への射はモジュライの開埋込みとなる。直線成分の収縮後も全微小変形が曲線から来る。",
+  "scope": "安定割線曲面の普遍族で許容点は滑らかな五次元の正則な局所閉部分となる。滑らかな楕円商で一方向の分岐の像を接平面から構成し、正規化・導手・極小自由分解を求めた。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "種数五の安定な標準完全交叉から正準次数44の安定割線曲面への射はモジュライの開埋込みとなる。直線成分の収縮後も全微小変形が曲線から来る。",
+    "note": "安定割線曲面の普遍族で許容点は滑らかな五次元の正則な局所閉部分となる。滑らかな楕円商で一方向の分岐の像を接平面から構成し、正規化・導手・極小自由分解を求めた。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/septic_hexagon.tex:lem:septic-hexagon",
-      "sections/septic_hexagon.tex:prop:septic-hexagon-smoothing",
-      "sections/septic_secant_smoothing.tex:lem:septic-secant-connected",
-      "sections/septic_secant_smoothing.tex:thm:septic-secant-smoothing",
-      "sections/septic_secant_log.tex:lem:septic-secant-log",
-      "sections/septic_secant_log.tex:prop:septic-secant-pairs",
-      "sections/septic_secant_diagonal.tex:lem:septic-secant-diagonal",
-      "sections/septic_secant_diagonal.tex:lem:septic-secant-conic",
-      "sections/septic_secant_moduli.tex:prop:septic-secant-trivial",
-      "sections/septic_secant_moduli.tex:thm:septic-secant-moduli"
+      "sections/septic_polar_locus.tex:prop:septic-polar-locus",
+      "sections/septic_polar_locus.tex:thm:septic-polar-admissible",
+      "sections/septic_tangent_quadric.tex:prop:septic-tangent-quadric",
+      "sections/septic_tangent_quadric.tex:cor:septic-tangent-six",
+      "sections/septic_branch_join.tex:thm:septic-branch-join",
+      "sections/septic_branch_join.tex:prop:septic-branch-equations",
+      "sections/septic_branch_join.tex:cor:septic-branch-resolution"
     ],
-    "checked": "六角形の六つの形式枝と単項式関係、各軸での節点平滑化の係数、導手の比較、対称積の対数接層と有理成分の二次曲線、局所から大域への変形と小拡大を点検した。",
-    "limits": "開埋込みの定義域は三つの二次式の完全交叉として標準埋込みを持つ安定曲線。安定曲線全体への延長と非被約曲線の全変形は含めない。独立監査なし。"
+    "checked": "特異な商で分岐する仮定の矛盾を接空間と接錐に分けて補った。二つの階数条件と標識の切断条件、接平面、普遍因子上の制限、生成式、二次の指数と極小自由分解を照合した。",
+    "limits": "五次元の記述は安定な標準曲線を持つスタック上。接平面と自由分解は滑らかな商と一つの非零二捩れを固定し、自己同型で割る前の被約閉包についての結果である。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The rank one equations, the two types of secant branches and the node chart of the Hilbert square. Residues and three-edge cuts.",
-      "Logarithmic tangent sheaves on the normalization, the connecting map for a double cover branched along the diagonal, dual line arrangements and forgetful maps.",
-      "Relative reconstruction from canonical quadrics, deformation theory of small extensions, unrestricted Gorenstein deformations and the graph description of the relative isomorphism scheme."
+      "Rank conditions on tangent lines and polar maps, canonical complete intersections, and the framed construction of translation over genus one polygons.",
+      "Two descents of the polarization to the étale quotient, the pencil trick and the projective polarity of a smooth ruling quadric.",
+      "Projective bundle intersection formula, the universal divisor, the section ring of a quartic, and the Koszul complex of two commuting actions over a pencil."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -644,15 +641,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Scoped LuaLaTeX checks for septic_hexagon, septic_secant_smoothing, septic_secant_log, septic_secant_diagonal, septic_secant_moduli and their proof files with the adjacent inputs. See the current verification record for the full manuscript scope.",
-    "visual_review": "Selected pages 5 and 9 in the 15-page sectional build.",
+    "scope": "Scoped LuaLaTeX checks for septic_tangent_quadric, septic_branch_join, septic_secant_moduli, septic_polar_locus and their proof files with the adjacent inputs. See the current verification record for the full manuscript scope.",
+    "visual_review": "Selected pages 9 and 12 in the 18-page sectional build.",
     "full_manuscript": "v3702 (af5dd2799), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8840 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 11061,
-    "current_description": "既存11051件と証明資産を保持。節点曲線から安定割線曲面への開埋込みと収縮点の検算を統合。旧補助結果161件の確認状態は変えない。"
+    "result_count": 11068,
+    "current_description": "既存11061件と証明資産を保持。普遍曲面の許容点と分岐の像を統合。極の商の節点判定で接錐を補い結論とラベルを保持。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2901,8 +2898,8 @@
       ]
     },
     "after": {
-      "nodes": 14216,
-      "edges": 43829,
+      "nodes": 14223,
+      "edges": 43844,
       "sizes": [
         912,
         1274,
@@ -2936,28 +2933,22 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:septic-hexagon",
-        "prop:septic-hexagon-smoothing",
-        "lem:septic-secant-connected",
-        "thm:septic-secant-smoothing",
-        "lem:septic-secant-log",
-        "prop:septic-secant-pairs",
-        "lem:septic-secant-diagonal",
-        "lem:septic-secant-conic",
-        "prop:septic-secant-trivial",
-        "thm:septic-secant-moduli"
+        "prop:septic-polar-locus",
+        "thm:septic-polar-admissible",
+        "prop:septic-tangent-quadric",
+        "cor:septic-tangent-six",
+        "thm:septic-branch-join",
+        "prop:septic-branch-equations",
+        "cor:septic-branch-resolution"
       ],
       "sizes": [
-        2,
-        3,
-        3,
-        5,
-        6,
-        8,
-        1,
-        1,
-        11,
-        1925
+        1927,
+        1931,
+        1788,
+        1789,
+        1789,
+        1790,
+        1791
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -3018,37 +3009,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3743,
+    "version": 3744,
     "results": [
       {
-        "command": "sections/septic_hexagon.tex and sections/septic_secant_smoothing.tex",
+        "command": "sections/septic_stable.tex, sections/septic_secant_moduli.tex and sections/septic_polar_locus.tex",
         "result": "PASS",
-        "scope": "Checked the diagonalization of the derivative pencil, gluing of all formal row and column branches, compatibility of the monomial relations, generation at each axis and the distinct branches at the discarded lines."
+        "scope": "Corrected the tangent-dimension argument at ramified singular points by including the rank-one tangent cone case. Checked the two rank charts, the pointed cover inverse, dimensions and regular incidence over smooth and polygonal quotients."
       },
       {
-        "command": "sections/septic_secant_log.tex and sections/septic_secant_diagonal.tex",
+        "command": "sections/septic_tangent_quadric.tex and sections/septic_branch_join.tex",
         "result": "PASS",
-        "scope": "Checked blowups for loops, blowdowns on products of two lines, the conductor tangent map, the diagonal residue with marked points and uniqueness of the conic variation."
+        "scope": "Checked the six distinct quadrics, degree and conductor at the invariant section, generation in bidegree (1,2), local non-principality, the double Cartier equation and minimality of all shifts in the mapping cone."
       },
       {
-        "command": "sections/septic_secant_moduli.tex",
-        "result": "PASS",
-        "scope": "Checked the gluing bound by moving vertex, four-marked rational components, the local-to-global estimate, lifting across small extensions and descent by relative full faithfulness."
-      },
-      {
-        "command": "set -eu\npython3 computations/verify_septic_hexagon.py\npython3 -m unittest tests.test_verify_septic_hexagon",
+        "command": "set -eu\npython3 computations/verify_septic_branch_join.py\npython3 -m unittest tests.test_verify_septic_branch_join",
         "result": "PASS",
         "scope": "3 checks. See the computation files for their scope."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 10 additional closures of sizes 2, 3, 3, 5, 6, 8, 1, 1, 11, 1925 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 7 additional closures of sizes 1927, 1931, 1788, 1789, 1789, 1790, 1791 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "5-page plan and 15-page extract with 17 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "5-page plan and 18-page extract with 20 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
