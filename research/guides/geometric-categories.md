@@ -459,6 +459,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
+### 正準割線曲面
+
+[直線成分を含む割線曲面](../../sections/septic_secant.tex) の正準次数は 44、構造層の Euler 数は 6。
+[正準二次式](../../sections/septic_secant_sections.tex) の計算は
+[指標とコホモロジーの検算](../../computations/verify_septic_secant.py) で追える。
+[星からの復元](../../sections/septic_secant_recovery.tex) は生成点の冪零構造を残し、族の同型も決める。
+[許容点を一つ付ける](../../sections/septic_secant_category.tex) と全域の圏とアーベル圏同値が得られる。
+
 ### 分岐の合流と一点付き曲面
 
 [正規化の Albanese 多様体](../../sections/septic_singular.tex) で

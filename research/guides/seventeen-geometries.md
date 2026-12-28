@@ -951,6 +951,9 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 双楕円七次曲線型と二次同種写像
 
+直線成分と非被約な曲線を含む全域で、[正準割線曲面と一点](../../sections/septic_secant_category.tex) で分類できる。
+[曲線を族でも復元](../../sections/septic_secant_recovery.tex) でき、安定曲面を与える範囲は節点までである。
+
 楕円商が滑らかなら、分岐点の合流を許しても [二捩れの貼合せから被覆を復元](../../sections/septic_torsion_surface.tex) できる。
 [正準次数176の曲面と一点](../../sections/septic_marked_category.tex) が圏を決める。
 また標準曲線が安定なら、楕円商が輪の場合を含め [対称積の全同型](../../sections/septic_symmetry_full.tex) と
