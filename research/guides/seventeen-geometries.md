@@ -47,7 +47,7 @@
 | $\mathrm{H}_{6}$ 調和六直線型 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら複比六直線型の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。[PI 域の分岐付き中心からの認識](../../sections/divisor_sixlines_class.tex) と [体積だけで決まる中心](../../sections/divisor_bellvolume.tex)。PI 点から無限位数への変化 | 中。二つの交点が他の幾何を結ぶ |
 | $\mathrm{X}_{6}$ 複比六直線型 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#複比六直線型の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
 | $\mathrm{Eq}_{5}$ 等調和五直線型 | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較。[等調和曲線の二鉛筆からも復元](../../sections/isolated_grid_pencils.tex) | 後続。被約化の限界と復元を証明 |
-| $\mathrm{Bi}_{7}$ [双楕円七次曲線型](seventeen-geometries.md#双楕円七次曲線型と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。[二節点の三百六十類のモノドロミー](../../sections/divisor_signs_group.tex) と [三十二直線](../../sections/divisor_kuquad_action.tex)。特異Prymでの標識の復元 | 高。Sklyanin型と楕円八次被覆型の共通部分への全射、調和六直線型との交叉 |
+| $\mathrm{Bi}_{7}$ [双楕円七次曲線型](seventeen-geometries.md#双楕円七次曲線型と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。[正準次数 44 の割線曲面と一点](../../sections/septic_secant_category.tex)。[二節点の三百六十類のモノドロミー](../../sections/divisor_signs_group.tex) と [三十二直線](../../sections/divisor_kuquad_action.tex)。特異Prymでの標識の復元 | 高。Sklyanin型と楕円八次被覆型の共通部分への全射、調和六直線型との交叉 |
 | $\mathrm{G}_{-i}$ Gaussian型 | 0、閉・開各一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。積を独立に特殊化したときの余分な点を除く条件 | 中。拡大を接線から復元 |
 | $\mathrm{G}_{i}$ Gaussian型 | 0、閉・開各一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極と二次曲線。二取付点の接線から頂点を復元。共役な族と比較 | 中。複素共役で変わる幾何 |
 | $\mathrm{Ei}_{\omega^2}$ Eisenstein型 | 0、閉一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数3の自己同型の三固定点から共通の頂点への結線。種数三の可約曲線と線束。標識忘却の対称性。[三圏を結ぶ次数二と三の線束](../../sections/isolated_grid_three.tex) | 後続。全域で往復 |
@@ -951,21 +951,18 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 双楕円七次曲線型と二次同種写像
 
-三方向の分岐の像の交わりは [Atiyah 束の射影化で正規化される曲面](../../sections/septic_branch_atiyah.tex) である。
+[正準割線曲面と一点](../../sections/septic_secant_category.tex) で全 AS 域を分類できる。
+[割線からの復元](../../sections/septic_secant_recovery.tex) は直線成分や冪零構造を持つ曲線に対しても有効であり、族の同型も決める。
+種数五の安定な標準完全交叉のモジュライは [安定曲面のモジュライの開部分](../../sections/septic_secant_moduli.tex) となる。
+その普遍曲面の中で [許容点を持つ部分](../../sections/septic_polar_locus.tex) は滑らかな五次元のスタックである。
+
+滑らかな楕円商と偏極を固定する。二捩れを一つ選ぶと、[分岐切断の閉包](../../sections/septic_branch_join.tex) は次数 8 の四次元多様体になる。
+三方向の閉包は [Atiyah 束の射影化で正規化される曲面](../../sections/septic_branch_atiyah.tex) を共有する。
 [平方の切断の楕円曲線](../../sections/septic_branch_squares.tex) を分けると、他の分岐が合流しても二方向の単純な印から三角形が戻る。
 
-[許容点](../../sections/septic_polar_locus.tex) を持つ安定な部分は滑らかな五次元のスタック。
-滑らかな楕円商で二捩れを固定した [分岐切断の閉包](../../sections/septic_branch_join.tex) は次数 8 の四次元多様体である。
-
-種数五の標準完全交叉をなす安定曲線のモジュライは、
-[安定曲面のモジュライの開部分](../../sections/septic_secant_moduli.tex) になる。直線成分があっても全ての微小変形が対応する。
-
-直線成分と非被約な曲線を含む全域で、[正準割線曲面と一点](../../sections/septic_secant_category.tex) で分類できる。
-[曲線を族でも復元](../../sections/septic_secant_recovery.tex) でき、安定曲面を与える範囲は節点までである。
-
-楕円商が滑らかなら、分岐点の合流を許しても [二捩れの貼合せから被覆を復元](../../sections/septic_torsion_surface.tex) できる。
-[正準次数176の曲面と一点](../../sections/septic_marked_category.tex) が圏を決める。
-また標準曲線が安定なら、楕円商が輪の場合を含め [対称積の全同型](../../sections/septic_symmetry_full.tex) と
+同じ圏を記述する別の曲面もある。楕円商が滑らかなら [二捩れの貼合せから被覆を復元](../../sections/septic_torsion_surface.tex) でき、
+分岐の合流まで [正準次数 176 の曲面と一点](../../sections/septic_marked_category.tex) が圏を決める。
+標準曲線が安定なら、楕円商が輪の場合を含め [対称積の全同型](../../sections/septic_symmetry_full.tex) と
 [一点付き対称積による分類](../../sections/septic_symmetry_category.tex) がある。
 
 [種数一曲線、二捩れと切断](../../sections/septic_elliptic_inverse.tex)で全域を復元。[Sklyanin型と楕円八次被覆型の共通部分への全射](../../sections/septic_elliptic_inverse.tex) は分岐のデータを忘れて異なる圏を作る。七次自身が交わる相手は [調和六直線型のみ](../../sections/component_nerve.tex) である。[二次同種写像の先の束](../../sections/septic_elliptic_fiber.tex)と[五つの輪、Bellとの交点](../../sections/septic_elliptic_cycles.tex)が現れる。

@@ -459,27 +459,13 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 
 ## 双楕円七次曲線型
 
-### 三つの二捩れの比較
+[二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
+[成分の全域](../../sections/septic_complete_chart.tex) と [八係数の証明](../../sections/septic_linear_syzygy.tex) と合わせて読む。
 
-[反不変切断の零因子](../../sections/septic_branch_directions.tex) から、
-[三つの印の共通曲面と Atiyah 束](../../sections/septic_branch_atiyah.tex) を得る。
-[二方向に固有の楕円曲線](../../sections/septic_branch_squares.tex) は平方の切断であり、単純な印は与えない。
-[四頂点の符号と非分裂性の検算](../../computations/verify_septic_atiyah.py) を参照。
-
-### 許容点と分岐切断の像
-
-[普遍曲面の中の許容点](../../sections/septic_polar_locus.tex) は、接線の交点と極で余次元 6、二捩れと切断の条件でさらに余次元 3。
-[特異な商の上の分岐](../../sections/septic_stable.tex) を除くには、接空間が二次元となる場合の接錐も使う。
-滑らかな商では [二次曲面の接平面](../../sections/septic_tangent_quadric.tex) が一つの印を決める。
-[閉包の正規化・導手・極小自由分解](../../sections/septic_branch_join.tex) と [分裂した二次曲面での検算](../../computations/verify_septic_branch_join.py) を参照。
-
-### 安定曲面のモジュライ
-
-[収縮点の六角形](../../sections/septic_hexagon.tex) では [局所検算](../../computations/verify_septic_hexagon.py) と
-[節点の平滑化](../../sections/septic_secant_smoothing.tex) を参照。
-[導手の二つの持上げ](../../sections/septic_secant_log.tex) と
-[対称積上の対数変形](../../sections/septic_secant_diagonal.tex) による次元評価から、
-[安定割線曲面の全変形](../../sections/septic_secant_moduli.tex) が曲線で記述できる。
+* 三つの二次中心元と補正を加えた四次中心元により、二頂点にまとめた環は階数64で自由となる。両側Noether性と整域性は全ての許容パラメータで従う。
+* データは標準曲線と順序なしの二点である。条件は結合線、二つの極写像、極平面への制限で検査できる。曲線全体の滑らかさや被約性は課さない。
+* 二点に仮の順序を入れると、同値関手は二点を移す同型とその置換に応じた偶奇の整数で決まる。二点の交換で新しい同一視が生じる。共通のBell点では両順序が既に同型である。
+* 既存の [七次の一辺の逆](../../sections/septic_inverse.tex) を用いる。二点で消える各四空間から積の核を取る。三交換子の一意性により、六関係を戻したとき二つの枠を五空間に貼り合わせられる。
 
 ### 正準割線曲面
 
@@ -489,7 +475,35 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [星からの復元](../../sections/septic_secant_recovery.tex) は生成点の冪零構造を残し、族の同型も決める。
 [許容点を一つ付ける](../../sections/septic_secant_category.tex) と全域の圏とアーベル圏同値が得られる。
 
-### 分岐の合流と一点付き曲面
+[調和六直線型との交点](../../sections/septic_category.tex) では、星の一次式の係数に冪零元も許す理由が見える。
+座標を $(x,y,h,r,s)$ とし、中心を $(0,0,t,1,2)$、方向を $(x,y,h,0,s)$ とする。
+$t^2=0$ のとき星上の割線は基底を含む。$t^3=0$ まで延ばすと中心は $xy=h^2$ を満たさず、
+小行列式に $-t^2(x-y)$ と $-2t^2(x+y)$ が現れる。剰余体上の判定だけではこの差は消える。
+[具体例のテスト](../../tests/test_verify_septic_secant.py) は四方向の基底と二つの式を検査する。
+
+### 安定曲面のモジュライ
+
+[収縮点の六角形](../../sections/septic_hexagon.tex) では [局所検算](../../computations/verify_septic_hexagon.py) と
+[節点の平滑化](../../sections/septic_secant_smoothing.tex) を参照。
+[導手の二つの持上げ](../../sections/septic_secant_log.tex) と
+[対称積上の対数変形](../../sections/septic_secant_diagonal.tex) による次元評価から、
+[安定割線曲面の全変形](../../sections/septic_secant_moduli.tex) が曲線で記述できる。
+
+### 許容点と分岐切断の像
+
+[普遍曲面の中の許容点](../../sections/septic_polar_locus.tex) は、接線の交点と極で余次元 6、二捩れと切断の条件でさらに余次元 3。
+[特異な商の上の分岐](../../sections/septic_stable.tex) を除くには、接空間が二次元となる場合の接錐も使う。
+滑らかな商で反不変部分が非零なら、[二次曲面の接平面](../../sections/septic_tangent_quadric.tex) から印の候補が一意に戻る。
+[閉包の正規化・導手・極小自由分解](../../sections/septic_branch_join.tex) と [分裂した二次曲面での検算](../../computations/verify_septic_branch_join.py) を参照。
+
+### 三つの二捩れの比較
+
+[反不変切断の零因子](../../sections/septic_branch_directions.tex) から、
+[三方向の共通曲面と Atiyah 束](../../sections/septic_branch_atiyah.tex) を得る。
+[二方向に固有の楕円曲線](../../sections/septic_branch_squares.tex) は平方の切断であり、単純な印は与えない。
+[四頂点の符号と非分裂性の検算](../../computations/verify_septic_atiyah.py) を参照。
+
+### 滑らかな楕円商上の四重被覆と節曲線の対称積
 
 [正規化の Albanese 多様体](../../sections/septic_singular.tex) で
 [被覆変換の四元群](../../sections/septic_singular_deck.tex) が内在的に決まる。
@@ -514,14 +528,6 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [対称積成分の全同型](../../sections/septic_symmetry.tex) を貼り合わせると
 [節曲線の第二対称積の全同型](../../sections/septic_symmetry_full.tex) が分かる。
 [標準曲線が安定なら抽象対称積と一点](../../sections/septic_symmetry_category.tex) が圏を決める。
-
-[二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
-[成分の全域](../../sections/septic_complete_chart.tex) と [八係数の証明](../../sections/septic_linear_syzygy.tex) と合わせて読む。
-
-* 三つの二次中心元と補正を加えた四次中心元により、二頂点にまとめた環は階数64で自由となる。両側Noether性と整域性は全ての許容パラメータで従う。
-* データは標準曲線と順序なしの二点である。条件は結合線、二つの極写像、極平面への制限で検査できる。曲線全体の滑らかさや被約性は課さない。
-* 二点に仮の順序を入れると、同値関手は二点を移す同型とその置換に応じた偶奇の整数で決まる。二点の交換で新しい同一視が生じる。共通のBell点では両順序が既に同型である。
-* 既存の [七次の一辺の逆](../../sections/septic_inverse.tex) を用いる。二点で消える各四空間から積の核を取る。三交換子の一意性により、六関係を戻したとき二つの枠を五空間に貼り合わせられる。
 
 ## 有理係数入力の再現
 
